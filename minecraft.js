@@ -348,7 +348,7 @@
       g.appendChild(el('<article class="mc-tier' + (r.destacado ? ' dest' : '') + '" style="--c:' + esc(r.color || '#ff6fae') + '">' +
         (r.destacado ? '<span class="ribbon">Más popular</span>' : '') +
         '<div class="hd"><span class="eyebrow">' + esc(etiqueta) + '</span><h3>' + (r.icono ? '<span class="ic">' + esc(r.icono) + '</span>' : '') + esc(r.nombre) + '</h3>' + precio(r.precio) + '</div>' +
-        '<ul class="mc-check">' + (r.ventajas || []).map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('') + '</ul>' +
+        '<ul class="mc-check">' + (r.ventajas || []).map(function (v) { return v.charAt(0) === '~' ? '<li class="pronto">' + esc(v.slice(1)) + ' <em>Pronto</em></li>' : '<li>' + esc(v) + '</li>'; }).join('') + '</ul>' +
         (r.precio != null ? '<div class="mc-actions">' + comprar(r.nombre + ' (' + donde + ')', 'Comprar ' + r.nombre, r.precio) + '</div>' : '') +
         '</article>'));
     });
@@ -387,7 +387,7 @@
   MODOS.forEach(function (m) {
     CONSTRUIR[m.id] = function (p) {
       p.innerHTML = '<span class="eyebrow">Modalidad</span><h2 style="color:' + esc(m.color) + '">' + esc(m.icono + ' ' + m.nombre) + '</h2><p class="lede">' + esc(m.texto || m.lema || '') + '</p>' +
-        '<h3 class="mc-sub-t">Rangos de ' + esc(m.nombre) + ' <small>solo valen en esta modalidad · se suman al rango global</small></h3>';
+        '<h3 class="mc-sub-t">Rangos de ' + esc(m.nombre) + ' <small>solo valen en esta modalidad · se suman al rango global · lo marcado como “Pronto” se activa en próximas actualizaciones</small></h3>';
       p.appendChild(tarjetasRango(m.rangos || [], m.nombre, 'Rango de ' + m.nombre));
       if (m.extra) p.appendChild(el('<div class="mc-box" style="margin-top:22px"><h3>' + esc(m.extra.titulo) + '</h3><ul class="mc-perks">' + m.extra.lista.map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('') + '</ul></div>'));
     };

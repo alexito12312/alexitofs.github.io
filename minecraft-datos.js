@@ -269,44 +269,44 @@
         texto: 'Valen en TODA la network: lobby, Survival, PvP, SkyWars, BedWars y Escondidas. Se suman al rango que tengas en cada modalidad.',
         rangos: [
           { nombre: 'VIP', color: '#7cf0b8', precio: 79, icono: '✦',
-            ventajas: ['Prefijo [VIP] en todos los servidores', 'Entrar aunque el server esté lleno', '/fly en todos los lobbys', '+25% de monedas en los minijuegos', 'Chat con colores'] },
+            ventajas: ['Prefijo [VIP] en todos los servidores', '~Entrar aunque el server esté lleno', '/fly en el lobby principal', '~+25% de monedas en los minijuegos', 'Chat con colores'] },
           { nombre: 'VIP+', color: '#5fd3ff', precio: 149, icono: '✦✦', destacado: true,
-            ventajas: ['Todo lo de VIP', 'Prefijo [VIP+] con color propio', '+50% de monedas en los minijuegos', 'Partículas en los lobbys', 'Mensaje especial al entrar', 'Prioridad en eventos'] },
+            ventajas: ['Todo lo de VIP', '~Prefijo [VIP+] con color propio', '~+50% de monedas en los minijuegos', '~Partículas en los lobbys', '~Mensaje especial al entrar', '~Prioridad en eventos'] },
           { nombre: 'MVP', color: '#ffb35c', precio: 279, icono: '✦✦✦',
-            ventajas: ['Todo lo de VIP+', 'Prefijo [MVP] animado', 'x2 monedas en los minijuegos', '/nick en toda la network', 'Mascota cosmética en los lobbys', 'Rol MVP en Discord'] }
+            ventajas: ['Todo lo de VIP+', '~Prefijo [MVP] animado', '~x2 monedas en los minijuegos', '~/nick en toda la network', '~Mascota cosmética en los lobbys', 'Rol MVP en Discord'] }
         ]
       },
       modos: [
         { id: 'pvp', nombre: 'PvP', color: '#ff6b6b', icono: '⚔', lema: 'Arena libre: te lanzas desde la isla y peleas.',
           texto: 'Saltas desde la isla flotante a la arena y al caer recibes tu kit. Cada kill te da $25 del PvP para comprar kits en /kits.',
           rangos: [
-            { nombre: 'Gladiador', color: '#ff9a9a', precio: 39, ventajas: ['Empiezas con $300 (en vez de $100)', '+$5 extra por kill', 'Kit Gladiador desbloqueado', 'Prefijo [Gladiador] en PvP'] },
-            { nombre: 'Campeón', color: '#ff6b6b', precio: 79, destacado: true, ventajas: ['Todo lo de Gladiador', 'Empiezas con $600', '+$10 extra por kill', '10 s de espera entre kits (en vez de 20)', 'Efecto especial al matar'] },
-            { nombre: 'Señor de la Guerra', color: '#c62f4b', precio: 149, ventajas: ['Todo lo de Campeón', 'Todos los kits desbloqueados', 'x2 dinero por kill', 'Sale tu nombre en dorado en el top', 'Prefijo animado en PvP'] }
+            { nombre: 'Gladiador', color: '#ff9a9a', precio: 39, ventajas: ['Bono de $200 del PvP al recibir el rango', '+$5 extra por kill', '~Kit Gladiador desbloqueado', 'Prefijo [Gladiador] en PvP'] },
+            { nombre: 'Campeón', color: '#ff6b6b', precio: 79, destacado: true, ventajas: ['Todo lo de Gladiador', 'Bono de $500 del PvP al recibir el rango', '+$10 extra por kill', '~10 s de espera entre kits (en vez de 20)', 'Llamas al hacer una kill'] },
+            { nombre: 'Señor de la Guerra', color: '#c62f4b', precio: 149, ventajas: ['Todo lo de Campeón', 'Bono de $1000 del PvP', '~Todos los kits desbloqueados', 'x2 dinero por kill', '~Sale tu nombre en dorado en el top', '~Prefijo animado en PvP'] }
           ],
           extra: { titulo: 'Kits de /kits (dinero del PvP)', lista: ['Novato · gratis', 'Arquero · $150', 'Pescador · $150', 'Guerrero · $200', 'Asesino · $300', 'Tanque · $350', 'Pirómano · $400', 'Ballestero · $400', 'Hachero · $450', 'Caballero · $500', 'Tritón · $600', 'Diamante · $1000'] } },
         { id: 'skywars', nombre: 'SkyWars', color: '#5fd3ff', icono: '☁', lema: 'Islas en el cielo: el último en pie gana.',
           texto: 'Empiezas en una jaula sobre tu isla, abres cofres, cruzas puentes y tiras a los demás al vacío. Eliges mapa con la brújula y votas cofres al iniciar.',
           rangos: [
-            { nombre: 'Nube', color: '#a8e6ff', precio: 39, ventajas: ['3 kits extra al elegir', 'Jaulas de colores', 'Voto doble para mapa y cofres', 'Prefijo [Nube] en SkyWars'] },
-            { nombre: 'Tormenta', color: '#5fd3ff', precio: 79, destacado: true, ventajas: ['Todo lo de Nube', 'Todos los kits normales', 'Efecto de rayo al ganar', 'Entrar primero a la partida', 'x1.5 monedas'] },
-            { nombre: 'Celestial', color: '#7a6bff', precio: 149, ventajas: ['Todo lo de Tormenta', 'Kits exclusivos Celestial', 'Jaula especial de cristal', 'x2 monedas', 'Prefijo animado en SkyWars'] }
+            { nombre: 'Nube', color: '#a8e6ff', precio: 39, ventajas: ['~3 kits extra al elegir', '~Jaulas de colores', '~Voto doble para mapa y cofres', 'Prefijo [Nube] en SkyWars'] },
+            { nombre: 'Tormenta', color: '#5fd3ff', precio: 79, destacado: true, ventajas: ['Todo lo de Nube', '~Todos los kits normales', '~Efecto de rayo al ganar', '~Entrar primero a la partida', '~x1.5 monedas'] },
+            { nombre: 'Celestial', color: '#7a6bff', precio: 149, ventajas: ['Todo lo de Tormenta', '~Kits exclusivos Celestial', '~Jaula especial de cristal', '~x2 monedas', '~Prefijo animado en SkyWars'] }
           ],
           extra: { titulo: 'Mapas', lista: ['Cubos · 4 jugadores', 'Japón · 16 jugadores', 'La Casa · 4 jugadores', 'Flores · 12 jugadores', 'Detective · 12 jugadores'] } },
         { id: 'bedwars', nombre: 'BedWars', color: '#ff5f8f', icono: '🛏', lema: 'Protege tu cama y rompe las de los demás.',
           texto: 'Mientras tu cama exista, reapareces. Juntas bronce, hierro y oro de los generadores, compras en la tienda del aldeano y vas por las camas enemigas.',
           rangos: [
-            { nombre: 'Constructor', color: '#ffa3c0', precio: 39, ventajas: ['Lana del color que quieras en la tienda', 'Efecto especial al romper una cama', 'Prefijo [Constructor] en BedWars'] },
-            { nombre: 'Destructor', color: '#ff5f8f', precio: 79, destacado: true, ventajas: ['Todo lo de Constructor', 'Mensaje especial al romper camas', 'x1.5 monedas', 'Elegir equipo antes de empezar'] },
-            { nombre: 'Rey de Camas', color: '#c2185b', precio: 149, ventajas: ['Todo lo de Destructor', 'Cama con fuegos artificiales al ganar', 'x2 monedas', 'Sale tu nombre en dorado en el top', 'Prefijo animado en BedWars'] }
+            { nombre: 'Constructor', color: '#ffa3c0', precio: 39, ventajas: ['~Lana del color que quieras en la tienda', '~Efecto especial al romper una cama', 'Prefijo [Constructor] en BedWars'] },
+            { nombre: 'Destructor', color: '#ff5f8f', precio: 79, destacado: true, ventajas: ['Todo lo de Constructor', '~Mensaje especial al romper camas', '~x1.5 monedas', '~Elegir equipo antes de empezar'] },
+            { nombre: 'Rey de Camas', color: '#c2185b', precio: 149, ventajas: ['Todo lo de Destructor', '~Cama con fuegos artificiales al ganar', '~x2 monedas', '~Sale tu nombre en dorado en el top', '~Prefijo animado en BedWars'] }
           ],
           extra: { titulo: 'Mapas', lista: ['Castillo · 4 equipos', 'Desierto · 6 equipos', 'Medieval · 4 equipos', 'Ciudad · 4 equipos', 'Guerra · 4 equipos'] } },
         { id: 'escondidas', nombre: 'Escondidas', color: '#ffd54f', icono: '🔍', lema: 'Conviértete en un bloque y que no te encuentren.',
           texto: 'Los que se esconden se vuelven un bloque del mapa; el buscador tiene que golpearlos. Partidas de 5 minutos: cada 30 s se revelan los escondidos y en el último minuto brillan.',
           rangos: [
-            { nombre: 'Sombra', color: '#fff0a6', precio: 29, ventajas: ['Más bloques para disfrazarte', 'Prefijo [Sombra] en Escondidas', 'Burlas con sonido'] },
-            { nombre: 'Camaleón', color: '#ffd54f', precio: 59, destacado: true, ventajas: ['Todo lo de Sombra', 'Elegir ser buscador o escondido', 'x1.5 monedas por ganar', 'Efecto especial al ganar'] },
-            { nombre: 'Fantasma', color: '#b38f00', precio: 119, ventajas: ['Todo lo de Camaleón', 'Bloques exclusivos para disfrazarte', 'x2 monedas', 'Prefijo animado en Escondidas'] }
+            { nombre: 'Sombra', color: '#fff0a6', precio: 29, ventajas: ['~Más bloques para disfrazarte', 'Prefijo [Sombra] en Escondidas', '~Burlas con sonido'] },
+            { nombre: 'Camaleón', color: '#ffd54f', precio: 59, destacado: true, ventajas: ['Todo lo de Sombra', '~Elegir ser buscador o escondido', '~x1.5 monedas por ganar', '~Efecto especial al ganar'] },
+            { nombre: 'Fantasma', color: '#b38f00', precio: 119, ventajas: ['Todo lo de Camaleón', '~Bloques exclusivos para disfrazarte', '~x2 monedas', '~Prefijo animado en Escondidas'] }
           ],
           extra: { titulo: 'Mapas', lista: ['Casa', 'Casa oscura', 'Fondo de Bikini', 'Clásico', 'Pueblo'] } }
       ]
