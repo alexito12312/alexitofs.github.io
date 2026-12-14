@@ -193,17 +193,18 @@
   }
 
   /* ---------- pestañas ---------- */
+  var MODOS = ((D.network || {}).modos || []);
   var CATS = [
-    { id: 'rangos', nombre: 'Rangos', icono: 'estrella', color: '#ff6fae' },
-    { id: 'items', nombre: 'Items', img: TEXDIR + 'items/totem_fenix.png' },
-    { id: 'armas', nombre: 'Armas', img: TEXDIR + 'items/katana_kitsune.png' },
-    { id: 'armaduras', nombre: 'Armaduras', img: TEXDIR + 'items/kitsune_pechera.png' },
-    { id: 'donadores', nombre: 'Donadores', icono: 'cofre', color: 'oro' }
-  ];
+    { id: 'globales', nombre: 'Globales', emoji: '✦', color: '#ffb35c' },
+    { id: 'survival', nombre: 'Survival', img: TEXDIR + 'items/katana_kitsune.png' }
+  ].concat(MODOS.map(function (m) { return { id: m.id, nombre: m.nombre, emoji: m.icono, color: m.color }; }));
+  /* enlaces viejos (#rangos, #items...) abren el Survival en su parte */
+  var ALIAS = { rangos: 'tienda', items: 'tienda', donadores: 'tienda', armas: 'catalogo', armaduras: 'catalogo', catalogo: 'catalogo', tienda: 'tienda' };
+  var PIDX = '', FILTRO_R = '', subActual = 'catalogo';
   var tabs = $('#tabs'), panels = $('#panels'), creados = {};
   CATS.forEach(function (c) {
-    var b = el('<button type="button" role="tab" id="tab-' + c.id + '" aria-controls="p-' + c.id + '" aria-selected="false" tabindex="-1">' + (c.img ? '<img src="' + esc(c.img) + '" alt="">' : '<canvas width="12" height="12"></canvas>') + esc(c.nombre) + '</button>');
-    if (!c.img && MC.icono) MC.icono(b.querySelector('canvas'), c.icono, c.color);
+    var b = el('<button type="button" role="tab" id="tab-' + c.id + '" aria-controls="p-' + c.id + '" aria-selected="false" tabindex="-1">' + (c.img ? '<img src="' + esc(c.img) + '" alt="">' : c.emoji ? '<span class="emo" style="color:' + esc(c.color || '') + '">' + esc(c.emoji) + '</span>' : '<canvas width="12" height="12"></canvas>') + esc(c.nombre) + '</button>');
+    if (!c.img && !c.emoji && MC.icono) MC.icono(b.querySelector('canvas'), c.icono, c.color);
     b.addEventListener('click', function () { abrir(c.id, true); });
     tabs.appendChild(b);
     panels.appendChild(el('<section class="mc-panel" role="tabpanel" id="p-' + c.id + '" aria-labelledby="tab-' + c.id + '" hidden></section>'));
@@ -215,7 +216,8 @@
   });
 
   function abrir(id, desdeClic) {
-    if (!CATS.some(function (c) { return c.id === id; })) id = 'rangos';
+    if (ALIAS[id]) { subActual = ALIAS[id]; id = 'survival'; }
+    if (!CATS.some(function (c) { return c.id === id; })) id = 'globales';
     desenfocar();
     CATS.forEach(function (c) {
       var on = c.id === id, b = $('#tab-' + c.id), p = $('#p-' + c.id);
@@ -223,6 +225,7 @@
     });
     if (!creados[id]) { creados[id] = true; CONSTRUIR[id]($('#p-' + id)); }
     (pendientes['p-' + id] || []).splice(0).forEach(function (f) { f(); });
+    if (id === 'survival') verSub(subActual);
     if (desdeClic) {
       try { history.replaceState(null, '', '#' + id); } catch (e) {}
       var y = tabs.getBoundingClientRect().top + scrollY - 90;
@@ -236,14 +239,16 @@
     return '<div class="spr" style="background-image:url(minecraft-media/mascotas.png);background-size:' + (W / w * 100) + '% auto;background-position:' + (x / (W - w) * 100) + '% ' + (y / (H - h) * 100) + '%"></div>';
   }
 
-  var CONSTRUIR = {
+  var VIEJOS = {
     rangos: function (p) {
-      p.innerHTML = '<span class="eyebrow">Categoría</span><h2>Rangos</h2><p class="lede">Rangos VIP permanentes, con dinero real en pesos mexicanos. Cada uno trae su kit con armadura y arma. ' + (tactil ? 'Toca' : 'Pasa el cursor por') + ' una pieza (en el modelo o en la lista) para ver sus encantamientos.</p>';
+      p.innerHTML = '<span class="eyebrow">Categoría</span><h2>' + (FILTRO_R === 'gratis' ? 'Rango inicial' : 'Rangos VIP del Survival') + '</h2><p class="lede">' + (FILTRO_R === 'gratis' ? 'Todos empiezan con Novato, sin pagar nada. ' : 'Rangos VIP permanentes del Survival, con dinero real en pesos mexicanos. Cada uno trae su kit con armadura y arma. ') + '' + (tactil ? 'Toca' : 'Pasa el cursor por') + ' una pieza (en el modelo o en la lista) para ver sus encantamientos.</p>';
       (D.rangos || []).forEach(function (r) {
-        p.appendChild(tarjetaGrande('p-rangos', {
+        if (FILTRO_R === 'gratis' && r.precio != null) return;
+        if (FILTRO_R === 'pago' && r.precio == null) return;
+        p.appendChild(tarjetaGrande(PIDX, {
           nombre: r.nombre, color: r.color, precio: r.precio, gratis: r.gratis, descripcion: r.descripcion, ventajas: r.ventajas, tambien: r.tambien,
           set: r.kit || {}, piel: r.piel, capa: r.capa, destacado: r.destacado, ribbon: r.destacado ? 'Más popular' : '',
-          eyebrow: 'Rango VIP', tituloPiezas: 'Kit del rango', textoBoton: 'Comprar ' + r.nombre, rango: true
+          eyebrow: r.precio == null ? 'Rango gratis' : 'Rango VIP', tituloPiezas: 'Kit del rango', textoBoton: 'Comprar ' + r.nombre, rango: true
         }));
       });
     },
@@ -268,7 +273,7 @@
           '<h3>' + esc(it.nombre) + '</h3><p>' + esc(it.descripcion || '') + '</p>' +
           (it.obtener ? '<div class="mc-obt"><b>Cómo se consigue:</b> ' + esc(it.obtener) + '</div>' : '') +
           (it.dePaga ? '<div class="mc-actions">' + comprar(it.nombre, null, it.precio) + '</div>' : '') + '</div></article>');
-        if (es3d) visor('p-items', c.querySelector('.mc-stage'), { modo: 'personaje', capa: it.capa, piel: it.piel || {}, giroInicial: Math.PI * .85 });
+        if (es3d) visor(PIDX, c.querySelector('.mc-stage'), { modo: 'personaje', capa: it.capa, piel: it.piel || {}, giroInicial: Math.PI * .85 });
         else if (!it.img && !it.sprite && MC.icono) MC.icono(c.querySelector('canvas'), it.icono, it.color);
         g.appendChild(c);
       });
@@ -288,7 +293,7 @@
           (en.length ? '<div class="mc-ench">' + chips(en) + '</div>' : '') +
           (a.obtener ? '<div class="mc-obt"><b>Cómo se consigue:</b> ' + esc(a.obtener) + '</div>' : '') +
           (a.precio != null ? '<div class="mc-actions">' + comprar(a.nombre, null, a.precio) + '</div>' : '') + '</div></article>');
-        visor('p-armas', c.querySelector('.mc-stage'), { modo: 'arma', arma: { tex: a.tex ? TEXDIR + 'items/' + a.tex + '.png' : null, tipo: a.tipo, mat: a.mat, brillo: en.length > 0 } });
+        visor(PIDX, c.querySelector('.mc-stage'), { modo: 'arma', arma: { tex: a.tex ? TEXDIR + 'items/' + a.tex + '.png' : null, tipo: a.tipo, mat: a.mat, brillo: en.length > 0 } });
         g.appendChild(c);
       });
       p.querySelector('.mc-filter').addEventListener('click', function (e) {
@@ -300,7 +305,7 @@
     armaduras: function (p) {
       p.innerHTML = '<span class="eyebrow">Categoría</span><h2>Armaduras</h2><p class="lede">Los sets del server, con su textura real. El bonus se activa con las 4 piezas puestas. ' + (tactil ? 'Toca' : 'Pasa el cursor por') + ' una pieza para ver sus encantamientos; las que brillan en morado están encantadas.</p>';
       (D.armaduras || []).forEach(function (a) {
-        p.appendChild(tarjetaGrande('p-armaduras', {
+        p.appendChild(tarjetaGrande(PIDX, {
           nombre: a.nombre, color: a.color, precio: a.precio, set: a.piezas || {}, piel: a.piel, bonus: a.bonus,
           descripcion: a.descripcion || ('Rareza ' + (a.rareza || '').toLowerCase() + ' · base de ' + a.base + '.'),
           obtener: a.obtener, eyebrow: a.rareza || 'Armadura', gratis: 'Se consigue jugando', tituloPiezas: 'Piezas',
@@ -314,7 +319,7 @@
         '<div class="mc-meta"><div class="big">+' + esc(sim + min) + '<small>' + esc(mon) + '</small></div><p><b>' + esc(d.titulo || 'Top Donador') + '.</b> ' + esc(d.texto || '') + '</p></div>' +
         '<div class="mc-don"><div class="mc-box"><h3>Qué te llevas</h3><ul class="mc-list">' + (d.beneficios || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' +
         '<div class="mc-box"><h3>Top donadores</h3>' + ((d.top || []).length ? '<ol class="mc-rank">' + d.top.map(function (t, i) { return '<li><span class="pos">' + (i + 1) + '</span><b>' + esc(t.nick) + '</b><span>' + esc(sim + t.monto) + '</span></li>'; }).join('') + '</ol>' : '<p class="vacio">Todavía no hay nadie en el Top.<br><b>¡Puedes ser el primero!</b></p>') + '</div></div>';
-      p.appendChild(tarjetaGrande('p-donadores', {
+      p.appendChild(tarjetaGrande(PIDX, {
         nombre: 'Kit Top Donador', color: '#f4cf38', set: d.kit || {}, piel: d.piel, capa: d.capa, sinPrecio: true, tambien: d.tambien,
         eyebrow: 'Exclusivo · cada 3 días', ribbon: 'Kit exclusivo', tituloPiezas: 'Equipo del kit',
         descripcion: 'Se reclama en el menú /kits una vez que tienes el rango Top Donador.',
@@ -323,6 +328,70 @@
       p.appendChild(el('<div class="mc-box" style="margin-top:22px"><h3>Cómo conseguir el kit</h3><ol class="mc-steps">' + (d.pasos || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>'));
     }
   };
+
+
+  function verSub(cual) {
+    subActual = cual;
+    [].forEach.call(document.querySelectorAll('.mc-switch button'), function (b) { b.setAttribute('aria-pressed', b.dataset.sub === cual); });
+    ['catalogo', 'tienda'].forEach(function (k) { var d = $('#p-survival-' + k); if (d) d.hidden = k !== cual; });
+    (pendientes['p-survival-' + cual] || []).splice(0).forEach(function (f) { f(); });
+  }
+  function bloque(cont, pid, fn, filtro, quitar) {
+    var d = document.createElement('div'); d.className = 'mc-bloque'; cont.appendChild(d);
+    PIDX = pid; FILTRO_R = filtro || ''; VIEJOS[fn](d); PIDX = ''; FILTRO_R = '';
+    (quitar || []).forEach(function (sel) { [].forEach.call(d.querySelectorAll(sel), function (x) { x.remove(); }); });
+    return d;
+  }
+  function tarjetasRango(lista, donde, etiqueta) {
+    var g = el('<div class="mc-tiers"></div>');
+    lista.forEach(function (r) {
+      g.appendChild(el('<article class="mc-tier' + (r.destacado ? ' dest' : '') + '" style="--c:' + esc(r.color || '#ff6fae') + '">' +
+        (r.destacado ? '<span class="ribbon">Más popular</span>' : '') +
+        '<div class="hd"><span class="eyebrow">' + esc(etiqueta) + '</span><h3>' + (r.icono ? '<span class="ic">' + esc(r.icono) + '</span>' : '') + esc(r.nombre) + '</h3>' + precio(r.precio) + '</div>' +
+        '<ul class="mc-check">' + (r.ventajas || []).map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('') + '</ul>' +
+        (r.precio != null ? '<div class="mc-actions">' + comprar(r.nombre + ' (' + donde + ')', 'Comprar ' + r.nombre, r.precio) + '</div>' : '') +
+        '</article>'));
+    });
+    return g;
+  }
+  var CONSTRUIR = {
+    globales: function (p) {
+      var N = D.network || {}, G = N.globales || {};
+      p.innerHTML = '<span class="eyebrow">' + esc(N.nombre || 'Network') + '</span><h2>' + esc(G.titulo || 'Rangos globales') + '</h2><p class="lede">' + esc(G.texto || '') + '</p>';
+      p.appendChild(tarjetasRango(G.rangos || [], 'Global', 'Rango global'));
+      var tabla = '<div class="mc-box mc-mapa"><h3>Todas las modalidades</h3><div class="mc-modos">' +
+        '<a href="#survival" class="mc-modo" style="--c:#7cf0b8"><b>⛏ Survival</b><small>Catálogo gratis y tienda VIP</small></a>' +
+        MODOS.map(function (m) { return '<a href="#' + esc(m.id) + '" class="mc-modo" style="--c:' + esc(m.color) + '"><b>' + esc(m.icono + ' ' + m.nombre) + '</b><small>' + esc(m.lema || '') + '</small></a>'; }).join('') + '</div></div>';
+      p.appendChild(el(tabla));
+    },
+    survival: function (p) {
+      p.innerHTML = '<span class="eyebrow">Modalidad</span><h2>Survival</h2><p class="lede">El mundo principal de Valdrena: reinos, bosses, armaduras y armas propias. Elige qué quieres ver:</p>' +
+        '<div class="mc-switch" role="group" aria-label="Catálogo o tienda">' +
+        '<button type="button" data-sub="catalogo" class="gratis"><b>Catálogo</b><small>Gratis · se consigue jugando</small></button>' +
+        '<button type="button" data-sub="tienda" class="pago"><b>Tienda</b><small>De paga · dinero real</small></button></div>' +
+        '<div class="mc-sub" id="p-survival-catalogo"></div><div class="mc-sub" id="p-survival-tienda" hidden></div>';
+      var cat = p.querySelector('#p-survival-catalogo'), tie = p.querySelector('#p-survival-tienda');
+      bloque(cat, 'p-survival-catalogo', 'rangos', 'gratis');
+      bloque(cat, 'p-survival-catalogo', 'items', '', ['.mc-saltos', '#items-pago']);
+      bloque(cat, 'p-survival-catalogo', 'armas');
+      bloque(cat, 'p-survival-catalogo', 'armaduras');
+      bloque(tie, 'p-survival-tienda', 'rangos', 'pago');
+      bloque(tie, 'p-survival-tienda', 'items', '', ['.mc-saltos', '#items-gratis']);
+      bloque(tie, 'p-survival-tienda', 'donadores');
+      [].forEach.call(p.querySelectorAll('.mc-bloque > .eyebrow'), function (x) { x.textContent = 'Survival'; });
+      [].forEach.call(p.querySelectorAll('.mc-switch button'), function (b) {
+        b.addEventListener('click', function () { verSub(b.dataset.sub); try { history.replaceState(null, '', '#' + b.dataset.sub); } catch (e) {} });
+      });
+    }
+  };
+  MODOS.forEach(function (m) {
+    CONSTRUIR[m.id] = function (p) {
+      p.innerHTML = '<span class="eyebrow">Modalidad</span><h2 style="color:' + esc(m.color) + '">' + esc(m.icono + ' ' + m.nombre) + '</h2><p class="lede">' + esc(m.texto || m.lema || '') + '</p>' +
+        '<h3 class="mc-sub-t">Rangos de ' + esc(m.nombre) + ' <small>solo valen en esta modalidad · se suman al rango global</small></h3>';
+      p.appendChild(tarjetasRango(m.rangos || [], m.nombre, 'Rango de ' + m.nombre));
+      if (m.extra) p.appendChild(el('<div class="mc-box" style="margin-top:22px"><h3>' + esc(m.extra.titulo) + '</h3><ul class="mc-perks">' + m.extra.lista.map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('') + '</ul></div>'));
+    };
+  });
 
   /* =====================================================================
      VENTANA DE COMPRA: 1) pagar por PayPal  2) abrir ticket en Discord  3) recibirlo en el server
@@ -392,9 +461,9 @@
   /* enlaces internos #rangos, #armas... (del carrusel o compartidos) */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
-    var id = a.getAttribute('href').slice(1); if (!CATS.some(function (c) { return c.id === id; })) return;
+    var id = a.getAttribute('href').slice(1); if (!ALIAS[id] && !CATS.some(function (c) { return c.id === id; })) return;
     e.preventDefault(); abrir(id, 'link');
   });
   addEventListener('hashchange', function () { abrir(location.hash.slice(1)); });
-  abrir((location.hash || '#rangos').slice(1), false);
+  abrir((location.hash || '#globales').slice(1), false);
 })();

@@ -250,6 +250,44 @@ html.mc-sin-scroll{overflow:hidden}
 .mc-rank span{font:700 14px/1 var(--f-mono);color:#ffe27a}
 .mc-sin3d{display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);font-size:14px}
 footer{text-align:center;padding:4rem 0 2.5rem}
+
+/* ---------- network: rangos globales y por modalidad ---------- */
+.mc-tabs .emo{font-size:20px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.mc-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;align-items:stretch}
+.mc-tier{position:relative;display:flex;flex-direction:column;gap:16px;padding:26px 22px 22px;border-radius:var(--r-lg);border:2px solid color-mix(in srgb,var(--c) 70%,#fff);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(18,12,36,.78) 55%);box-shadow:var(--shadow-card);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.mc-tier:hover{transform:translateY(-4px);box-shadow:0 18px 44px color-mix(in srgb,var(--c) 35%,transparent)}
+.mc-tier.dest{transform:scale(1.03);border-width:3px}
+.mc-tier.dest:hover{transform:scale(1.03) translateY(-4px)}
+.mc-tier .ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:var(--c);color:#16081f;font:400 9px/1 var(--px);white-space:nowrap}
+.mc-tier .hd{display:flex;flex-direction:column;gap:8px}
+.mc-tier .eyebrow{color:var(--c)}
+.mc-tier h3{font-size:clamp(28px,4vw,40px);margin:0;color:var(--c);text-shadow:0 3px 14px rgba(0,0,0,.45)}
+.mc-tier h3 .ic{font-size:.55em;margin-right:8px;vertical-align:middle}
+.mc-check{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.mc-check li{position:relative;padding-left:28px;font-size:14.5px;line-height:1.35;color:var(--ink-2)}
+.mc-check li:before{content:"✔";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:6px;display:grid;place-items:center;font-size:11px;background:color-mix(in srgb,var(--c) 30%,transparent);color:var(--c)}
+.mc-tier .mc-actions .mc-comprar,.mc-tier .mc-actions button{width:100%}
+.mc-sub-t{font-size:clamp(24px,3.4vw,34px);margin:8px 0 18px}
+.mc-sub-t small{display:block;margin-top:6px;font:500 11px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.mc-switch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 28px}
+.mc-switch button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:18px 20px;border-radius:16px;border:2px solid;background:rgba(18,12,36,.55);cursor:pointer;text-align:left;color:var(--fg);transition:transform .2s,background .2s}
+.mc-switch button b{font:900 28px/1 var(--f-display);text-transform:uppercase}
+.mc-switch button small{font:500 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.mc-switch .gratis{border-color:rgba(124,240,184,.55)}.mc-switch .gratis b{color:#a5ffd9}
+.mc-switch .pago{border-color:rgba(255,211,77,.6)}.mc-switch .pago b{color:#ffe27a}
+.mc-switch button:hover{transform:translateY(-2px)}
+.mc-switch .gratis[aria-pressed=true]{background:rgba(124,240,184,.16);box-shadow:0 0 0 2px #7cf0b8 inset}
+.mc-switch .pago[aria-pressed=true]{background:rgba(255,211,77,.16);box-shadow:0 0 0 2px #ffd34d inset}
+.mc-bloque{margin-bottom:46px}
+.mc-sub .mc-bloque h2{font-size:clamp(32px,5vw,52px)}
+.mc-modos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-top:8px}
+.mc-modo{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;text-decoration:none;border:2px solid color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);transition:transform .2s}
+.mc-modo:hover{transform:translateY(-3px)}
+.mc-modo b{font:900 20px/1 var(--f-display);color:var(--c)}
+.mc-modo small{color:var(--ink-2);font-size:13px;line-height:1.3}
+.mc-mapa{margin-top:30px}
+@media(max-width:640px){.mc-switch{grid-template-columns:1fr}.mc-tier.dest{transform:none}}
 </style>
 </head>
 <body>
@@ -277,8 +315,8 @@ footer{text-align:center;padding:4rem 0 2.5rem}
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="minecraft-datos.js?v=5"></script>
+<script src="minecraft-datos.js?v=6"></script>
 <script src="minecraft-3d.js?v=5"></script>
-<script src="minecraft.js?v=5"></script>
+<script src="minecraft.js?v=6"></script>
 </body>
 </html>
