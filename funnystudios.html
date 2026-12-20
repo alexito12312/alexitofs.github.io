@@ -116,7 +116,7 @@
   </section>
 
   <section class="fs-sec" id="mods">
-    <div class="fs-head"><div><h2>Mods de Minecraft</h2><p>Mods y mapas que programo para mis videos de terror.</p></div></div>
+    <div class="fs-head"><div><h2>Mods de Minecraft</h2><p>Mis mods y add-ons de Minecraft. Se descargan desde mi Patreon.</p></div><a href="https://www.patreon.com/cw/AlexitoFS" target="_blank" rel="noopener">Ver en Patreon →</a></div>
     <div id="g-mods"></div>
   </section>
 
@@ -136,7 +136,7 @@
 
 <footer class="pie"><div class="in"><span>© 2026 Alexito FS · Funny Studios</span><nav aria-label="Redes"><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav></div></footer>
 
-<script src="funnystudios-datos.js?v=2"></script>
+<script src="funnystudios-datos.js?v=3"></script>
 <script>
 (function () {
   var D = window.FUNNY || { juegos: [] };
@@ -158,11 +158,12 @@
   function tarjeta(j, i) {
     var links = '';
     if (j.enlace) links += '<a class="prin" href="' + esc(j.enlace) + '" target="_blank" rel="noopener">' + esc(j.textoEnlace || 'Jugar') + '</a>';
+    (j.enlaces || []).forEach(function (e, k) { links += '<a' + (k === 0 && !j.enlace ? ' class="prin"' : '') + ' href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.texto) + '</a>'; });
     if (j.video) links += '<a href="' + esc(j.video) + '" target="_blank" rel="noopener">Ver video</a>';
     var n = medios(j).length, port = '';
     if (j.clip) port = '<video src="' + esc(j.clip) + '"' + (j.portada ? ' poster="' + esc(j.portada) + '"' : '') + ' muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>';
     else if (j.portada) port = '<img src="' + esc(j.portada) + '" alt="" loading="lazy">';
-    var cls = 'port' + (port ? ' media' : '') + (j.seccion === 'mods' && j.portada ? ' alta' : '');
+    var cls = 'port' + (port ? ' media' : '') + (j.ajustar ? ' alta' : '');
     return '<article class="juego" style="--c:' + esc(j.color || '#ff5fa2') + '">' +
       '<div class="' + cls + '"' + (n ? ' data-i="' + i + '" role="button" tabindex="0" aria-label="Ver fotos de ' + esc(j.nombre) + '"' : '') + '>' + port +
       '<strong>' + esc(j.nombre) + '</strong>' + (j.estado ? '<span class="estado">' + esc(j.estado) + '</span>' : '') +

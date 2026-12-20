@@ -5,7 +5,7 @@
      nombre       el título del juego
      seccion      'itch'       → publicado en itch.io
                   'roblox'     → juego de Roblox
-                  'mods'       → mod o mapa de Minecraft
+                  'mods'       → mod de Minecraft (Patreon)
                   'video'      → juego hecho para un video
                   'desarrollo' → juego de celular/PC todavía en desarrollo
      descripcion  una o dos frases
@@ -16,6 +16,7 @@
      portada      (opcional) imagen fija (si hay clip, se usa mientras carga)
      galeria      (opcional) fotos que se ven al tocar la tarjeta
      enlace       (opcional) link para jugar (itch.io, Roblox, descarga)
+     enlaces      (opcional) varios botones, ej. [{ texto: 'Java', url: '...' }, { texto: 'Bedrock', url: '...' }]
      textoEnlace  (opcional) texto del botón, ej. 'Jugar gratis'
      video        (opcional) link al video de YouTube donde sale
 
@@ -60,24 +61,41 @@ window.FUNNY = {
       color: '#a77bff'
     },
 
-    /* ---------------- mods de Minecraft ---------------- */
+    /* ---------------- mods de Minecraft (en Patreon) ---------------- */
     {
-      nombre: 'Vigía Horror',
+      nombre: 'Tienda del otro lado',
       seccion: 'mods',
-      descripcion: 'Mod de terror: el Vigía, una criatura alta de ojos brillantes, te observa desde los árboles y las ventanas.',
-      etiquetas: ['Forge 1.20.1', 'Terror'],
-      estado: 'Para mis videos',
-      color: '#b3243c',
-      portada: M + 'vigia-1.webp',
-      galeria: [M + 'vigia-1.webp']
+      descripcion: 'Simulador de tienda del pueblo: administra tu propia tienda dentro de una gran ciudad medieval. Hay versión para Java y para Bedrock.',
+      etiquetas: ['Java', 'Bedrock 1.21+', 'Simulador'],
+      estado: 'Patreon',
+      color: '#e8a33d',
+      portada: M + 'tienda.webp',
+      enlaces: [
+        { texto: 'Java', url: 'https://www.patreon.com/AlexitoFS/posts/tienda-del-otro-176218100' },
+        { texto: 'Bedrock', url: 'https://www.patreon.com/AlexitoFS/posts/tienda-del-otro-176221783' }
+      ]
     },
     {
-      nombre: 'El último ritual',
+      nombre: 'El ojo del firmamento',
       seccion: 'mods',
-      descripcion: 'Mapa de aventura de terror con su propio mod: baja a la ciudad, lee los diarios y escapa del Coloso de la Niebla.',
-      etiquetas: ['Forge 1.20.1', 'Mapa', 'Terror'],
-      estado: 'Para mis videos',
-      color: '#5d6b8a'
+      descripcion: 'Mod de terror para Minecraft Java con Forge 1.20.1.',
+      etiquetas: ['Forge 1.20.1', 'Terror'],
+      estado: 'Patreon',
+      color: '#c9962e',
+      portada: M + 'ojo.webp',
+      enlace: 'https://www.patreon.com/AlexitoFS/posts/el-ojo-del-176029467',
+      textoEnlace: 'Descargar en Patreon'
+    },
+    {
+      nombre: 'Obedece al zorro',
+      seccion: 'mods',
+      descripcion: 'Apareces en un mundo nuevo y, a tu lado, una caja de cartón empieza a abrirse.',
+      etiquetas: ['Java', 'Beta 1.7.0'],
+      estado: 'Patreon',
+      color: '#ff8cbd',
+      portada: M + 'zorro.webp',
+      enlace: 'https://www.patreon.com/AlexitoFS/posts/obedece-al-zorro-175849822',
+      textoEnlace: 'Descargar en Patreon'
     },
 
     /* ---------------- en desarrollo ---------------- */
