@@ -21,7 +21,7 @@
 
   var css =
     '#intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;' +
-    'background:radial-gradient(circle at 50% 42%,#3a1646 0,#1a0d2e 46%,#0d0818 100%);color:#fff;' +
+    'background:radial-gradient(circle at 50% 42%,#2a1220 0,#140d14 46%,#0c0a0d 100%);color:#fff;' +
     'animation:introOut .75s cubic-bezier(.77,0,.18,1) ' + (DURACION - .75) + 's forwards}' +
     '#intro.fin{display:none}' +
     '#intro .box{display:grid;justify-items:center;gap:18px;padding:24px}' +

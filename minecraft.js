@@ -62,8 +62,6 @@
     function reiniciar() { clearInterval(timer); if (!reducido && n > 1) timer = setInterval(function () { ir(actual + 1); }, 7000); }
     $('#prev').addEventListener('click', function () { ir(actual - 1); reiniciar(); });
     $('#next').addEventListener('click', function () { ir(actual + 1); reiniciar(); });
-    car.addEventListener('mouseenter', function () { clearInterval(timer); });
-    car.addEventListener('mouseleave', reiniciar);
     var x0 = null;
     car.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     car.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { ir(actual + (dx < 0 ? 1 : -1)); reiniciar(); } x0 = null; });

@@ -3,11 +3,8 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/x-icon" href="favicon.ico"> <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"> <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"> <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1"> <script src="intro.js?v=3"></script> <script src="transicion.js?v=3"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1"> <script src="intro.js?v=6"></script> <script src="transicion.js?v=6"></script>
 <title>Comisiones Alexito FS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: pill nav flotante, hero de Edicion de video (siempre arriba), cinta marquee con iconos, 3 tarjetas que aparecen al bajar. Cada tarjeta se expande a casi pantalla completa con su propio fondo y el resto de la pagina se difumina. */
 /* Una sola apariencia (oscura sobre la imagen de fondo). */
@@ -527,28 +524,18 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 .swlight .wlbox{width:min(1320px,94vw)}
 @media (prefers-reduced-motion: reduce){.swbody::after,.swhint svg{animation:none} .swbody img{transition:none}}
 </style>
+<link rel="stylesheet" href="tema.css?v=7">
 </head>
 <body>
 
 
-<header class="nav">
-  <div class="pill">
-    <a class="brand" href="index.html">ALEXITO<b> FS</b></a>
-    <ul aria-label="Secciones del sitio">
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="comisiones.html" aria-current="page">Comisiones</a></li>
-      <li><a href="contacto.html">Contacto</a></li>
-      <li><a href="fanarts.html">Fanarts</a></li><li><a href="minecraft.html">Minecraft</a></li>
-    </ul>
-    <a class="btn" href="#contacto">Pedir comisión</a>
-  </div>
-</header>
+<header class="barra"><div class="in"><a class="brand" href="index.html"><img src="img/avatar.jpg" alt="" width="30" height="30"><span>Alexito <b>FS</b></span></a><nav class="menu" aria-label="Páginas del sitio"><a href="index.html">Inicio</a><a href="comisiones.html" aria-current="page">Comisiones</a><a href="minecraft.html">Minecraft</a><a href="fanarts.html">Fanarts</a><a href="beneficios.html">Beneficios</a><a href="contacto.html">Contacto</a></nav><a class="cta" href="comisiones.html#contacto">Pedir comisión</a></div></header>
 
 <main class="wrap" id="top">
 
   <section class="hero" id="video">
     <div>
-      <div class="eyebrow mono">// 01 · Comisiones abiertas</div>
+      <div class="eyebrow mono">01 · Comisiones abiertas</div>
       <h1>Edición<br>de <span class="serif">video</span></h1>
       <p class="lede">Shorts verticales y clips listos para subir: subtítulos, zooms, efectos de sonido y de video, y textos que cuentan lo que pasa en pantalla.</p>
       <div class="chips">
@@ -571,7 +558,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
   </section>
 
   <header class="policy-head reveal" id="politicas">
-    <div class="eyebrow mono">// Antes de pedir</div>
+    <div class="eyebrow mono">Antes de pedir</div>
     <h2>Condiciones <span class="serif">y políticas</span></h2>
     <p>Estos son los límites de edición. Si tu video cae en alguno, no lo puedo aceptar.</p>
   </header>
@@ -603,7 +590,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
   <div class="flow">
     <button class="card l" type="button" data-open="video" data-k="video" aria-haspopup="dialog">
       <span class="cin">
-        <span class="num">// 01</span>
+        <span class="num">01</span>
         <span>
           <h2 class="ttl">Paquetes de <span class="serif">edición</span></h2>
           <p class="sub-line">Precios por 1, 3 o 5 videos y todo lo que incluye.</p>
@@ -613,7 +600,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
     </button>
 
     <header class="folio-head reveal" id="portafolio">
-      <div class="eyebrow mono">// Portafolio</div>
+      <div class="eyebrow mono">Portafolio</div>
       <h2>Portafolio <span class="serif">de clips</span></h2>
       <p>Clips que ya edité. Sigue bajando para verlos.</p>
     </header>
@@ -641,7 +628,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 
     <button class="card r reveal fromR" type="button" id="web" data-open="web" data-k="web" aria-haspopup="dialog">
       <span class="cin">
-        <span class="num">// 02</span>
+        <span class="num">02</span>
         <span>
           <h2 class="ttl">Creación de <span class="serif">páginas web</span></h2>
           <p class="sub-line">Tu página propia, con tu estilo y lista para compartir.</p>
@@ -652,7 +639,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 
   <section class="wfolio" id="webfolio" aria-label="Portafolio de páginas web">
     <header class="folio-head reveal">
-      <div class="eyebrow mono">// Portafolio · páginas web</div>
+      <div class="eyebrow mono">Portafolio · páginas web</div>
       <h2>Mis <span class="serif">páginas web</span></h2>
       <p>Mi propia web: una página principal y sus subpáginas. Sigue bajando y toca una para verla en grande.</p>
     </header>
@@ -676,7 +663,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 
     <button class="card l reveal fromL" type="button" id="software" data-open="software" data-k="software" aria-haspopup="dialog">
       <span class="cin">
-        <span class="num">// 03</span>
+        <span class="num">03</span>
         <span>
           <h2 class="ttl">Desarrollo de <span class="serif">software</span></h2>
           <p class="sub-line">Programas y herramientas hechas para resolver tu problema.</p>
@@ -687,7 +674,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 
   <section class="wfolio swfolio" id="swfolio" aria-label="Portafolio de software de redes sociales">
     <header class="folio-head reveal">
-      <div class="eyebrow mono">// Portafolio · software de redes sociales</div>
+      <div class="eyebrow mono">Portafolio · software de redes sociales</div>
       <h2>Software de <span class="serif">redes sociales</span></h2>
       <p>Un programa que hice para ver todos mis canales y redes en un solo lugar. Sigue bajando para recorrerlo y toca una pantalla para verla en grande.</p>
     </header>
@@ -716,7 +703,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 
     <button class="card r reveal fromR" type="button" id="apps" data-open="apps" data-k="apps" aria-haspopup="dialog">
       <span class="cin">
-        <span class="num">// 04</span>
+        <span class="num">04</span>
         <span>
           <h2 class="ttl">Desarrollo de <span class="serif">apps</span></h2>
           <p class="sub-line">Aplicaciones pensadas para usarse desde el celular.</p>
@@ -729,7 +716,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 
   <section class="contact order reveal" id="contacto">
     <div class="oleft">
-      <div class="eyebrow mono">// Siguiente paso</div>
+      <div class="eyebrow mono">Siguiente paso</div>
       <h2>Cuéntame <span class="serif">tu idea</span></h2>
       <p class="lede" style="margin:0">Elige tu paquete, pásame tus clips, acepta las condiciones y paga. Después hablamos aquí mismo, en el chat de tu pedido.</p>
       <ol class="osteps">
@@ -1716,5 +1703,6 @@ onAuthStateChanged(auth,u=>{
 });
 drawBar();
 </script>
+<footer class="pie"><div class="in"><span>© 2026 Alexito FS</span><nav aria-label="Redes"><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav></div></footer>
 </body>
 </html>

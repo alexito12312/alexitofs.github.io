@@ -53,12 +53,12 @@
        tipo: 'oferta' | 'noticia' | 'actualizacion' | 'evento'
        img: imagen de fondo (se muestra completa a la derecha). Vacío = fondo de color. */
     carrusel: [
-      { tipo: 'noticia', titulo: 'Ahora somos FurryLand', texto: 'El server estrenó nombre. El pueblo del lobby sigue siendo el Puerto de Valdrena, con su faro, su casino y sus misiones.', img: 'minecraft-media/vista_novedades.png', boton: { texto: 'Ver rangos', ir: 'rangos' } },
-      { tipo: 'actualizacion', titulo: 'Warden Ancestral', texto: 'Un jefe de 4.5 bloques con venas de sculk que brillan. Suelta el Arco de la Tormenta y el Amuleto del Silencio.', img: 'minecraft-media/vista_warden.png', boton: { texto: 'Ver armas', ir: 'armas' } },
-      { tipo: 'evento', titulo: 'Bosses con cuerpo 3D', texto: 'Caminan, atacan y se desmoronan al morir. Derrótalos para ganar la Llave de Jefe y sus armas exclusivas.', img: 'minecraft-media/vista_bosses_3d.png', boton: { texto: 'Ver armaduras', ir: 'armaduras' } },
-      { tipo: 'oferta', titulo: 'Nuevo: equipo de paga', texto: 'Armadura del Bastión (5 niveles), Mandoble del Berserker (10 niveles) y 18 objetos de utilidad con textura propia. En PvP quedan al nivel normal.', img: 'minecraft-media/vista_paga_utilidad.png', boton: { texto: 'Ver items', ir: 'items' } },
-      { tipo: 'oferta', titulo: 'Espíritus de paga', texto: 'Mascotas que brillan en la oscuridad y sueltan partículas. Desde $50 MXN.', img: 'minecraft-media/mascotas.png', boton: { texto: 'Ver items', ir: 'items' } },
-      { tipo: 'noticia', titulo: 'Top Donador', texto: 'Dona más de 15 USD y llévate prefijo dorado, colores en el chat y el Kit Top Donador cada 3 días.', img: '', boton: { texto: 'Ver Donadores', ir: 'donadores' } }
+      { tipo: 'evento', titulo: 'Capitán Salitre', texto: 'El jefe pirata y su tripulación (Contramaestre, Grumete y Náufrago) viven en la isla del océano cálido. Suelta el Gorro Salvavidas y la Caña La Náufraga.', img: 'minecraft-media/carrusel/salitre.jpg', boton: { texto: 'Ver items', ir: 'items' } },
+      { tipo: 'evento', titulo: 'Leviatán de la Fosa', texto: 'Un jefe de 5000 de vida en el fondo del océano. Derrótalo por el Cofre Pirata y la Guadaña de Mareas.', img: 'minecraft-media/carrusel/leviatan.jpg', boton: { texto: 'Ver armas', ir: 'armas' } },
+      { tipo: 'actualizacion', titulo: 'Kitsune de las nueve colas', texto: 'Empieza como Kitsune Rubí y a mitad de la pelea se transforma en Kitsune Eclipse.', img: 'minecraft-media/carrusel/kitsune.jpg', boton: { texto: 'Ver armaduras', ir: 'armaduras' } },
+      { tipo: 'noticia', etiqueta: 'Temporada', titulo: 'Navidad en la Forja', texto: 'Armaduras de Elfo, Santa y Caramelo para esta temporada.', img: 'minecraft-media/carrusel/navidad.jpg', boton: { texto: 'Ver armaduras', ir: 'armaduras' } },
+      { tipo: 'actualizacion', titulo: 'Tótems de inmortalidad', texto: 'Diez tótems con diseño propio: Fénix, Viento, Guardián, Kitsune, Meteoro, Minero, Guerrero, Mar, Fortuna y Vida.', img: 'minecraft-media/carrusel/totems.jpg', boton: { texto: 'Ver items', ir: 'items' } },
+      { tipo: 'oferta', titulo: 'Espíritus de paga', texto: 'Mascotas que brillan en la oscuridad y sueltan partículas. Desde $50 MXN.', img: 'minecraft-media/mascotas.png', boton: { texto: 'Ver items', ir: 'items' } }
     ],
 
     /* ---------------- RANGOS VIP (dinero real, permanentes) · kits de plugins/Essentials/kits.yml ---------------- */
