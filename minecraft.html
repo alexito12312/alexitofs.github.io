@@ -289,6 +289,18 @@ footer{text-align:center;padding:4rem 0 2.5rem}
 .mc-check li.pronto:before{content:"⏳";background:rgba(255,255,255,.06)}
 .mc-check li em{font:700 9px/1 var(--f-mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;border-radius:5px;background:rgba(255,255,255,.1);color:var(--ink-2);margin-left:4px;vertical-align:1px}
 @media(max-width:640px){.mc-switch{grid-template-columns:1fr}.mc-tier.dest{transform:none}}
+/* ---------- mapa en vivo ---------- */
+.mc-mapa{margin:34px 0 10px}
+.mc-mapa h2{margin:0 0 6px;font:400 clamp(14px,2.4vw,18px)/1.4 var(--px);letter-spacing:.02em}
+.mc-mapa p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.mc-mapa .marco{position:relative;aspect-ratio:16/9;min-height:320px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(18,12,36,.7)}
+.mc-mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mc-mapa .tapa{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:radial-gradient(60% 60% at 50% 50%,rgba(63,255,216,.12),transparent 70%)}
+.mc-mapa .btn-mapa{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);font:700 14px/1 var(--f-body);text-decoration:none;cursor:pointer}
+.mc-mapa .tapa small{color:var(--mute);font-size:12px}
+.mc-mapa .abajo{margin-top:10px;text-align:right;font-size:13px}
+.mc-mapa .abajo a{color:var(--accent)}
+@media (max-width:640px){.mc-mapa .marco{aspect-ratio:3/4}}
 </style>
 
 <link rel="stylesheet" href="tema.css?v=11">
@@ -313,6 +325,15 @@ footer{text-align:center;padding:4rem 0 2.5rem}
     <div class="dots" id="dots"></div>
   </section>
 
+  <section class="mc-mapa" id="mapa" aria-labelledby="mapa-t">
+    <h2 id="mapa-t">Mapa en vivo</h2>
+    <p>Recorre el mundo del server en 3D y mira dónde anda cada jugador en tiempo real.</p>
+    <div class="marco" id="mapa-marco">
+      <div class="tapa"><button type="button" class="btn-mapa" id="mapa-abrir">Cargar el mapa</button><small>Se carga aquí mismo. Usa el ratón o los dedos para moverte.</small></div>
+    </div>
+    <div class="abajo"><a id="mapa-full" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a></div>
+  </section>
+
   <nav class="mc-tabs" id="tabs" role="tablist" aria-label="Categorías de la tienda"></nav>
   <div id="panels"></div>
 
@@ -323,6 +344,11 @@ footer{text-align:center;padding:4rem 0 2.5rem}
 <script src="minecraft-datos.js?v=13"></script>
 <script src="minecraft-3d.js?v=8"></script>
 <script src="minecraft.js?v=11"></script>
+<script>
+(function(){var URL_MAPA="https://docker-a.taile362cc.ts.net:8443/";
+var full=document.getElementById("mapa-full");full.href=URL_MAPA;
+document.getElementById("mapa-abrir").addEventListener("click",function(){var f=document.createElement("iframe");f.src=URL_MAPA;f.title="Mapa en vivo del server";f.allow="fullscreen";f.setAttribute("allowfullscreen","");var m=document.getElementById("mapa-marco");m.innerHTML="";m.appendChild(f);});})();
+</script>
 <footer class="pie"><div class="in"><span>© 2026 Alexito FS</span><nav aria-label="Redes"><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav></div></footer>
 </body>
 </html>
