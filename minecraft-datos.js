@@ -72,7 +72,7 @@
         piel: { pelo: '#f7a8cb', ropa: '#3a3358' }
       },
       {
-        nombre: 'Aventurero', color: '#7cf0b8', precio: 50,
+        nombre: 'Aventurero', color: '#7cf0b8', precio: 25,
         descripcion: 'Tu primera armadura completa y comandos útiles.',
         ventajas: ['5 protecciones', '5 casas', 'Kit diario y semanal', '/hat y /craft', '6 subastas'],
         kit: {
@@ -86,7 +86,7 @@
         piel: { pelo: '#f7a8cb', ropa: '#2f6b55' }
       },
       {
-        nombre: 'Veterano', color: '#5fd3ff', precio: 100,
+        nombre: 'Veterano', color: '#5fd3ff', precio: 50,
         descripcion: 'Hierro encantado y espada de diamante.',
         ventajas: ['10 protecciones', '10 casas', 'Kit diario y semanal', '/ec (cofre de ender)', '10 subastas', 'Todo lo de Aventurero'],
         kit: {
@@ -100,7 +100,7 @@
         piel: { pelo: '#f7a8cb', ropa: '#24476b' }
       },
       {
-        nombre: 'Héroe', color: '#ffb35c', precio: 200, destacado: true,
+        nombre: 'Héroe', color: '#ffb35c', precio: 100, destacado: true,
         descripcion: 'Diamante completo y herramientas de herrería.',
         ventajas: ['15 protecciones', '15 casas', 'Kit cada 2 días y semanal', '/anvil, /grindstone y /smithingtable', '15 subastas', 'Todo lo de Veterano'],
         kit: {
@@ -114,7 +114,7 @@
         piel: { pelo: '#f7a8cb', ropa: '#5a2a1f' }
       },
       {
-        nombre: 'Leyenda', color: '#ff6fae', precio: 350,
+        nombre: 'Leyenda', color: '#ff6fae', precio: 125,
         descripcion: 'El rango más alto: Protección IV y la Espada Legendaria.',
         ventajas: ['20 protecciones', '20 casas', 'Kit cada 3 días y semanal', 'Colores en el chat y /nick', '25 subastas', 'Todo lo de Héroe'],
         kit: {
