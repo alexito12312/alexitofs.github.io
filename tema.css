@@ -9,7 +9,7 @@
 
 :root{
   color-scheme:dark;
-  --bg:#0c0a0d; --bg2:#131015; --card:#17131a; --card-2:#1e1922;
+  --bg:#150c1f; --bg2:rgba(20,13,26,.92); --card:rgba(26,17,32,.78); --card-2:rgba(38,26,46,.85);
   --fg:#f1ecf2; --mute:#bdb4c0; --mute-2:#8a818e;
   --accent:#ff5fa2; --accent-2:#ff8cbd; --accent-ink:#22060f; --glow:transparent;
   --line:rgba(255,255,255,.1); --line-soft:rgba(255,255,255,.06); --line-strong:rgba(255,255,255,.2);
@@ -26,7 +26,7 @@
   --shadow-card:none;
 }
 html{overflow-x:clip;accent-color:var(--accent);scrollbar-color:#3a3040 var(--bg)}
-body{font-family:var(--f-body);background:var(--bg)!important;color:var(--fg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{font-family:var(--f-body);background:radial-gradient(1100px 700px at 100% -10%,rgba(255,95,162,.30),transparent 60%),radial-gradient(1000px 800px at -15% 35%,rgba(139,62,230,.32),transparent 60%),radial-gradient(900px 700px at 90% 105%,rgba(214,60,160,.22),transparent 60%),linear-gradient(180deg,#1d1028 0%,#150c1f 55%,#110a18 100%) fixed!important;background-color:#150c1f!important;color:var(--fg);overflow-x:clip;-webkit-font-smoothing:antialiased}
 /* fuera el fondo borroso y el velo de las páginas viejas */
 body::before,body::after{display:none!important;content:none!important}
 ::selection{background:var(--accent);color:var(--accent-ink)}
@@ -34,7 +34,7 @@ body::before,body::after{display:none!important;content:none!important}
 
 /* ---------- BARRA SUPERIOR (la misma del inicio) ---------- */
 .topnav,body>nav.nav{display:none!important}
-.barra{position:sticky;top:0;z-index:900;background:rgba(12,10,13,.88);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.barra{position:sticky;top:0;z-index:900;background:rgba(21,12,31,.78);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .barra .in{width:min(1180px,100% - 40px);margin-inline:auto;display:flex;align-items:center;gap:28px;height:64px;padding:0;max-width:none}
 .barra .brand{display:flex;align-items:center;gap:10px;font:700 1.08rem/1 var(--f-head);letter-spacing:-.01em;white-space:nowrap;color:var(--fg);text-decoration:none;text-transform:none}
 .barra .brand img{width:30px;height:30px;border-radius:50%;border:0;box-shadow:none}
@@ -103,7 +103,7 @@ h1,h2,h3{font-family:var(--f-head);font-weight:750;text-transform:none;letter-sp
 
 /* ---------- PESTAÑAS LATERALES Y MODALES ---------- */
 .side-tab{display:none!important}
-.modal{border:1px solid var(--line-strong);border-radius:18px;background:var(--bg2);box-shadow:none}
+.modal{border:1px solid var(--line-strong);border-radius:18px;background:#1b1124;box-shadow:none}
 .overlay{background:rgba(5,4,6,.75);-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* ---------- FANARTS / BENEFICIOS ---------- */
@@ -133,5 +133,65 @@ h1,.ttl,.contact h2,.ohead h3,.adm h4,.mtitle,.price,.folio-head h2,.policy-head
 .jump-tab{border-width:1px!important;box-shadow:none!important}
 .glow{display:none}
 .mc-car{border:1px solid var(--line-strong)!important;box-shadow:none!important}
+
+/* =====================================================================
+   MISMO ESQUEMA QUE EL INICIO: ancho, encabezado, secciones y tarjetas
+   ===================================================================== */
+:root{--px:var(--f-body)}
+.wrap,main.wrap{width:min(1180px,100% - 40px)!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important}
+
+/* encabezado de cada página: alineado a la izquierda, como el perfil del inicio */
+.hero,.mc-hero{text-align:left!important;padding:48px 0 32px!important;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.hero h1,.hero h1.name,.mc-wordmark{font:800 clamp(2rem,4.2vw,2.9rem)/1.05 var(--f-head)!important;letter-spacing:-.03em!important;text-align:left!important;margin:2px 0 12px!important;color:var(--fg)!important;text-shadow:none!important;-webkit-text-stroke:0!important;text-transform:none!important}
+.hero h1 .serif,.hero h1 b,.mc-wordmark span{color:var(--accent)!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+.hero .tagline,.hero .sub,.hero .lede,.hero p{text-align:left!important;margin-left:0!important;margin-right:auto!important}
+.hero-cta,.hero .actions,.hero .chips,.hero .row{justify-content:flex-start!important}
+.hero .avatar{display:none!important}
+.eyebrow,.hero .eyebrow,.kicker,.mc-by,.mc-ver{color:var(--mute-2)!important;font:600 .8rem/1.3 var(--f-body)!important;letter-spacing:.08em!important;text-transform:uppercase}
+.mc-by b{color:var(--accent)!important}
+.mc-ip{margin-left:0!important}
+
+/* títulos de sección = "Canales", "Lo más nuevo"... del inicio */
+.section-title,.avt h2,.emo h2,.folio-head h2,.policy-head h2,.contact h2,.mc-panel h2,.mc-sub .mc-bloque h2{font:750 clamp(1.6rem,3vw,2.1rem)/1.1 var(--f-head)!important;letter-spacing:-.025em!important;text-align:left!important;text-transform:none!important;text-shadow:none!important}
+.section-title{margin:76px 0 10px!important}
+.avt .sub,.emo .sub,.section-title+.lede,.lede{text-align:left!important;margin-left:0!important;color:var(--mute-2)!important;font-size:.95rem!important}
+.avt,.emo,.contacto,.redes{text-align:left!important}
+.avt-head,.emo-head{text-align:left!important}
+
+/* tarjetas: fondo #17131a y borde fino, sin brillos */
+.mc-card,.mc-box,.mc-big,.mc-sec,.mc-tier,.mc-modo,.mc-saltos a,.mc-switch button,.mc-meta,.mc-pop,.mc-modal .box,.mc-car{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:var(--r-lg)!important}
+.mc-tier,.mc-big.rango,.mc-modo,.mc-sec,.mc-saltos a{border-top:3px solid var(--c,var(--line-strong))!important}
+.mc-big.dest{border-color:var(--line)!important}
+.mc-card:hover,.mc-tier:hover,.mc-saltos a:hover{transform:translateY(-2px)!important;box-shadow:none!important;border-color:var(--line-strong)!important}
+.mc-big.rango .btn-primary{box-shadow:none!important}
+.mc-big.foco{box-shadow:0 0 0 2px var(--accent)!important}
+.mc-switch .gratis[aria-pressed=true],.mc-switch .pago[aria-pressed=true]{background:var(--card-2)!important;box-shadow:inset 0 0 0 1px var(--fg)!important}
+.mc-sl .tag,.mc-badge,.mc-rz,.mc-tier .ribbon,.mc-stage .ribbon,.mc-rank .pos{font:700 .72rem/1 var(--f-body)!important;letter-spacing:.03em!important}
+.mc-panel h2+p,.mc-panel>p{color:var(--mute-2)}
+
+/* pestañas de categorías = pestañas de canal del inicio */
+.mc-tabs{top:72px!important;background:rgba(21,12,31,.85)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:5px!important;box-shadow:none!important}
+.mc-tabs button{border-radius:999px!important;min-height:38px!important;font:600 .9rem/1 var(--f-body)!important;color:var(--mute)!important}
+.mc-tabs button[aria-selected=true]{background:var(--fg)!important;color:var(--bg)!important}
+
+/* comisiones: pestañas y tarjetas iguales al inicio */
+.chips .chip,.opt{border-radius:999px}
+
+/* ---------- Minecraft: logo FurryLand + "Un servidor de Funny Studios" ---------- */
+.mc-hero{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:clamp(20px,4vw,44px)}
+.mc-logo-img{margin:0;line-height:0}
+.mc-logo-img img{display:block;width:clamp(170px,22vw,250px);height:auto;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
+.mc-info{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.mc-hero .mc-by{display:flex!important;align-items:center;gap:12px;margin:0!important}
+.mc-hero .mc-by img{height:30px;width:auto;display:block}
+.mc-hero .mc-ver{margin-top:6px!important}
+.mc-hero .mc-ip{margin-top:16px!important}
+@media (max-width:640px){
+  .mc-hero{grid-template-columns:1fr;justify-items:center;text-align:center!important}
+  .mc-info{align-items:center}
+  .mc-logo-img img{width:min(240px,70vw)}
+  .mc-hero .mc-by{flex-direction:column;gap:8px}
+  .mc-hero .mc-by img{height:26px}
+}
 
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}

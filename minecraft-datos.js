@@ -30,7 +30,7 @@
     servidor: {
       nombre: 'FURRYLAND',
       autor: 'AlexitoFS',
-      logo: '', /* ruta de una imagen de logo, ej. 'minecraft-media/logo-furryland.png'. Vacío = logo en letras */
+      logo: 'minecraft-media/logo-furryland.webp', /* ruta de una imagen de logo, ej. 'minecraft-media/logo-furryland.png'. Vacío = logo en letras */
       ip: '',                                       /* pon aquí la IP pública cuando la tengas (vacío = no se muestra) */
       version: 'Java y Bedrock · Paper 26.3',
       lobby: 'Puerto de Valdrena'

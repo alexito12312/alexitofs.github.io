@@ -24,7 +24,7 @@
     var mitad = Math.ceil(nombre.length * 5 / 9);
     var texto = '<h1 class="mc-wordmark">' + esc(nombre.slice(0, mitad)) + '<span>' + esc(nombre.slice(mitad)) + '</span></h1>';
     box.innerHTML = texto;
-    if (S.logo) { var img = new Image(); img.alt = nombre; img.onload = function () { box.innerHTML = ''; box.appendChild(img); }; img.src = S.logo; }
+    if (S.logo) { var img = new Image(); img.alt = nombre; img.width = 640; img.height = 640; img.onload = function () { var h = document.createElement('h1'); h.className = 'mc-logo-img'; h.appendChild(img); box.innerHTML = ''; box.appendChild(h); }; img.src = S.logo; }
     $('#autor').textContent = S.autor || 'AlexitoFS';
     if (S.version) $('#version').textContent = S.version + (S.lobby ? ' · Lobby: ' + S.lobby : '');
     if (S.ip) {
@@ -129,6 +129,8 @@
     });
     return h + '</ul>';
   }
+  /* sets cuyo casco en el server ya no es 3D (usa la textura de la armadura normal) */
+  var SIN_CASCO_3D = ['celestial', 'sculk'];
   function specPersonaje(set, piel, capa) {
     var arm = {};
     SLOTS.forEach(function (s) {
@@ -136,7 +138,7 @@
       arm[s[0]] = { mat: p.mat, brillo: !!(p.encantamientos && p.encantamientos.length) };
       if (p.set) {
         arm[s[0]].capa1 = TEXDIR + 'capas/' + p.set + '.png'; arm[s[0]].capa2 = TEXDIR + 'capas2/' + p.set + '.png';
-        if (s[0] === 'casco') { arm.casco.modelo = TEXDIR + 'cascos/' + p.set + '.json'; arm.casco.texModelo = TEXDIR + 'cascos/' + p.set + '_casco_3d.png'; }
+        if (s[0] === 'casco' && SIN_CASCO_3D.indexOf(p.set) < 0) { arm.casco.modelo = TEXDIR + 'cascos/' + p.set + '.json'; arm.casco.texModelo = TEXDIR + 'cascos/' + p.set + '_casco_3d.png'; }
       }
     });
     var spec = { modo: 'personaje', armadura: arm, piel: piel || {}, capa: capa || null };
