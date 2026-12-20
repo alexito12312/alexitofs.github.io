@@ -131,6 +131,9 @@
   }
   /* sets cuyo casco en el server ya no es 3D (usa la textura de la armadura normal) */
   var SIN_CASCO_3D = ['celestial', 'sculk'];
+  /* modelo 3D del server para un arma o cosmético (si no existe, se usa la textura plana) */
+  function mod3d(tex) { return { modelo: TEXDIR + 'modelos/' + tex + '.json', texModelo: TEXDIR + 'modelos/' + tex + '.png' }; }
+  function conModelo(o, tex) { if (tex) { var m = mod3d(tex); o.modelo = m.modelo; o.texModelo = m.texModelo; } return o; }
   function specPersonaje(set, piel, capa) {
     var arm = {};
     SLOTS.forEach(function (s) {
@@ -142,7 +145,7 @@
       }
     });
     var spec = { modo: 'personaje', armadura: arm, piel: piel || {}, capa: capa || null };
-    if (set.arma) spec.arma = { tipo: set.arma.tipo, mat: set.arma.mat, tex: set.arma.tex ? TEXDIR + 'items/' + set.arma.tex + '.png' : null, brillo: !!(set.arma.encantamientos && set.arma.encantamientos.length) };
+    if (set.arma) spec.arma = conModelo({ tipo: set.arma.tipo, mat: set.arma.mat, tex: set.arma.tex ? TEXDIR + 'items/' + set.arma.tex + '.png' : null, brillo: !!(set.arma.encantamientos && set.arma.encantamientos.length) }, set.arma.tex);
     return spec;
   }
 
@@ -265,7 +268,7 @@
       });
       lista.forEach(function (it) {
         var g = it.dePaga ? gPago : gGratis;
-        var es3d = !!it.capa;
+        var es3d = !!it.capa || !!it.modelo;
         var vis = es3d ? '<canvas role="img" aria-label="Vista 3D de ' + esc(it.nombre) + '"></canvas>' : it.sprite ? sprite(it.sprite) : it.img ? '<img src="' + esc(it.img) + '" alt="">' : '<canvas></canvas>';
         var c = el('<article class="mc-card" data-tipo="' + (it.dePaga ? 'pago' : 'gratis') + '" style="--c:' + esc(colorMat(it.capa || it.color || '#ff6fae')) + '">' +
           '<div class="mc-stage' + (es3d ? '' : ' ico') + (it.img && /vista_/.test(it.img) ? ' foto' : '') + '">' + vis + '</div>' +
@@ -273,7 +276,8 @@
           '<h3>' + esc(it.nombre) + '</h3><p>' + esc(it.descripcion || '') + '</p>' +
           (it.obtener ? '<div class="mc-obt"><b>Cómo se consigue:</b> ' + esc(it.obtener) + '</div>' : '') +
           (it.dePaga ? '<div class="mc-actions">' + comprar(it.nombre, null, it.precio) + '</div>' : '') + '</div></article>');
-        if (es3d) visor(PIDX, c.querySelector('.mc-stage'), { modo: 'personaje', capa: it.capa, piel: it.piel || {}, giroInicial: Math.PI * .85 });
+        if (it.modelo) visor(PIDX, c.querySelector('.mc-stage'), { modo: 'arma', arma: conModelo({ tipo: 'espada', brillo: !!it.brillo }, it.modelo) });
+        else if (es3d) visor(PIDX, c.querySelector('.mc-stage'), { modo: 'personaje', capa: it.capa, piel: it.piel || {}, giroInicial: Math.PI * .85 });
         else if (!it.img && !it.sprite && MC.icono) MC.icono(c.querySelector('canvas'), it.icono, it.color);
         g.appendChild(c);
       });
@@ -293,7 +297,7 @@
           (en.length ? '<div class="mc-ench">' + chips(en) + '</div>' : '') +
           (a.obtener ? '<div class="mc-obt"><b>Cómo se consigue:</b> ' + esc(a.obtener) + '</div>' : '') +
           (a.precio != null ? '<div class="mc-actions">' + comprar(a.nombre, null, a.precio) + '</div>' : '') + '</div></article>');
-        visor(PIDX, c.querySelector('.mc-stage'), { modo: 'arma', arma: { tex: a.tex ? TEXDIR + 'items/' + a.tex + '.png' : null, tipo: a.tipo, mat: a.mat, brillo: en.length > 0 } });
+        visor(PIDX, c.querySelector('.mc-stage'), { modo: 'arma', arma: conModelo({ tex: a.tex ? TEXDIR + 'items/' + a.tex + '.png' : null, tipo: a.tipo, mat: a.mat, brillo: en.length > 0 }, a.tex) });
         g.appendChild(c);
       });
       p.querySelector('.mc-filter').addEventListener('click', function (e) {

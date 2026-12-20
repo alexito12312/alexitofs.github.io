@@ -145,43 +145,75 @@
   /* modelos de bloque de Minecraft (json con "elements"): así están hechos los cascos 3D del server.
      Se pone en la cabeza como en el juego: 16 px del modelo = 10 px del jugador, centrado y girado 180°. */
   var cacheJson = {};
-  function cargarJson(url) { return cacheJson[url] || (cacheJson[url] = fetch(url).then(function (r) { return r.json(); })); }
+  function pedirJson(url, intentos) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function (e) {
+      if (intentos <= 0 || /^4/.test(e.message)) throw e;
+      return new Promise(function (ok) { setTimeout(ok, 400 + Math.random() * 600); }).then(function () { return pedirJson(url, intentos - 1); });
+    });
+  }
+  function cargarJson(url) { return cacheJson[url] || (cacheJson[url] = pedirJson(url, 3)); }
   var CARA = { east: 0, west: 1, up: 2, down: 3, south: 4, north: 5 };
+  function elementos(j, mat, gm, interno) {
+    (j.elements || []).forEach(function (e) {
+      var f = e.from, t = e.to, w = Math.max(.001, t[0] - f[0]), h = Math.max(.001, t[1] - f[1]), d = Math.max(.001, t[2] - f[2]);
+      var g = new T.BoxGeometry(w, h, d), uv = g.attributes.uv, mats = [];
+      for (var k = 0; k < 6; k++) mats.push(INVISIBLE);
+      Object.keys(e.faces || {}).forEach(function (nom) {
+        var i = CARA[nom], fc = e.faces[nom]; if (i == null) return;
+        var u = fc.uv || [0, 0, 16, 16], u0 = u[0] / 16, u1 = u[2] / 16, v0 = 1 - u[1] / 16, v1 = 1 - u[3] / 16;
+        var esq = [[u0, v0], [u1, v0], [u0, v1], [u1, v1]];
+        var giro = ((fc.rotation || 0) / 90) % 4; /* rotación de la textura en la cara */
+        var orden = [[0, 1, 2, 3], [2, 0, 3, 1], [3, 2, 1, 0], [1, 3, 0, 2]][giro];
+        for (var q = 0; q < 4; q++) uv.setXY(i * 4 + q, esq[orden[q]][0], esq[orden[q]][1]);
+        mats[i] = mat;
+      });
+      uv.needsUpdate = true;
+      var m = new T.Mesh(g, mats); m.userData.mats = [mat];
+      m.position.set(f[0] + w / 2 - 8, f[1] + h / 2 - 8, f[2] + d / 2 - 8);
+      if (gm) { var gl = new T.Mesh(g, mats.map(function (x) { return x === INVISIBLE ? INVISIBLE : gm; })); gl.scale.setScalar(1.01); m.add(gl); }
+      var nodo = m;
+      if (e.rotation && e.rotation.angle) {
+        var o = e.rotation.origin || [8, 8, 8], piv = new T.Group();
+        piv.position.set(o[0] - 8, o[1] - 8, o[2] - 8);
+        m.position.sub(piv.position);
+        piv.rotation[e.rotation.axis || 'y'] = e.rotation.angle * Math.PI / 180;
+        piv.add(m); nodo = piv;
+      }
+      interno.add(nodo);
+    });
+  }
+
+  /* modelo 3D de item (armas y cosméticos del server): centrado y del tamaño "tam" */
+  function modeloSuelto(spec, tam, respaldo) {
+    var raiz = new T.Group(), interno = new T.Group(); raiz.add(interno);
+    cargarJson(spec.modelo).then(function (j) {
+      var tex = cargarTex(spec.texModelo);
+      var mat = new T.MeshLambertMaterial({ map: tex, alphaTest: .1, side: T.DoubleSide });
+      var gm = spec.brillo ? glint(tex) : null; if (gm) gm.side = T.DoubleSide;
+      elementos(j, mat, gm, interno);
+      var caja3 = new T.Box3().setFromObject(interno), tm = new T.Vector3(), c = new T.Vector3();
+      caja3.getSize(tm); caja3.getCenter(c);
+      var e = tam / Math.max(tm.x, tm.y, tm.z, .001);
+      interno.position.set(-c.x * e, -c.y * e, -c.z * e); interno.scale.setScalar(e);
+    }).catch(function () { if (respaldo) raiz.add(respaldo()); });
+    return raiz;
+  }
+
   function modeloMC(url, texUrl, brillo, listo) {
     var raiz = new T.Group(), interno = new T.Group();
     var s = 10 / 16; interno.scale.setScalar(s); interno.position.set(0, 4, 0); interno.rotation.y = Math.PI;
     raiz.add(interno);
     cargarJson(url).then(function (j) {
+      /* ajuste "head" del modelo (los cascos nuevos del server vienen más chicos y se agrandan/suben aquí) */
+      var dh = (j.display || {}).head;
+      if (dh) {
+        if (dh.scale) interno.scale.set(s * dh.scale[0], s * dh.scale[1], s * dh.scale[2]);
+        if (dh.translation) interno.position.add(new T.Vector3(dh.translation[0], dh.translation[1], dh.translation[2]).multiplyScalar(s));
+      }
       var tex = cargarTex(texUrl);
       var mat = new T.MeshLambertMaterial({ map: tex, alphaTest: .1, side: T.DoubleSide });
       var gm = brillo ? glint(tex) : null; if (gm) gm.side = T.DoubleSide;
-      (j.elements || []).forEach(function (e) {
-        var f = e.from, t = e.to, w = Math.max(.001, t[0] - f[0]), h = Math.max(.001, t[1] - f[1]), d = Math.max(.001, t[2] - f[2]);
-        var g = new T.BoxGeometry(w, h, d), uv = g.attributes.uv, mats = [];
-        for (var k = 0; k < 6; k++) mats.push(INVISIBLE);
-        Object.keys(e.faces || {}).forEach(function (nom) {
-          var i = CARA[nom], fc = e.faces[nom]; if (i == null) return;
-          var u = fc.uv || [0, 0, 16, 16], u0 = u[0] / 16, u1 = u[2] / 16, v0 = 1 - u[1] / 16, v1 = 1 - u[3] / 16;
-          var esq = [[u0, v0], [u1, v0], [u0, v1], [u1, v1]];
-          var giro = ((fc.rotation || 0) / 90) % 4; /* rotación de la textura en la cara */
-          var orden = [[0, 1, 2, 3], [2, 0, 3, 1], [3, 2, 1, 0], [1, 3, 0, 2]][giro];
-          for (var q = 0; q < 4; q++) uv.setXY(i * 4 + q, esq[orden[q]][0], esq[orden[q]][1]);
-          mats[i] = mat;
-        });
-        uv.needsUpdate = true;
-        var m = new T.Mesh(g, mats); m.userData.mats = [mat];
-        m.position.set(f[0] + w / 2 - 8, f[1] + h / 2 - 8, f[2] + d / 2 - 8);
-        if (gm) { var gl = new T.Mesh(g, mats.map(function (x) { return x === INVISIBLE ? INVISIBLE : gm; })); gl.scale.setScalar(1.01); m.add(gl); }
-        var nodo = m;
-        if (e.rotation && e.rotation.angle) {
-          var o = e.rotation.origin || [8, 8, 8], piv = new T.Group();
-          piv.position.set(o[0] - 8, o[1] - 8, o[2] - 8);
-          m.position.sub(piv.position);
-          piv.rotation[e.rotation.axis || 'y'] = e.rotation.angle * Math.PI / 180;
-          piv.add(m); nodo = piv;
-        }
-        interno.add(nodo);
-      });
+      elementos(j, mat, gm, interno);
       if (listo) listo(raiz);
     }).catch(function () {});
     return raiz;
@@ -383,6 +415,7 @@
     return cv;
   }
   function arma3d(spec, enMano) {
+    if (spec.modelo && !spec.__plano) return modeloSuelto(spec, enMano ? 15 : 17, function () { var c = {}; for (var x in spec) c[x] = spec[x]; c.__plano = true; return arma3d(c, enMano); });
     var g = new T.Group(), tex = spec.tex ? cargarTex(spec.tex) : toTex(spriteCanvas(spec));
     var capas = 12, grosor = 1;
     var mat = new T.MeshLambertMaterial({ map: tex, alphaTest: .5, side: T.DoubleSide });
