@@ -208,7 +208,9 @@
       var dh = (j.display || {}).head;
       if (dh) {
         if (dh.scale) interno.scale.set(s * dh.scale[0], s * dh.scale[1], s * dh.scale[2]);
-        if (dh.translation) interno.position.add(new T.Vector3(dh.translation[0], dh.translation[1], dh.translation[2]).multiplyScalar(s));
+        /* los cascos nuevos miran al revés que los viejos: se giran de frente y se invierte su ajuste hacia atrás */
+        if (dh.translation && (dh.translation[1] || dh.translation[2])) { interno.rotation.y = 0; interno.position.add(new T.Vector3(-dh.translation[0], dh.translation[1], -dh.translation[2]).multiplyScalar(s)); }
+        else if (dh.translation) interno.position.add(new T.Vector3(dh.translation[0], dh.translation[1], dh.translation[2]).multiplyScalar(s));
       }
       var tex = cargarTex(texUrl);
       var mat = new T.MeshLambertMaterial({ map: tex, alphaTest: .1, side: T.DoubleSide });

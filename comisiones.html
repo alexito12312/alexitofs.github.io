@@ -557,6 +557,19 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 @media (max-width:900px){.cx-gal{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.cx-gal{grid-template-columns:1fr}}
 </style>
+<style>
+.cx-precios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cx-precio{display:flex;flex-direction:column;gap:4px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card)}
+.cx-p-n{color:var(--mute);font-weight:600;font-size:.92rem}
+.cx-p-v{font:800 clamp(1.5rem,2.4vw,1.9rem)/1.05 var(--f-head);letter-spacing:-.03em;color:var(--fg)}
+.cx-p-nota{color:var(--mute-2);font-size:.84rem}
+.cx-precio ul{list-style:none;padding:10px 0 0;margin:6px 0 0;border-top:1px solid var(--line);display:grid;gap:6px}
+.cx-precio li{position:relative;padding-left:18px;color:var(--ink-2);font-size:.88rem;line-height:1.4}
+.cx-precio li::before{content:"";position:absolute;left:2px;top:.45em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.cx-p-go{margin-top:auto;padding-top:12px;color:var(--accent);font-weight:700;font-size:.9rem;text-decoration:none}
+.cx-p-go::after{content:" →"}
+@media (max-width:760px){.cx-precios:has(ul){grid-template-columns:1fr}.cx-precios:not(:has(ul)){gap:8px}.cx-precios:not(:has(ul)) .cx-precio{padding:14px 12px}.cx-precios:not(:has(ul)) .cx-p-v{font-size:1.25rem}.cx-p-go{font-size:.8rem;white-space:nowrap}}
+</style>
 </head>
 <body>
 
@@ -663,7 +676,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
         <span class="num">02</span>
         <span>
           <h2 class="ttl">Servidores de <span class="serif">Minecraft</span></h2>
-          <p class="sub-line">Tu servidor listo para jugar, desde 15 USD.</p>
+          <p class="sub-line">Solo servidor 15 USD · Con texturas 25-50 USD · Completo 100-200 USD</p>
         </span>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
       </span>
@@ -675,7 +688,8 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
       <h2>Mi servidor <span class="serif">FurryLand</span></h2>
       <p>Lo armé completo: jefes propios, zonas, armas y armaduras con texturas, mascotas y eventos. Toca una imagen para verla en grande.</p>
     </header>
-    <div class="cx-gal" role="list"><button type="button" class="cx-shot" role="listitem" data-src="minecraft-media/carrusel/leviatan.jpg" data-cap="Jefe propio: el Leviatán de la Fosa"><img src="minecraft-media/carrusel/leviatan.jpg" alt="Jefe propio: el Leviatán de la Fosa" loading="lazy" width="960" height="540"><span>Jefe propio: el Leviatán de la Fosa</span></button><button type="button" class="cx-shot" role="listitem" data-src="minecraft-media/carrusel/salitre.jpg" data-cap="Zona pirata con enemigos personalizados"><img src="minecraft-media/carrusel/salitre.jpg" alt="Zona pirata con enemigos personalizados" loading="lazy" width="960" height="540"><span>Zona pirata con enemigos personalizados</span></button><button type="button" class="cx-shot" role="listitem" data-src="minecraft-media/vista_armeria.png" data-cap="Armas y armaduras con texturas propias"><img src="minecraft-media/vista_armeria.png" alt="Armas y armaduras con texturas propias" loading="lazy" width="960" height="540"><span>Armas y armaduras con texturas propias</span></button><button type="button" class="cx-shot" role="listitem" data-src="minecraft-media/vista_mascotas.png" data-cap="Mascotas con efectos"><img src="minecraft-media/vista_mascotas.png" alt="Mascotas con efectos" loading="lazy" width="960" height="540"><span>Mascotas con efectos</span></button><button type="button" class="cx-shot" role="listitem" data-src="minecraft-media/carrusel/navidad.jpg" data-cap="Eventos de temporada"><img src="minecraft-media/carrusel/navidad.jpg" alt="Eventos de temporada" loading="lazy" width="960" height="540"><span>Eventos de temporada</span></button><button type="button" class="cx-shot" role="listitem" data-src="minecraft-media/carrusel/totems.jpg" data-cap="Objetos 3D con poderes"><img src="minecraft-media/carrusel/totems.jpg" alt="Objetos 3D con poderes" loading="lazy" width="960" height="540"><span>Objetos 3D con poderes</span></button></div>
+    <div class="cx-precios" role="list"><div class="cx-precio" role="listitem"><span class="cx-p-n">Solo servidor</span><b class="cx-p-v">15 USD</b><ul><li>Instalación y configuración</li><li>Java y Bedrock</li><li>Protección, rangos y permisos</li><li>Respaldos</li></ul><a class="cx-p-go" href="#contacto" data-pick="id:mc1">Pedir este</a></div><div class="cx-precio" role="listitem"><span class="cx-p-n">Con texturas</span><b class="cx-p-v">25 a 50 USD</b><small class="cx-p-nota">Según cuántas texturas</small><ul><li>Todo lo del servidor</li><li>Tu paquete de texturas</li><li>Armas, armaduras y objetos propios</li><li>Cascos y armas en 3D</li></ul><a class="cx-p-go" href="#contacto" data-pick="id:mc2">Pedir este</a></div><div class="cx-precio" role="listitem"><span class="cx-p-n">Servidor completo</span><b class="cx-p-v">100 a 200 USD</b><small class="cx-p-nota">Precio negociable</small><ul><li>Todo lo anterior</li><li>Modalidades y eventos</li><li>Texturas animadas</li><li>Enemigos y jefes propios</li><li>Varios mundos, tienda y rangos</li></ul><a class="cx-p-go" href="#contacto" data-pick="id:mc3">Pedir este</a></div></div>
+    <div class="cx-gal" role="list"><button type="button" class="cx-shot" role="listitem" data-src="minecraft-media/carrusel/leviatan.jpg" data-cap="Jefe propio: el Leviatán de la Fosa"><img src="minecraft-media/carrusel/leviatan.jpg" alt="Jefe propio: el Leviatán de la Fosa" loading="lazy" width="960" height="540"><span>Jefe propio: el Leviatán de la Fosa</span></button><button type="button" class="cx-shot" role="listitem" data-src="minecraft-media/carrusel/salitre.jpg" data-cap="Zona pirata con enemigos personalizados"><img src="minecraft-media/carrusel/salitre.jpg" alt="Zona pirata con enemigos personalizados" loading="lazy" width="960" height="540"><span>Zona pirata con enemigos personalizados</span></button><button type="button" class="cx-shot" role="listitem" data-src="comisiones-media/mc-armaduras.webp?v=2" data-cap="Armaduras con texturas y cascos 3D propios"><img src="comisiones-media/mc-armaduras.webp?v=2" alt="Armaduras con texturas y cascos 3D propios" loading="lazy" width="960" height="540"><span>Armaduras con texturas y cascos 3D propios</span></button><button type="button" class="cx-shot" role="listitem" data-src="comisiones-media/mc-mascotas.webp" data-cap="Mascotas 3D con efectos"><img src="comisiones-media/mc-mascotas.webp" alt="Mascotas 3D con efectos" loading="lazy" width="960" height="540"><span>Mascotas 3D con efectos</span></button><button type="button" class="cx-shot" role="listitem" data-src="minecraft-media/carrusel/navidad.jpg" data-cap="Eventos de temporada"><img src="minecraft-media/carrusel/navidad.jpg" alt="Eventos de temporada" loading="lazy" width="960" height="540"><span>Eventos de temporada</span></button><button type="button" class="cx-shot" role="listitem" data-src="minecraft-media/carrusel/totems.jpg" data-cap="Objetos 3D con poderes"><img src="minecraft-media/carrusel/totems.jpg" alt="Objetos 3D con poderes" loading="lazy" width="960" height="540"><span>Objetos 3D con poderes</span></button></div>
     <p class="cx-more"><a href="minecraft.html">Ver la página de FurryLand →</a></p>
   </section>
 
@@ -684,7 +698,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
         <span class="num">03</span>
         <span>
           <h2 class="ttl">Bots de <span class="serif">Discord</span></h2>
-          <p class="sub-line">Avisos, roles y comandos para tu servidor, desde 7 USD.</p>
+          <p class="sub-line">1 bot 7 USD · 2 bots 14 USD · 3 bots 18 USD</p>
         </span>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
       </span>
@@ -696,6 +710,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
       <h2>Bots de mi <span class="serif">Discord</span></h2>
       <p>Ejemplos de los mensajes que mandan los bots que hice para mi servidor.</p>
     </header>
+    <div class="cx-precios" role="list"><div class="cx-precio" role="listitem"><span class="cx-p-n">1 bot</span><b class="cx-p-v">7 USD</b><a class="cx-p-go" href="#contacto" data-pick="id:bot1">Pedir este</a></div><div class="cx-precio" role="listitem"><span class="cx-p-n">2 bots</span><b class="cx-p-v">14 USD</b><small class="cx-p-nota">7 USD c/u</small><a class="cx-p-go" href="#contacto" data-pick="id:bot2">Pedir este</a></div><div class="cx-precio" role="listitem"><span class="cx-p-n">3 bots</span><b class="cx-p-v">18 USD</b><small class="cx-p-nota">6 USD c/u</small><a class="cx-p-go" href="#contacto" data-pick="id:bot3">Pedir este</a></div></div>
     <div class="cx-gal" role="list"><button type="button" class="cx-shot" role="listitem" data-src="comisiones-media/discord-youtube.webp" data-cap="Aviso de video nuevo con miniatura"><img src="comisiones-media/discord-youtube.webp" alt="Aviso de video nuevo con miniatura" loading="lazy" width="960" height="540"><span>Aviso de video nuevo con miniatura</span></button><button type="button" class="cx-shot" role="listitem" data-src="comisiones-media/discord-directo.webp" data-cap="Aviso de directo en Twitch"><img src="comisiones-media/discord-directo.webp" alt="Aviso de directo en Twitch" loading="lazy" width="960" height="540"><span>Aviso de directo en Twitch</span></button><button type="button" class="cx-shot" role="listitem" data-src="comisiones-media/discord-roles.webp" data-cap="Rol con un botón"><img src="comisiones-media/discord-roles.webp" alt="Rol con un botón" loading="lazy" width="960" height="540"><span>Rol con un botón</span></button></div>
   </section>
 
@@ -704,7 +719,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
         <span class="num">04</span>
         <span>
           <h2 class="ttl">Widgets de <span class="serif">OBS</span></h2>
-          <p class="sub-line">Piezas animadas que reaccionan a tu chat, desde 5 USD.</p>
+          <p class="sub-line">1 widget 5 USD · 2 widgets 8 USD · 3 widgets 11 USD</p>
         </span>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
       </span>
@@ -716,6 +731,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
       <h2>Widgets de mis <span class="serif">directos</span></h2>
       <p>Widgets que hice para mis directos. Reaccionan al chat de Twitch, YouTube y Kick.</p>
     </header>
+    <div class="cx-precios" role="list"><div class="cx-precio" role="listitem"><span class="cx-p-n">1 widget</span><b class="cx-p-v">5 USD</b><a class="cx-p-go" href="#contacto" data-pick="id:obs1">Pedir este</a></div><div class="cx-precio" role="listitem"><span class="cx-p-n">2 widgets</span><b class="cx-p-v">8 USD</b><small class="cx-p-nota">4 USD c/u</small><a class="cx-p-go" href="#contacto" data-pick="id:obs2">Pedir este</a></div><div class="cx-precio" role="listitem"><span class="cx-p-n">3 widgets</span><b class="cx-p-v">11 USD</b><small class="cx-p-nota">3.67 USD c/u</small><a class="cx-p-go" href="#contacto" data-pick="id:obs3">Pedir este</a></div></div>
     <div class="cx-gal" role="list"><button type="button" class="cx-shot" role="listitem" data-src="comisiones-media/obs-kitsune.webp" data-cap="Escritorio y chat para charlas"><img src="comisiones-media/obs-kitsune.webp" alt="Escritorio y chat para charlas" loading="lazy" width="960" height="540"><span>Escritorio y chat para charlas</span></button><button type="button" class="cx-shot" role="listitem" data-src="comisiones-media/obs-kitsunes-chat.webp" data-cap="Mascotas del chat que se invocan con un comando"><img src="comisiones-media/obs-kitsunes-chat.webp" alt="Mascotas del chat que se invocan con un comando" loading="lazy" width="960" height="540"><span>Mascotas del chat que se invocan con un comando</span></button><button type="button" class="cx-shot" role="listitem" data-src="comisiones-media/obs-cine.webp" data-cap="Cine del chat: el público toma asiento"><img src="comisiones-media/obs-cine.webp" alt="Cine del chat: el público toma asiento" loading="lazy" width="960" height="540"><span>Cine del chat: el público toma asiento</span></button><button type="button" class="cx-shot" role="listitem" data-src="comisiones-media/obs-contador.webp" data-cap="Contador de victorias y muertes"><img src="comisiones-media/obs-contador.webp" alt="Contador de victorias y muertes" loading="lazy" width="960" height="540"><span>Contador de victorias y muertes</span></button><button type="button" class="cx-shot" role="listitem" data-src="comisiones-media/obs-michibox.webp" data-cap="Cajas de stickers para el chat"><img src="comisiones-media/obs-michibox.webp" alt="Cajas de stickers para el chat" loading="lazy" width="960" height="540"><span>Cajas de stickers para el chat</span></button></div>
   </section>
 
