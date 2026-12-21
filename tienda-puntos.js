@@ -62,13 +62,13 @@
     $('cats').innerHTML = j.categorias.map(function (x) {
       return '<button type="button" data-cat="' + esc(x.id) + '" aria-pressed="' + (x === c) + '">' + esc(x.nombre) + '</button>';
     }).join('');
-    var ps = D.premios.filter(function (p) { return p.juego === j.id && p.cat === c.id; }), der = c.nota && !c.activo ? '<span class="cta-j">' + esc(c.nota) + '</span>' : '';
+    var ps = D.premios.filter(function (p) { return p.juego === j.id && p.cat === c.id; }), n = ps.filter(function (p) { return p.pronto; }).length, der = c.nota && !c.activo ? '<span class="cta-j">' + esc(c.nota) + '</span>' : '';
     if (YO && YO.cuentas[j.id]) der += '<span class="cta-j">Vinculado con ' + esc(YO.cuentas[j.id]) + '</span>';
     else if (YO && j.categorias.some(function (x) { return x.activo; })) der += '<button class="btn" type="button" data-liga="' + esc(j.id) + '">Vincular mi cuenta de ' + esc(j.nombre) + '</button>';
     $('juegos').innerHTML = '<section class="juego-b" style="--c:' + esc(j.color) + '"><header><h3>' + esc(c.nombre) + '</h3><div class="der">' + der + '</div></header>' +
-      (ps.length ? '<div class="premios' + (ps.filter(function (p) { return p.pronto; }).length % 3 === 1 ? ' de4' : '') + '">' + ps.map(function (p) {
+      (ps.length ? '<div class="premios' + (n === 2 ? ' de2' : n % 4 === 0 || n % 3 === 1 ? ' de4' : '') + '">' + ps.map(function (p) {
         return '<article class="premio' + (p.pronto ? ' pronto' : '') + '"><div class="dib">' + (p.imagen ? '<img src="' + esc(p.imagen) + '" alt="" width="720" height="720" loading="lazy">' : '') + '</div>' +
-          '<div class="cu"><h4>' + esc(p.nombre) + '</h4><p>' + esc(p.texto) + '</p><span class="costo">' + (p.pronto ? '' : num(p.costo) + ' puntos') + '</span>' + boton(p) + '</div></article>';
+          '<div class="cu"><h4>' + esc(p.nombre) + '</h4><p>' + esc(p.texto) + '</p><span class="costo">' + (p.costo ? num(p.costo) + ' puntos' : '') + '</span>' + boton(p) + '</div></article>';
       }).join('') + '</div>' : '<div class="sin">Todavía no hay cosméticos de ' + esc(c.nombre) + '. Cuando salgan, los puntos que ya tengas también sirven aquí.</div>') + '</section>';
   }
   function elegir(j, c, sel) {
