@@ -334,9 +334,14 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 .glow{position:absolute; left:50%; bottom:-12%; width:min(80vmin,820px); aspect-ratio:1; margin-left:calc(min(80vmin,820px) / -2); border-radius:50%;
   background:radial-gradient(circle, rgba(255,111,174,.6), rgba(255,111,174,0) 66%); filter:blur(8px); z-index:1; pointer-events:none}
 .ring{position:absolute; left:50%; bottom:6%; width:min(62vmin,640px); aspect-ratio:1; margin-left:calc(min(62vmin,640px) / -2); border-radius:50%; border:2px dashed rgba(255,255,255,.4); z-index:1; pointer-events:none}
-.name{position:absolute; left:50%; top:17%; z-index:2; white-space:nowrap; font-family:var(--f-display); font-weight:900; font-size:clamp(56px,10.5vw,180px); line-height:.9; letter-spacing:.01em;
-  color:rgba(255,255,255,.16); -webkit-text-stroke:2px rgba(255,255,255,.6); transform:translate3d(-50%,0,0); pointer-events:none; user-select:none; will-change:transform; text-shadow:0 20px 50px rgba(10,0,24,.35)}
-.name b{font-weight:900; color:rgba(255,111,174,.4); -webkit-text-stroke:2px rgba(255,150,200,.95)}
+.ring{display:none}
+.name{position:absolute; left:50%; top:96px; z-index:6; white-space:nowrap; font-size:clamp(44px,5.6vw,88px); display:flex; flex-direction:column; align-items:flex-start; gap:.14em;
+  transform:translate3d(-50%,0,0); pointer-events:none; user-select:none; will-change:transform; color:#fff; text-shadow:0 6px 30px rgba(10,0,24,.45)}
+.name .nm-k{display:inline-flex; align-items:center; gap:10px; font:700 max(11px,.16em)/1 var(--f-body); letter-spacing:.16em; text-transform:uppercase; color:var(--accent)}
+.name .nm-k::before{content:""; width:26px; height:2px; border-radius:2px; background:currentColor}
+.name .nm-t{font:800 1em/.92 var(--f-head); letter-spacing:-.04em; color:#fff; -webkit-text-stroke:0}
+.name .nm-t b{font-weight:800; color:var(--accent); margin-left:.14em; -webkit-text-stroke:0}
+.name .nm-s{font:500 max(14px,.2em)/1.35 var(--f-body); letter-spacing:0; color:rgba(255,255,255,.75)}
 .char{position:absolute; left:50%; bottom:-7px; height:var(--ch,560px); aspect-ratio:492/658; margin-left:calc(var(--ch,560px) * -.3738); transform-origin:50% 100%; z-index:5; will-change:transform; pointer-events:none}
 .char img{display:block; width:100%; height:100%; animation:bob 5.5s ease-in-out infinite;
   filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(-22px 30px 26px rgba(10,0,24,.6)) drop-shadow(0 8px 10px rgba(10,0,24,.35))}
@@ -387,7 +392,8 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
   .track{height:290svh}
   .rail{left:0}
   .hint{left:50%; top:22%; transform:translateX(-50%)}
-  .name{top:20%; font-size:17vw}
+  .name{top:84px; font-size:10vw; align-items:center; text-align:center}
+  .name .nm-k,.name .nm-s{display:none}
   .ctrl{left:44%; right:8px; bottom:3svh; gap:10px}
   .ctrl .row2{gap:8px}
   .arrow{width:40px; height:40px}
@@ -655,7 +661,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
         <div class="glow" id="glow"></div>
         <div class="ring" id="ring"></div>
         <div class="hint mono" id="hint"><span>Sigue bajando</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
-        <div class="name" id="name" aria-hidden="true">Alexito<b>FS</b></div>
+        <div class="name" id="name" aria-hidden="true"><span class="nm-k">Editor de clips</span><span class="nm-t">Alexito<b>FS</b></span><span class="nm-s">Shorts para TikTok, Reels y YouTube</span></div>
         <div class="char" id="char"><img src="comisiones-media/personaje.png" alt="VTuber de Alexito saludando" width="492" height="658"></div>
         <div class="rail" id="rail" role="group" aria-roledescription="carrusel" aria-label="Clips del portafolio">
           <div class="cf" id="cf"></div>
@@ -1152,8 +1158,10 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
     if(nar){
       rail.style.left='0px'; M.railCx=W/2;
       /* pantalla vertical: la tarjeta se centra entre la barra y el personaje (sin hueco enorme) */
-      var charTop=H-ch*M.s1-10, off=Math.max(0,(charTop-84-(h+24))/2);
-      rail.style.top=(84+off)+'px';
+      var top0=nameEl.offsetTop+nameEl.offsetHeight+10, charTop=H-ch*M.s1-10, hf=charTop-top0+10;
+      if(h>hf&&hf>=260){ h=hf; w=h*9/16; rail.style.setProperty('--w',w+'px'); rail.style.setProperty('--h',h+'px'); }
+      var off=Math.max(0,(charTop-top0-(h+24))/2);
+      rail.style.top=(top0+off)+'px';
     }
     else{
       /* PC: el personaje queda pegado a la primera tarjeta (hueco chico) y el grupo se centra */
@@ -1161,10 +1169,17 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
       var L=Math.max(W*.015,(W-group)/2), cardCx=L+charW+gap+w*.5;
       M.cxf=(L+charW/2)/W;
       rail.style.left=(2*cardCx-W)+'px'; M.railCx=cardCx; rail.style.top='';
-      /* el titulo AlexitoFS se ajusta para quedar arriba del personaje y sin tapar las tarjetas */
+      /* el titulo se ajusta para quedar arriba del personaje y sin tapar las tarjetas */
       var nw=nameEl.offsetWidth, cl=cardCx-w*.5, avail=cl-gap-W*.012-8;
-      if(nw>avail&&avail>120){ nameEl.style.fontSize=(parseFloat(getComputedStyle(nameEl).fontSize)*avail/nw)+'px'; nw=avail; }
+      if(nw>avail&&avail>120){ nameEl.style.fontSize=(parseFloat(getComputedStyle(nameEl).fontSize)*avail/nw)+'px'; nw=nameEl.offsetWidth; }
       M.nameCx=Math.min(Math.max(L+charW/2,W*.012+nw/2),cl-gap-nw/2);
+      /* el personaje se achica si sus orejas tapan el titulo */
+      var room=(H+7-(nameEl.offsetTop+nameEl.offsetHeight+18))/M.s1;
+      if(!measure.redo&&ch>room&&room>320){ charEl.style.setProperty('--ch',room+'px'); measure.redo=1; ch=room;
+        charW=ch*.7477*M.s1; group=charW+gap+w*2.4; L=Math.max(W*.015,(W-group)/2); cardCx=L+charW+gap+w*.5; M.cxf=(L+charW/2)/W;
+        rail.style.left=(2*cardCx-W)+'px'; M.railCx=cardCx; cl=cardCx-w*.5;
+        M.nameCx=Math.min(Math.max(L+charW/2,W*.012+nw/2),cl-gap-nw/2); }
+      measure.redo=0;
     }
     update();
   }
