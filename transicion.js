@@ -90,3 +90,9 @@
     setTimeout(function () { location.href = u.href; }, ENTRADA);
   });
 })();
+
+/* celular: deja visible en el menú la página actual */
+(function () {
+  function centrar() { var a = document.querySelector('.barra .menu a[aria-current]'), m = a && a.parentNode; if (m && m.scrollWidth > m.clientWidth) m.scrollLeft = a.offsetLeft - (m.clientWidth - a.offsetWidth) / 2; }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', centrar); else centrar();
+})();

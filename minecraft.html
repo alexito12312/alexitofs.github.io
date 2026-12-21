@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <script src="intro.js?v=6"></script>
-<script src="transicion.js?v=6"></script>
+<script src="transicion.js?v=7"></script>
 <title>FurryLand · Minecraft · Alexito FS</title>
 <meta name="description" content="FurryLand, el server de Minecraft de AlexitoFS: rangos, items, armas, armaduras y donadores.">
 <link rel="stylesheet" href="estilo.css">
@@ -60,12 +60,13 @@ body:after{background:linear-gradient(rgba(16,9,30,.45),rgba(16,9,30,.7))}
 .mc-car .dots button:before{content:"";width:9px;height:9px;border-radius:2px;background:rgba(255,255,255,.4);transition:width .3s}
 .mc-car .dots button.on:before{width:22px;background:var(--accent)}
 .mc-sl.con-img{background:#20232b}
-.mc-sl.con-img .pic{position:absolute;inset:14px 14px 14px 50%;background:var(--img) no-repeat center/contain}
-.mc-sl.con-img:before{background:radial-gradient(60% 80% at 75% 50%,color-mix(in srgb,var(--c) 18%,transparent),transparent 70%)}
-.mc-sl.con-img .txt{max-width:50%;align-self:center}
+.mc-sl.con-img{aspect-ratio:16/8}
+.mc-sl.con-img .pic{position:absolute;inset:0;background:var(--img) no-repeat center/cover}
+.mc-sl.con-img:before{z-index:1;background:linear-gradient(90deg,rgba(10,4,20,.9) 0%,rgba(10,4,20,.6) 38%,transparent 70%),linear-gradient(0deg,rgba(10,4,20,.7),transparent 45%)}
+.mc-sl.con-img .txt{max-width:50%;align-self:flex-end;z-index:2}
 .mc-sl.con-img .tag{color:#140a1c}
 @media(max-width:640px){.mc-car .nav{display:none}.mc-sl{aspect-ratio:auto;min-height:330px}.mc-car .dots{left:0;right:0;justify-content:center;bottom:6px}
-  .mc-sl.con-img{min-height:480px}.mc-sl.con-img .pic{inset:12px 12px auto 12px;height:52%}.mc-sl.con-img .txt{max-width:none;align-self:flex-end}}
+  .mc-sl.con-img{aspect-ratio:auto;min-height:420px}.mc-sl.con-img .pic{bottom:auto;aspect-ratio:16/9}.mc-sl.con-img:before{background:linear-gradient(0deg,#160c22 48%,rgba(22,12,34,.6) 56%,transparent 64%)}.mc-sl.con-img .txt{max-width:none;align-self:flex-end}}
 
 /* ---------- categorías ---------- */
 .mc-tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 78px);z-index:50;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:clamp(40px,7vw,70px) 0 26px;padding:6px;border:1px solid var(--line);border-radius:16px;background:rgba(18,12,36,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -301,9 +302,10 @@ footer{text-align:center;padding:4rem 0 2.5rem}
 .mc-mapa .abajo{margin-top:10px;text-align:right;font-size:13px}
 .mc-mapa .abajo a{color:var(--accent)}
 @media (max-width:640px){.mc-mapa .marco{aspect-ratio:3/4}}
+@media(max-width:640px){.mc-tabs{top:72px;margin:28px -6px 20px;border-radius:14px}.mc-tabs button{padding:8px 12px}.mc-mapa .marco{min-height:0;aspect-ratio:4/3}.mc-mapa .abajo{text-align:center}}
 </style>
 
-<link rel="stylesheet" href="tema.css?v=11">
+<link rel="stylesheet" href="tema.css?v=12">
 </head>
 <body>
 <header class="barra"><div class="in"><a class="brand" href="index.html"><img src="img/avatar.jpg" alt="" width="30" height="30"><span>Alexito <b>FS</b></span></a><nav class="menu" aria-label="Páginas del sitio"><a href="index.html">Inicio</a><a href="comisiones.html">Comisiones</a><a href="minecraft.html" aria-current="page">Minecraft</a><a href="funnystudios.html">Funny Studios</a><a href="fanarts.html">Fanarts</a><a href="beneficios.html">Beneficios</a><a href="contacto.html">Contacto</a></nav><a class="cta" href="comisiones.html#contacto">Pedir comisión</a></div></header>

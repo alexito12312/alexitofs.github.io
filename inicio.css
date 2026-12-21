@@ -304,3 +304,9 @@ button.m-day:hover{border-color:var(--line-2)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* celular: el menú se desliza con un desvanecido a los lados */
+@media(max-width:720px){
+  .barra .menu{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);padding:0 22px 0 8px;scroll-padding-inline:24px}
+  .barra .menu a{padding:8px 10px}
+}
