@@ -113,6 +113,39 @@ window.FUNNY = {
 
     /* ---------------- en desarrollo ---------------- */
     {
+      nombre: 'Valle Sereno',
+      seccion: 'desarrollo',
+      descripcion: 'Juego de granja: empiezas con pala y pico en una parcela llena de hierba, rocas y árboles. Siembra, cosecha, arregla la casa del abuelo y enciende el Corazón del Valle para que la región vuelva a la vida.',
+      etiquetas: ['Godot', 'Celular', 'PC'],
+      estado: 'Prototipo',
+      color: '#7cc56a',
+      clip: M + 'granja.mp4',
+      portada: M + 'granja.jpg',
+      galeria: [M + 'granja-1.webp', M + 'granja-2.webp']
+    },
+    {
+      nombre: 'Agencia BioPista',
+      seccion: 'desarrollo',
+      descripcion: 'Aventura de investigación científica: eres el nuevo detective de una reserva natural. Junta pistas, compara pruebas y resuelve el misterio del lago al amanecer.',
+      etiquetas: ['Godot', 'PC', 'Para niños'],
+      estado: 'En desarrollo',
+      color: '#e8b65a',
+      clip: M + 'biopista.mp4',
+      portada: M + 'biopista.jpg',
+      galeria: [M + 'biopista-1.webp', M + 'biopista-2.webp', M + 'biopista-3.webp', M + 'biopista-4.webp']
+    },
+    {
+      nombre: 'EcoTaller',
+      seccion: 'desarrollo',
+      descripcion: 'Recicla de día y crea al atardecer: separa la basura en tu centro de reciclaje, fabrica cosas nuevas con lo que se puede reusar y dale vida al parque del barrio.',
+      etiquetas: ['Godot', 'Celular', 'Para niños'],
+      estado: 'Versión 0.1',
+      color: '#8fd16f',
+      clip: M + 'ecotaller.mp4',
+      portada: M + 'ecotaller.jpg',
+      galeria: [M + 'ecotaller-1.webp', M + 'ecotaller-2.webp', M + 'ecotaller-3.webp', M + 'ecotaller-4.webp']
+    },
+    {
       nombre: 'Patos con Chispa',
       seccion: 'desarrollo',
       descripcion: 'La Profe Chispa enseña electricidad: conecta cables, pilas y focos para devolverle la luz al estanque de los patitos.',
