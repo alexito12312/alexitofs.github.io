@@ -42,6 +42,19 @@ window.FUNNY = {
       enlace: 'https://funny-studios.itch.io/mi-taller-mecanico',
       textoEnlace: 'Jugar en itch.io'
     },
+    {
+      nombre: 'Mi Primer Negocio',
+      seccion: 'itch',
+      descripcion: 'Empiezas en la calle con un carrito de limonada y $20. Fija tus precios, da el cambio, ahorra y reparte tus tardes entre trabajar, estudiar y descansar… y cuidado con los fraudes. Para niños y niñas de 10 a 15 años.',
+      etiquetas: ['Godot', 'Navegador', 'Para niños'],
+      estado: 'Demo gratis',
+      color: '#5fd39a',
+      clip: M + 'dinero.mp4',
+      portada: M + 'dinero.jpg',
+      galeria: [M + 'negocio-portada.webp', M + 'negocio-1.webp', M + 'negocio-2.webp', M + 'negocio-3.webp', M + 'negocio-4.webp', M + 'negocio-5.webp', M + 'negocio-6.webp'],
+      enlace: 'https://funny-studios.itch.io/mi-primer-negocio-demo',
+      textoEnlace: 'Jugar en itch.io'
+    },
 
     /* ---------------- Roblox ---------------- */
     {
@@ -120,17 +133,6 @@ window.FUNNY = {
       clip: M + 'conejo.mp4',
       portada: M + 'conejo.jpg',
       galeria: [M + 'conejo-1.webp', M + 'conejo-2.webp', M + 'conejo-3.webp', M + 'conejo-4.webp']
-    },
-    {
-      nombre: 'Juego del dinero',
-      seccion: 'desarrollo',
-      descripcion: 'Maneja tu dinero, tu tiempo y tu energía mientras tu negocio crece de un puesto de limonada a una empresa.',
-      etiquetas: ['Godot', 'Celular', 'Para niños'],
-      estado: 'Alpha 21',
-      color: '#5fd39a',
-      clip: M + 'dinero.mp4',
-      portada: M + 'dinero.jpg',
-      galeria: [M + 'dinero-1.webp', M + 'dinero-2.webp', M + 'dinero-3.webp', M + 'dinero-4.webp']
     }
   ]
 };
