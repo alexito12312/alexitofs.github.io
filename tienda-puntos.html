@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="intro.js?v=6"></script>
+<script src="transicion.js?v=7"></script>
+<title>Tienda de puntos · Funny Studios · Alexito FS</title>
+<meta name="description" content="Gana puntos viendo los directos de Alexito FS y cámbialos por cosméticos en los juegos de Funny Studios: Minecraft y Roblox.">
+<meta name="theme-color" content="#150c1f">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="tema.css?v=12">
+<style>
+  .rc-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:40px;align-items:center}
+  .rc-hero .logo{display:block;height:30px;width:auto;margin:0 0 14px}
+  .rc-hero .lede{max-width:36rem;font-size:1.05rem!important;color:var(--fg)!important;opacity:.85}
+  .vivo{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:var(--fg);font-weight:600;font-size:.92rem;text-decoration:none}
+  .vivo i{width:9px;height:9px;border-radius:50%;background:#ff4d4d}
+  .saldo{background:var(--card);border:1px solid var(--line-strong);border-radius:14px;padding:22px}
+  .saldo .num-g{font:800 3.2rem/1 var(--f-head);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .saldo .num-g small{font:600 1rem/1 var(--f-body);letter-spacing:0;color:var(--mute);margin-left:8px}
+  .saldo p{margin:0;color:var(--mute);font-size:.94rem;line-height:1.5}
+  .saldo .quien{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;font-weight:600}
+  .saldo .btn{width:100%;justify-content:center;margin-top:16px}
+  .liga{background:none;border:0;padding:6px 0;color:var(--mute);font:600 .86rem/1.2 var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .liga:hover{color:var(--fg)}
+  .barra-p{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:14px 0 8px}
+  .barra-p i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+
+  .rc-sec{padding-top:60px}
+  .rc-sec h2{margin:0;font:750 clamp(1.6rem,3vw,2.1rem)/1.1 var(--f-head);letter-spacing:-.025em}
+  .rc-sec>p{margin:6px 0 20px;color:var(--mute);font-size:.98rem;max-width:62ch}
+  .filtros{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+  .cats{display:flex;gap:4px 24px;flex-wrap:wrap;margin:14px 0 26px;border-bottom:1px solid var(--line)}
+  .cats button{min-height:44px;padding:0 2px;margin-bottom:-1px;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:600 .95rem/1 var(--f-body);cursor:pointer}
+  .cats button:hover{color:var(--fg)}
+  .cats button[aria-pressed=true]{color:var(--fg);border-color:var(--accent)}
+  .filtros button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(26,17,32,.6);color:var(--mute);font:600 .92rem/1 var(--f-body);cursor:pointer}
+  .filtros button:hover{color:var(--fg);border-color:var(--line-strong)}
+  .filtros button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .juego-b{margin-bottom:44px}
+  .juego-b header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .juego-b h3{margin:0;font:750 1.35rem/1.15 var(--f-head)}
+  .juego-b .der{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+  .juego-b .cta-j{color:var(--mute);font-size:.92rem;font-weight:600}
+  .juego-b .btn{min-height:40px}
+  .premios{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .premio{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .premio .dib{aspect-ratio:1;overflow:hidden;background:radial-gradient(90% 75% at 50% 38%,color-mix(in srgb,var(--c) 46%,#21132c),#150c1f 92%)}
+  .premio .dib img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
+  .premio:hover .dib img{transform:scale(1.04)}
+  .premio .cu{display:flex;flex-direction:column;gap:8px;padding:16px;flex:1}
+  .premio h4{margin:0;font:700 1.05rem/1.2 var(--f-head)}
+  .premio p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.45}
+  .premio .costo{margin-top:auto;padding-top:6px;font-weight:700;font-variant-numeric:tabular-nums}
+  .premio .btn{width:100%;justify-content:center;min-height:42px}
+  .premio .btn:disabled{opacity:1;background:transparent;color:var(--mute);border-color:var(--line);cursor:default}
+  @media(min-width:861px){
+    .premios{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .premio{grid-column:span 2}
+    .premio:not(.pronto){grid-column:span 3;flex-direction:row}
+    .premio:not(.pronto) .dib{flex:0 0 52%}
+    .premio:not(.pronto) .cu{padding:24px;gap:10px}
+    .premio:not(.pronto) h4{font-size:1.4rem}
+    .premio:not(.pronto) p{font-size:1rem}
+    .premio:not(.pronto) .costo{font-size:1.15rem}
+    .premio.pronto .dib{aspect-ratio:5/4}
+  }
+  .sin{padding:20px 22px;border:1px dashed var(--line-strong);border-radius:14px;color:var(--mute);font-size:.95rem}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .pasos{list-style:none;counter-reset:p;margin:20px 0 0;padding:0;display:grid;gap:18px}
+  .pasos li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:14px;color:var(--mute);line-height:1.5}
+  .pasos li:before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card-2);color:var(--fg);font-weight:700}
+  .pasos b{display:block;color:var(--fg)}
+  .tabla{width:100%;border-collapse:collapse;margin-top:16px;font-size:.95rem}
+  .tabla td{padding:11px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tabla td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tabla small{display:block;color:var(--mute);font-size:.84rem}
+  .tabla tr.tu td{color:var(--accent-2)}
+  .nota{margin-top:56px;color:var(--mute);font-size:.88rem;line-height:1.55;max-width:70ch}
+  .nota summary{cursor:pointer;color:var(--fg);font-weight:600}
+
+  dialog{width:min(430px,calc(100% - 32px));border:1px solid var(--line-strong);border-radius:16px;background:#1b1124;color:var(--fg);padding:24px;margin:auto}
+  dialog::backdrop{background:rgba(5,4,6,.75)}
+  dialog h3{margin:0 0 8px;font:750 1.3rem/1.15 var(--f-head)}
+  dialog p{margin:0 0 14px;color:var(--mute);line-height:1.5}
+  dialog input{width:100%;box-sizing:border-box;height:54px;border-radius:12px;border:1px solid var(--line-strong);background:#120a19;color:var(--fg);font:700 1.5rem/1 ui-monospace,Consolas,monospace;letter-spacing:.22em;text-align:center;text-transform:uppercase}
+  dialog .fila{display:flex;gap:10px;margin-top:16px}
+  dialog .fila .btn{flex:1;justify-content:center}
+  .err{color:#ff9d9d!important;margin:12px 0 0!important}
+  .err:empty{display:none}
+  .aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1500;max-width:calc(100% - 32px);padding:13px 18px;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:600;font-size:.94rem}
+  [hidden]{display:none!important}
+  @media(max-width:860px){.rc-hero,.dos{grid-template-columns:minmax(0,1fr)}.rc-hero{gap:26px}}
+  @media(max-width:520px){.premios{grid-template-columns:1fr 1fr;gap:12px}.premio .cu{padding:12px}.premio:last-child:nth-child(odd){grid-column:1/-1}.premio:last-child:nth-child(odd) .dib{aspect-ratio:5/4}}
+  @media(max-width:340px){.premios{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.premio .dib img{transition:none}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="in"><a class="brand" href="index.html"><img src="img/avatar.jpg" alt="" width="30" height="30"><span>Alexito <b>FS</b></span></a><nav class="menu" aria-label="Páginas del sitio"><a href="index.html">Inicio</a><a href="comisiones.html">Comisiones</a><a href="minecraft.html">Minecraft</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html" aria-current="page">Tienda de puntos</a><a href="fanarts.html">Fanarts</a><a href="beneficios.html">Beneficios</a><a href="contacto.html">Contacto</a></nav><a class="cta" href="comisiones.html#contacto">Pedir comisión</a></div></header>
+
+<main class="wrap">
+  <section class="hero rc-hero">
+    <div>
+      <img class="logo" src="minecraft-media/logo-funny-studios.webp" alt="Funny Studios" width="600" height="100">
+      <h1>Tienda de puntos</h1>
+      <p class="lede">Mira mis directos, junta puntos y cámbialos por cosméticos en mis juegos. Es una sola cuenta para Minecraft y Roblox.</p>
+      <a class="vivo" id="vivo" hidden target="_blank" rel="noopener"><i></i>Estoy en directo: ven a juntar puntos</a>
+    </div>
+    <div class="saldo" id="saldo" aria-live="polite"><p>Cargando…</p></div>
+  </section>
+
+  <section class="rc-sec" id="premios">
+    <h2>Qué puedes canjear</h2>
+    <p>Todo es cosmético: cambia cómo te ves, no te da ventaja sobre nadie.</p>
+    <div class="filtros" id="filtros" role="group" aria-label="Elegir juego"></div>
+    <div class="cats" id="cats" role="group"></div>
+    <div id="juegos"></div>
+  </section>
+
+  <section class="rc-sec dos">
+    <div>
+      <h2>Cómo se ganan</h2>
+      <ol class="pasos" id="pasos"></ol>
+    </div>
+    <div id="ranking" hidden>
+      <h2>Quién tiene más puntos ganados</h2>
+      <table class="tabla"><tbody id="top"></tbody></table>
+    </div>
+  </section>
+
+  <section class="rc-sec dos" id="historial" hidden>
+    <div><h2>Tus canjes</h2><table class="tabla"><tbody id="canjes"></tbody></table></div>
+    <div><h2>Tus directos</h2><table class="tabla"><tbody id="directos"></tbody></table></div>
+  </section>
+
+  <details class="nota"><summary>Qué datos guarda esta página</summary>
+    <p>Al entrar, Twitch solo me confirma tu nombre de usuario y tu número de cuenta: no veo tu correo ni tu contraseña, y no puedo hacer nada en tu cuenta. Guardo eso, tus puntos, tus canjes y el nombre de las cuentas de juego que vincules. En los directos se cuentan puntos para los usuarios que están en el chat. Si entras aquí, tu nombre puede salir en la lista de quienes más puntos han ganado. Los puntos no son dinero, no se compran ni se venden. Para borrar tus datos, escríbeme en <a href="contacto.html">Contacto</a>.</p>
+  </details>
+</main>
+
+<dialog id="dCanje"><h3 id="cT"></h3><p id="cP"></p><p class="err" id="cE" role="alert"></p><div class="fila"><button class="btn" type="button" data-cerrar>Cancelar</button><button class="btn btn-primary" type="button" id="cOk">Canjear</button></div></dialog>
+<dialog id="dLiga"><form id="lF"><h3 id="lT"></h3><p id="lP"></p><input id="lC" maxlength="6" minlength="6" required autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de 6 letras"><p class="err" id="lE" role="alert"></p><div class="fila"><button class="btn" type="button" data-cerrar>Cancelar</button><button class="btn btn-primary" type="submit">Vincular</button></div></form></dialog>
+<div class="aviso" id="aviso" role="status" hidden></div>
+
+<footer class="pie"><div class="in"><span>© 2026 Alexito FS · Funny Studios</span><nav aria-label="Redes"><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav></div></footer>
+
+<script src="tienda-puntos.js?v=1"></script>
+</body>
+</html>
