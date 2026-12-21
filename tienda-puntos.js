@@ -66,7 +66,7 @@
     if (YO && YO.cuentas[j.id]) der += '<span class="cta-j">Vinculado con ' + esc(YO.cuentas[j.id]) + '</span>';
     else if (YO && j.categorias.some(function (x) { return x.activo; })) der += '<button class="btn" type="button" data-liga="' + esc(j.id) + '">Vincular mi cuenta de ' + esc(j.nombre) + '</button>';
     $('juegos').innerHTML = '<section class="juego-b" style="--c:' + esc(j.color) + '"><header><h3>' + esc(c.nombre) + '</h3><div class="der">' + der + '</div></header>' +
-      (ps.length ? '<div class="premios">' + ps.map(function (p) {
+      (ps.length ? '<div class="premios' + (ps.filter(function (p) { return p.pronto; }).length % 3 === 1 ? ' de4' : '') + '">' + ps.map(function (p) {
         return '<article class="premio' + (p.pronto ? ' pronto' : '') + '"><div class="dib">' + (p.imagen ? '<img src="' + esc(p.imagen) + '" alt="" width="720" height="720" loading="lazy">' : '') + '</div>' +
           '<div class="cu"><h4>' + esc(p.nombre) + '</h4><p>' + esc(p.texto) + '</p><span class="costo">' + (p.pronto ? '' : num(p.costo) + ' puntos') + '</span>' + boton(p) + '</div></article>';
       }).join('') + '</div>' : '<div class="sin">Todavía no hay cosméticos de ' + esc(c.nombre) + '. Cuando salgan, los puntos que ya tengas también sirven aquí.</div>') + '</section>';
