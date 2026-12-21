@@ -394,7 +394,8 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
   .hint{left:50%; top:22%; transform:translateX(-50%)}
   .name{top:84px; font-size:10vw; align-items:center; text-align:center}
   .name .nm-k,.name .nm-s{display:none}
-  .ctrl{left:44%; right:8px; bottom:3svh; gap:10px}
+  .ctrl{left:0; right:0; bottom:max(16px,3svh); gap:10px; padding:0 16px}
+  .cap{max-width:none; flex:1}
   .ctrl .row2{gap:8px}
   .arrow{width:40px; height:40px}
   .cap b{font-size:22px}
@@ -1158,10 +1159,12 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
     if(nar){
       rail.style.left='0px'; M.railCx=W/2;
       /* pantalla vertical: la tarjeta se centra entre la barra y el personaje (sin hueco enorme) */
-      var top0=nameEl.offsetTop+nameEl.offsetHeight+10, charTop=H-ch*M.s1-10, hf=charTop-top0+10;
-      if(h>hf&&hf>=260){ h=hf; w=h*9/16; rail.style.setProperty('--w',w+'px'); rail.style.setProperty('--h',h+'px'); }
-      var off=Math.max(0,(charTop-top0-(h+24))/2);
-      rail.style.top=(top0+off)+'px';
+      /* celular: el personaje se despide al bajar y el clip ocupa la pantalla */
+      var top0=nameEl.offsetTop+nameEl.offsetHeight+14, room=H-top0-ctrl.offsetHeight-Math.max(16,H*.03)-40;
+      h=Math.max(260,Math.min(room,600)); w=h*9/16;
+      if(w>W*.66){w=W*.66;h=w*16/9;}
+      rail.style.setProperty('--w',w+'px'); rail.style.setProperty('--h',h+'px');
+      rail.style.top=(top0+Math.max(0,(room-h)/2))+'px';
     }
     else{
       /* PC: el personaje queda pegado a la primera tarjeta (hueco chico) y el grupo se centra */
@@ -1193,6 +1196,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
     var m=sm(.06,.5,p), tx=-(0.5-M.cxf)*M.W*m, sc=M.s0+(M.s1-M.s0)*m;
     charEl.style.transform='translate3d('+tx+'px,0,0) scale('+sc+') rotate('+(-3*(1-m))+'deg)';
     glow.style.transform='translate3d('+(tx*.55)+'px,0,0)';
+    var fo=M.nar?1-sm(.3,.55,p):1; charEl.style.opacity=fo; glow.style.opacity=fo;
     var nx=M.nar?Math.max(innerWidth<700?0:tx*.55,-(M.W/2-nameEl.offsetWidth/2-10)):(M.nameCx-M.W/2)*m;
     nameEl.style.transform='translate3d(calc(-50% + '+nx+'px),'+(m*10)+'px,0)';
     ring.style.transform='translate3d('+(tx*.3)+'px,'+(m*-18)+'px,0)';
