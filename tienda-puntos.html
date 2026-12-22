@@ -26,6 +26,17 @@
   .saldo p{margin:0;color:var(--mute);font-size:.94rem;line-height:1.5}
   .saldo .quien{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;font-weight:600}
   .saldo .btn{width:100%;justify-content:center;margin-top:16px}
+  .saldo .btn+.btn{margin-top:10px}
+  .saldo .chico{margin-top:12px;font-size:.88rem}
+  .cod{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .cod label{display:block;margin-bottom:8px;font-weight:600;font-size:.92rem}
+  .cod div{display:flex;gap:10px}
+  .cod input{flex:1;min-width:0;height:44px;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-strong);background:#120a19;color:var(--fg);font:700 1.1rem/1 ui-monospace,Consolas,monospace;letter-spacing:.16em;text-align:center;text-transform:uppercase}
+  .saldo .cod .btn{width:auto;margin:0;min-height:44px}
+  .saldo .cod .err{margin-top:8px}.saldo .cod .err:empty{display:none}
+  .tabla td .btn{min-height:38px}
+  .dueno p{margin:8px 0;color:var(--mute)}
+  .dueno .fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .liga{background:none;border:0;padding:6px 0;color:var(--mute);font:600 .86rem/1.2 var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .liga:hover{color:var(--fg)}
   .barra-p{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:14px 0 8px}
@@ -149,13 +160,20 @@
     </div>
   </section>
 
+  <section class="rc-sec dos" id="perfil" hidden>
+    <div><h2>Tus cuentas</h2><table class="tabla"><tbody id="cuentas"></tbody></table></div>
+    <div class="dueno" id="dueno" hidden><h2>Códigos en tu directo</h2><p id="dT"></p><p id="dO"></p>
+      <p>Con la fuente abierta en OBS sale uno solo cada media hora. También puedes sacarlo tú, por ejemplo si estás solo en TikTok.</p>
+      <div class="fila"><button class="btn btn-primary" type="button" data-saca>Sacar un código ahora</button><button class="btn" type="button" id="dCopia">Copiar dirección para OBS</button></div></div>
+  </section>
+
   <section class="rc-sec dos" id="historial" hidden>
     <div><h2>Tus canjes</h2><table class="tabla"><tbody id="canjes"></tbody></table></div>
     <div><h2>Tus directos</h2><table class="tabla"><tbody id="directos"></tbody></table></div>
   </section>
 
   <details class="nota"><summary>Qué datos guarda esta página</summary>
-    <p>Al entrar, Twitch solo me confirma tu nombre de usuario y tu número de cuenta: no veo tu correo ni tu contraseña, y no puedo hacer nada en tu cuenta. Guardo eso, tus puntos, tus canjes y el nombre de las cuentas de juego que vincules. En los directos se cuentan puntos para los usuarios que están en el chat. Si entras aquí, tu nombre puede salir en la lista de quienes más puntos han ganado. Los puntos no son dinero, no se compran ni se venden. Para borrar tus datos, escríbeme en <a href="contacto.html">Contacto</a>.</p>
+    <p>Al entrar, Twitch solo me confirma tu nombre de usuario y tu número de cuenta: no veo tu correo ni tu contraseña, y no puedo hacer nada en tu cuenta. Si entras con Minecraft, solo recibo tu nombre y tu número de jugador. Guardo eso, tus puntos, tus canjes y el nombre de las cuentas de juego que vincules. En los directos se cuentan puntos para los usuarios que están en el chat. Si entras aquí, tu nombre puede salir en la lista de quienes más puntos han ganado. Los puntos no son dinero, no se compran ni se venden. Para borrar tus datos, escríbeme en <a href="contacto.html">Contacto</a>.</p>
   </details>
 </main>
 
@@ -165,6 +183,6 @@
 
 <footer class="pie"><div class="in"><span>© 2026 Alexito FS · Funny Studios</span><nav aria-label="Redes"><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav></div></footer>
 
-<script src="tienda-puntos.js?v=4"></script>
+<script src="tienda-puntos.js?v=5"></script>
 </body>
 </html>

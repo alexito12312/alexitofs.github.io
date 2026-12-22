@@ -32,22 +32,41 @@
   function pintarSaldo() {
     var c = $('saldo');
     if (!YO) {
-      c.innerHTML = '<p>Entra con tu cuenta de Twitch para ver tus puntos. Si ya estuviste en un directo, puede que tengas algunos esperándote.</p><button class="btn btn-primary" type="button" data-entrar>Entrar con Twitch</button>';
+      c.innerHTML = '<p>Entra para ver tus puntos. Si ya estuviste en un directo de Twitch, puede que tengas algunos esperándote.</p><button class="btn btn-primary" type="button" data-entrar>Entrar con Twitch</button>' +
+        '<button class="btn" type="button" data-entrarj>Entrar con Minecraft</button><p class="chico">¿Me ves en TikTok, Kick o YouTube? Entra con Minecraft y usa los códigos que salen en el directo.</p>';
       return;
     }
     var sig = D.premios.filter(function (p) { return !p.pronto && YO.unicos.indexOf(p.id) < 0 && p.costo > YO.saldo; }).sort(function (a, b) { return a.costo - b.costo; })[0];
     c.innerHTML = '<div class="quien"><span>' + esc(YO.nombre) + '</span><button class="liga" type="button" data-salir>Salir</button></div>' +
       '<div class="num-g">' + num(YO.saldo) + '<small>' + (YO.saldo === 1 ? 'punto' : 'puntos') + '</small></div>' +
       (sig ? '<div class="barra-p"><i style="width:' + Math.max(2, Math.round(YO.saldo / sig.costo * 100)) + '%"></i></div><p>Te faltan ' + num(sig.costo - YO.saldo) + ' para ' + esc(sig.nombre) + '.</p>'
-        : '<p style="margin-top:12px">Has ganado ' + num(YO.ganado) + ' en total.</p>');
+        : '<p style="margin-top:12px">Has ganado ' + num(YO.ganado) + ' en total.</p>') +
+      '<form class="cod" id="pF"><label for="pC">Código del directo</label><div><input id="pC" maxlength="6" minlength="6" required autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" type="submit">Usar</button></div><p class="err" id="pE" role="alert"></p></form>';
   }
+
+  /* con qué cuentas está unido el perfil */
+  function pintarCuentas() {
+    $('perfil').hidden = !YO; $('dueno').hidden = !(YO && YO.dueno); if (!YO) return;
+    var fila = function (n, v, b) { return '<tr><td>' + n + '<small>' + v + '</small></td><td>' + (b || '') + '</td></tr>'; };
+    $('cuentas').innerHTML = fila('Twitch', YO.twitch ? esc(YO.twitch) : 'Sin conectar', YO.twitch ? 'Conectada' : '<button class="btn" type="button" data-conectar>Conectar</button>') +
+      D.juegos.filter(function (j) { return YO.cuentas[j.id] || j.categorias.some(function (c) { return c.activo; }) || j.id === 'minecraft'; }).map(function (j) {
+        return fila(esc(j.nombre), YO.cuentas[j.id] ? esc(YO.cuentas[j.id]) : 'Sin conectar', YO.cuentas[j.id] ? 'Conectada' : '<button class="btn" type="button" data-liga="' + esc(j.id) + '">Conectar</button>');
+      }).join('') + fila('Kick', 'Mientras tanto, usa los códigos del directo', 'Próximamente') + fila('YouTube', 'Mientras tanto, usa los códigos del directo', 'Próximamente');
+  }
+  function pintarDueno(d) {
+    var u = API + '/web/obs#' + d.clave;
+    $('dT').textContent = d.codigo ? 'En pantalla: ' + d.codigo + ', quedan ' + Math.ceil(d.quedan / 60) + ' min.' : 'Ahora no hay ningún código en pantalla.';
+    $('dO').textContent = d.obs ? 'OBS está mostrando los códigos.' : 'OBS todavía no tiene abierta la fuente de los códigos.';
+    $('dCopia').onclick = function () { navigator.clipboard.writeText(u).then(function () { aviso('Dirección copiada. Pégala en una fuente de navegador de OBS, de 640 por 260.'); }, function () { aviso('No se pudo copiar.'); }); };
+  }
+  function verDueno(nuevo) { return pedir('dueno', nuevo).then(pintarDueno).catch(function (e) { aviso(e.message); }); }
 
   function boton(p) {
     var j = juegoDe(p.juego), no = function (t) { return '<button class="btn" type="button" disabled>' + t + '</button>'; };
     if (p.pronto) return no('Próximamente');
     if (YO && YO.unicos.indexOf(p.id) >= 0) return no('Ya lo tienes');
     if (!catDe(p.juego, p.cat).activo) return no('Aún no abre');
-    if (!YO) return '<button class="btn" type="button" data-entrar>Entrar para canjear</button>';
+    if (!YO) return '<button class="btn" type="button" data-arriba>Entrar para canjear</button>';
     if (!YO.cuentas[j.id]) return '<button class="btn" type="button" data-liga="' + esc(j.id) + '">Vincular ' + esc(j.nombre) + '</button>';
     if (YO.saldo < p.costo) return no('Te faltan ' + num(p.costo - YO.saldo));
     return '<button class="btn btn-primary" type="button" data-canje="' + esc(p.id) + '">Canjear</button>';
@@ -95,8 +114,9 @@
   var fecha = function (s) { return new Date(s * 1000).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }); };
   function pintarResto() {
     var g = D.ganar, v = $('vivo'); v.hidden = !D.en_vivo; v.href = 'https://www.twitch.tv/' + encodeURIComponent(D.canal);
-    $('pasos').innerHTML = '<li><span><b>Entra al directo en Twitch</b>Con tu cuenta iniciada, en twitch.tv/' + esc(D.canal) + '. Cada ' + g.minutos + ' minutos ganas ' + g.presente + ' puntos.</span></li>' +
+    $('pasos').innerHTML = '<li><span><b>Mírame en Twitch</b>Con tu cuenta iniciada, en twitch.tv/' + esc(D.canal) + '. Cada ' + g.minutos + ' minutos ganas ' + g.presente + ' puntos.</span></li>' +
       '<li><span><b>Platica en el chat</b>Si escribiste hace poco, ganas ' + g.activo + ' en lugar de ' + g.presente + '.</span></li>' +
+      '<li><span><b>¿Me ves en TikTok, Kick o YouTube?</b>De vez en cuando sale un código en pantalla. Escríbelo aquí antes de que venza y completas hasta ' + g.codigo + ' puntos de ese rato.</span></li>' +
       '<li><span><b>Vincula tu juego una vez</b>El juego te da un código y lo escribes aquí. Después canjeas cuando quieras.</span></li>';
     $('ranking').hidden = !D.ranking.length;
     $('top').innerHTML = D.ranking.map(function (r, i) { return '<tr' + (YO && YO.nombre === r.nombre ? ' class="tu"' : '') + '><td>' + (i + 1) + '. ' + esc(r.nombre) + '</td><td>' + num(r.ganado) + '</td></tr>'; }).join('');
@@ -108,10 +128,10 @@
     }).join('') || '<tr><td>Todavía no canjeas nada.</td><td></td></tr>';
     $('directos').innerHTML = YO.directos.map(function (d) {
       var h = Math.floor(d.minutos / 60), m = d.minutos % 60, p = d.dia.split('-');
-      return '<tr><td>' + new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }) + '<small>' + (h ? h + ' h ' : '') + (m ? m + ' min' : '') + '</small></td><td>+' + num(d.puntos) + '</td></tr>';
+      return '<tr><td>' + new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }) + '<small>' + (h ? h + ' h ' : '') + (m ? m + ' min' : h ? '' : 'Con códigos del directo') + '</small></td><td>+' + num(d.puntos) + '</td></tr>';
     }).join('') || '<tr><td>Aún no cuentas directos.</td><td></td></tr>';
   }
-  function pintar() { pintarSaldo(); pintarJuegos(); pintarResto(); }
+  function pintar() { pintarSaldo(); pintarJuegos(); pintarResto(); pintarCuentas(); }
 
   var tAviso; function aviso(t) { $('aviso').textContent = t; $('aviso').hidden = false; clearTimeout(tAviso); tAviso = setTimeout(function () { $('aviso').hidden = true; }, 6000); }
   function refrescar() { return pedir('yo').then(function (y) { YO = y; pintar(); }); }
@@ -121,16 +141,20 @@
     return pedir('inicio').then(function (d) {
       D = d;
       var token = vuelta(d);
-      return (token ? pedir('entrar', { token: token }).then(function (r) { sesion = r.sesion; guardar(CLAVE, sesion, localStorage); }) : Promise.resolve())
+      var une = token && sesion && leer('fsConecta', sessionStorage); guardar('fsConecta', null, sessionStorage);
+      return (une ? pedir('conectar', { token: token }).then(function () { setTimeout(function () { aviso('Tu Twitch quedó conectado. Si ya tenía puntos, se sumaron.'); }, 0); }, function (e) { if (e.codigo === 401) throw e; err = e; })
+        : token ? pedir('entrar', { token: token }).then(abre) : Promise.resolve())
         .then(function () { return sesion ? pedir('yo').then(function (y) { YO = y; }) : null; }).catch(function (e) { if (e.codigo !== 401) err = e; });
-    }).then(function () { pintar(); if (err) aviso(err.message); }, function (e) {
+    }).then(function () { pintar(); if (err) aviso(err.message); if (YO && YO.dueno) verDueno(); }, function (e) {
       $('saldo').innerHTML = '<p>' + esc(e.message) + '</p><button class="btn" type="button" data-reintentar>Intentar de nuevo</button>';
     });
   }
 
   /* ---------- entrar con Twitch ---------- */
   var AQUI = location.origin + location.pathname;
-  function entrar() {
+  function abre(r) { sesion = r.sesion; guardar(CLAVE, sesion, localStorage); }
+  function entrar(conecta) {
+    guardar('fsConecta', conecta ? '1' : null, sessionStorage);
     var b = new Uint8Array(16); crypto.getRandomValues(b);
     var st = [].map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
     guardar('fsEstado', st, sessionStorage);
@@ -148,7 +172,7 @@
   }
 
   /* ---------- acciones ---------- */
-  var canje = null, ligaJ = null;
+  var canje = null, ligaJ = null, ligaE = false;
   function abrirCanje(id) {
     var p = D.premios.filter(function (x) { return x.id === id; })[0], j = juegoDe(p.juego);
     canje = { premio: id, canje: uuid() };       /* el mismo id si reintenta: así no se cobra dos veces */
@@ -166,19 +190,29 @@
       $('dCanje').close(); aviso('Listo. ' + (catDe(p.juego, p.cat).recoger || 'Entra al juego para recibirlo.')); return refrescar();
     }).catch(function (e) { $('cE').textContent = e.message; if (e.codigo === 401) { $('dCanje').close(); pintar(); } }).then(function () { b.disabled = false; });
   };
-  function abrirLiga(id) {
-    ligaJ = juegoDe(id); $('lT').textContent = 'Vincular ' + ligaJ.nombre; $('lE').textContent = ''; $('lC').value = '';
+  function abrirLiga(id, entra) {
+    ligaJ = juegoDe(id); ligaE = entra; $('lT').textContent = (entra ? 'Entrar con ' : 'Vincular ') + ligaJ.nombre; $('lF').querySelector('[type=submit]').textContent = entra ? 'Entrar' : 'Vincular'; $('lE').textContent = ''; $('lC').value = '';
     $('lP').textContent = (ligaJ.codigo || 'Pide tu código dentro del juego') + ' y copia aquí el código que te salga.';
     $('dLiga').showModal(); $('lC').focus();
   }
   $('lF').onsubmit = function (e) {
     e.preventDefault(); var b = this.querySelector('[type=submit]'); b.disabled = true; $('lE').textContent = '';
-    pedir('vincular', { codigo: $('lC').value.trim() }).then(function () { $('dLiga').close(); aviso('Tu cuenta quedó vinculada.'); return refrescar(); })
+    pedir(ligaE ? 'entrar_juego' : 'vincular', { codigo: $('lC').value.trim() }).then(function (r) { if (ligaE) abre(r); $('dLiga').close(); aviso(ligaE ? 'Listo, ya entraste.' : 'Tu cuenta quedó vinculada.'); return refrescar(); })
       .catch(function (x) { $('lE').textContent = x.message; }).then(function () { b.disabled = false; });
   };
+  document.addEventListener('submit', function (e) {
+    if (e.target.id !== 'pF') return; e.preventDefault();
+    var b = e.target.querySelector('button'); b.disabled = true; $('pE').textContent = '';
+    pedir('pantalla', { codigo: $('pC').value.trim() }).then(function (r) { aviso('Ganaste ' + num(r.puntos) + (r.puntos === 1 ? ' punto.' : ' puntos.')); return refrescar(); })
+      .catch(function (x) { if (x.codigo === 401) { pintar(); aviso(x.message); } else if ($('pE')) $('pE').textContent = x.message; }).then(function () { b.disabled = false; });
+  });
   document.addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return; var d = t.dataset;
     if ('entrar' in d) entrar();
+    else if ('conectar' in d) entrar(true);
+    else if ('entrarj' in d) abrirLiga('minecraft', true);
+    else if ('arriba' in d) { $('saldo').scrollIntoView({ block: 'center' }); var x = $('saldo').querySelector('button'); if (x) x.focus({ preventScroll: true }); }
+    else if ('saca' in d) verDueno({});
     else if ('salir' in d) pedir('salir', {}).catch(function () {}).then(function () { sesion = null; YO = null; guardar(CLAVE, null, localStorage); pintar(); });
     else if ('reintentar' in d) cargar();
     else if ('cerrar' in d) t.closest('dialog').close();
