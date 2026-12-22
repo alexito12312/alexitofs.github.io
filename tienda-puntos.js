@@ -7,7 +7,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var num = function (n) { return Number(n || 0).toLocaleString('es-MX'); };
-  var D = null, YO = null, ver = location.hash.slice(1).split('/'), verJ = ver[0], verC = ver[1];
+  var D = null, YO = null, ver = location.hash.slice(1).split('/'), verJ = ver[0], verC = ver[1], verS = ver[2] || '';
+  var RAREZA = { comun: 'Común', raro: 'Raro', epico: 'Épico', legendario: 'Legendario' };
 
   function guardar(k, v, s) { try { v == null ? s.removeItem(k) : s.setItem(k, v); } catch (e) {} }
   function leer(k, s) { try { return s.getItem(k); } catch (e) { return null; } }
@@ -52,6 +53,16 @@
     return '<button class="btn btn-primary" type="button" data-canje="' + esc(p.id) + '">Canjear</button>';
   }
 
+  function tarjeta(p) {
+    var r = RAREZA[p.rareza] ? ' r-' + p.rareza : '';
+    return '<article class="premio' + (p.pronto ? ' pronto' : '') + r + '"><div class="dib">' + (p.imagen ? '<img src="' + esc(p.imagen) + '" alt="" width="720" height="720" loading="lazy">' : '') + '</div>' +
+      '<div class="cu">' + (r ? '<span class="rar">' + RAREZA[p.rareza] + '</span>' : '') + '<h4>' + esc(p.nombre) + '</h4><p>' + esc(p.texto) + '</p><span class="costo">' + (p.costo ? num(p.costo) + ' puntos' : '') + '</span>' + boton(p) + '</div></article>';
+  }
+  function rejilla(ps) {
+    var n = ps.filter(function (p) { return p.pronto; }).length;
+    return '<div class="premios' + (n === 2 ? ' de2' : n % 4 === 0 || n % 3 === 1 ? ' de4' : '') + '">' + ps.map(tarjeta).join('') + '</div>';
+  }
+
   /* un juego a la vez y, dentro, una categoría: modalidad en Minecraft, juego en Roblox */
   function pintarJuegos() {
     var j = juegoDe(verJ) || D.juegos[0], c = catDe(j.id, verC) || j.categorias[0]; verJ = j.id; verC = c.id;
@@ -62,17 +73,21 @@
     $('cats').innerHTML = j.categorias.map(function (x) {
       return '<button type="button" data-cat="' + esc(x.id) + '" aria-pressed="' + (x === c) + '">' + esc(x.nombre) + '</button>';
     }).join('');
-    var ps = D.premios.filter(function (p) { return p.juego === j.id && p.cat === c.id; }), n = ps.filter(function (p) { return p.pronto; }).length, der = c.nota && !c.activo ? '<span class="cta-j">' + esc(c.nota) + '</span>' : '';
+    var ps = D.premios.filter(function (p) { return p.juego === j.id && p.cat === c.id; });
+    var subs = (c.subs || []).filter(function (s) { return ps.some(function (p) { return p.sub === s.id; }); }), s = subs.filter(function (x) { return x.id === verS; })[0]; verS = s ? s.id : '';
+    var menu = subs.length ? '<div class="subs" role="group" aria-label="Elegir tipo de cosmético">' + [{ id: '', nombre: 'Todo' }].concat(subs).map(function (x) {
+      return '<button type="button" data-sub="' + esc(x.id) + '" aria-pressed="' + (x.id === verS) + '">' + esc(x.nombre) + '</button>';
+    }).join('') + '</div>' : '';
+    var der = c.nota && !c.activo ? '<span class="cta-j">' + esc(c.nota) + '</span>' : '';
     if (YO && YO.cuentas[j.id]) der += '<span class="cta-j">Vinculado con ' + esc(YO.cuentas[j.id]) + '</span>';
     else if (YO && j.categorias.some(function (x) { return x.activo; })) der += '<button class="btn" type="button" data-liga="' + esc(j.id) + '">Vincular mi cuenta de ' + esc(j.nombre) + '</button>';
     $('juegos').innerHTML = '<section class="juego-b" style="--c:' + esc(j.color) + '"><header><h3>' + esc(c.nombre) + '</h3><div class="der">' + der + '</div></header>' +
-      (ps.length ? '<div class="premios' + (n === 2 ? ' de2' : n % 4 === 0 || n % 3 === 1 ? ' de4' : '') + '">' + ps.map(function (p) {
-        return '<article class="premio' + (p.pronto ? ' pronto' : '') + '"><div class="dib">' + (p.imagen ? '<img src="' + esc(p.imagen) + '" alt="" width="720" height="720" loading="lazy">' : '') + '</div>' +
-          '<div class="cu"><h4>' + esc(p.nombre) + '</h4><p>' + esc(p.texto) + '</p><span class="costo">' + (p.costo ? num(p.costo) + ' puntos' : '') + '</span>' + boton(p) + '</div></article>';
-      }).join('') + '</div>' : '<div class="sin">Todavía no hay cosméticos de ' + esc(c.nombre) + '. Cuando salgan, los puntos que ya tengas también sirven aquí.</div>') + '</section>';
+      menu + (ps.length ? (subs.length ? (s ? [s] : subs).map(function (x) {
+        return '<div class="grupo">' + (s ? '' : '<h4 class="gt">' + esc(x.nombre) + '</h4>') + rejilla(ps.filter(function (p) { return p.sub === x.id; })) + '</div>';
+      }).join('') : rejilla(ps)) : '<div class="sin">Todavía no hay cosméticos de ' + esc(c.nombre) + '. Cuando salgan, los puntos que ya tengas también sirven aquí.</div>') + '</section>';
   }
-  function elegir(j, c, sel) {
-    verJ = j; verC = c; pintarJuegos(); history.replaceState(null, '', '#' + verJ + '/' + verC);
+  function elegir(j, c, sel, s) {
+    verJ = j; verC = c; verS = s || ''; pintarJuegos(); history.replaceState(null, '', '#' + verJ + '/' + verC + (verS ? '/' + verS : ''));
     var f = document.querySelector(sel + '[aria-pressed=true]'); if (f) f.focus();
   }
 
@@ -169,6 +184,7 @@
     else if ('cerrar' in d) t.closest('dialog').close();
     else if (d.juego) elegir(d.juego, null, '[data-juego]');
     else if (d.cat) elegir(verJ, d.cat, '[data-cat]');
+    else if ('sub' in d) elegir(verJ, verC, '[data-sub]', d.sub);
     else if (d.canje) abrirCanje(d.canje);
     else if (d.liga) abrirLiga(d.liga);
   });

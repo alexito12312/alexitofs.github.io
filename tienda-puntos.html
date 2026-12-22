@@ -59,6 +59,15 @@
   .premio .costo{margin-top:auto;padding-top:6px;font-weight:700;font-variant-numeric:tabular-nums}
   .premio .btn{width:100%;justify-content:center;min-height:42px}
   .premio .btn:disabled{opacity:1;background:transparent;color:var(--mute);border-color:var(--line);cursor:default}
+  .subs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+  .subs button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 .9rem/1 var(--f-body);cursor:pointer}
+  .subs button:hover{color:var(--fg);border-color:var(--line-strong)}
+  .subs button[aria-pressed=true]{color:var(--fg);background:var(--card-2);border-color:var(--line-strong)}
+  .grupo+.grupo{margin-top:36px}
+  .gt{margin:0 0 14px;font:700 1.12rem/1.2 var(--f-head)}
+  .r-comun{--r:#cfc8da}.r-raro{--r:#62bdff}.r-epico{--r:#c58bff}.r-legendario{--r:#ffc94d}
+  .premio .rar{color:var(--r);font:700 .84rem/1 var(--f-body)}
+  .premio[class*=" r-"]{border-color:color-mix(in srgb,var(--r) 38%,transparent)}
   @media(min-width:861px){
     .premios{grid-template-columns:repeat(6,minmax(0,1fr))}
     .premio{grid-column:span 2}
@@ -72,6 +81,8 @@
     .premios.de4{grid-template-columns:repeat(12,minmax(0,1fr))}
     .de4 .premio{grid-column:span 3}
     .de2 .premio{grid-column:span 3}
+    .de2 .premio.pronto{flex-direction:row}.de2 .premio.pronto .dib{flex:0 0 52%;aspect-ratio:auto}.de2 .premio.pronto .cu{padding:24px;gap:10px}
+    .de2 .premio.pronto h4{font-size:1.4rem}.de2 .premio.pronto p{font-size:1rem}.de2 .premio.pronto .costo{font-size:1.15rem}
     .de4 .premio:not(.pronto){grid-column:span 6}
   }
   .sin{padding:20px 22px;border:1px dashed var(--line-strong);border-radius:14px;color:var(--mute);font-size:.95rem}
@@ -154,6 +165,6 @@
 
 <footer class="pie"><div class="in"><span>© 2026 Alexito FS · Funny Studios</span><nav aria-label="Redes"><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav></div></footer>
 
-<script src="tienda-puntos.js?v=3"></script>
+<script src="tienda-puntos.js?v=4"></script>
 </body>
 </html>
