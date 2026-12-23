@@ -316,7 +316,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 .tier:hover{border-color:var(--sa)}
 .tier:focus-visible{outline:2px solid var(--sa); outline-offset:2px}
 .tier[aria-pressed="true"]{border-color:var(--sa); background:rgba(255,255,255,.12)}
-.tier b{font-family:var(--f-display); font-size:28px; font-weight:900; color:var(--sa); line-height:1}
+.tier b{white-space:nowrap; font-family:var(--f-display); font-size:28px; font-weight:900; color:var(--sa); line-height:1}
 .tier span{font-weight:500}
 .tier em{font-style:normal; font-size:12px; color:var(--mute); font-family:var(--f-mono); letter-spacing:.06em}
 .glass .actions{align-items:center}
@@ -577,7 +577,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 .cx-precio ul{list-style:none;padding:10px 0 0;margin:6px 0 0;border-top:1px solid var(--line);display:grid;gap:6px}
 .cx-precio li{position:relative;padding-left:18px;color:var(--ink-2);font-size:.88rem;line-height:1.4}
 .cx-precio li::before{content:"";position:absolute;left:2px;top:.45em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
-.cx-demo{display:block;margin-top:auto;padding-top:14px;color:var(--fg);text-decoration:none;font-weight:600;font-size:.9rem}.cx-demo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;transition:transform .2s}.cx-demo:hover img{transform:translateY(-3px)}.cx-demo span{text-decoration:underline;text-underline-offset:3px}.cx-demo+.cx-p-go{margin-top:0}
+.cx-demo{display:block;margin-top:auto;padding-top:14px;color:var(--fg);text-decoration:none;font-weight:600;font-size:.9rem}.cx-demo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;transition:transform .2s}.cx-demo:hover img{transform:translateY(-3px)}.cx-demo span{text-decoration:underline;text-underline-offset:3px}.cx-demo+.cx-p-go{margin-top:0}.cx-3d{grid-column:1/-1}.cx-demos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:auto}.cx-demos+.cx-p-go{margin-top:0}@media(max-width:560px){.cx-demos{grid-template-columns:1fr;gap:4px}}
 .cx-p-go{margin-top:auto;padding-top:12px;color:var(--accent);font-weight:700;font-size:.9rem;text-decoration:none}
 .cx-p-go::after{content:" →"}
 @media (max-width:760px){.cx-precios:has(ul){grid-template-columns:1fr}.cx-precios:not(:has(ul)){gap:8px}.cx-precios:not(:has(ul)) .cx-precio{padding:14px 12px}.cx-precios:not(:has(ul)) .cx-p-v{font-size:1.25rem}.cx-p-go{font-size:.8rem;white-space:nowrap}}
@@ -752,7 +752,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
         <span class="num">05</span>
         <span>
           <h2 class="ttl">Creación de <span class="serif">páginas web</span></h2>
-          <p class="sub-line">Una sección desde 30 USD · 3 a 5 secciones desde 80 USD</p>
+          <p class="sub-line">Una sección desde 30 USD · 3 a 5 secciones desde 80 USD · Con 3D desde 150 USD</p>
         </span>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
       </span>
@@ -762,9 +762,9 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
     <header class="folio-head reveal">
       <div class="eyebrow mono">Portafolio · páginas web</div>
       <h2>Mis <span class="serif">páginas web</span></h2>
-      <p>Dos ejemplos que puedes abrir y probar, y más abajo mi propia web. Toca una captura para verla en grande.</p>
+      <p>Dos ejemplos en 3D que puedes abrir y probar, y más abajo mi propia web. Toca una captura para verla en grande.</p>
     </header>
-    <div class="cx-precios" role="list"><div class="cx-precio" role="listitem"><span class="cx-p-n">Una sección</span><b class="cx-p-v">Desde 30 USD</b><ul><li>Una sola página con tus redes y enlaces</li><li>Diseño a medida</li><li>Celular y computadora</li><li>Publicación en línea</li></ul><a class="cx-demo" href="demos/streamer/" target="_blank" rel="noopener"><img src="comisiones-media/demo3d-streamer.webp" width="960" height="540" loading="lazy" alt="Página de muestra: Sapo Trasnocho, streamer"><span>Abrir ejemplo: streamer</span></a><a class="cx-p-go" href="#contacto" data-pick="id:web">Pedir este</a></div><div class="cx-precio" role="listitem"><span class="cx-p-n">3 a 5 secciones</span><b class="cx-p-v">Desde 80 USD</b><small class="cx-p-nota">Según secciones y efectos</small><ul><li>Todo lo anterior</li><li>De 3 a 5 secciones</li><li>Animaciones y efectos al hacer scroll</li></ul><a class="cx-demo" href="demos/paleteria/" target="_blank" rel="noopener"><img src="comisiones-media/demo3d-paleteria.webp" width="960" height="540" loading="lazy" alt="Página de muestra: Paletas Doña Nieves, negocio local"><span>Abrir ejemplo: negocio local</span></a><a class="cx-p-go" href="#contacto" data-pick="id:web2">Pedir este</a></div></div>
+    <div class="cx-precios" role="list"><div class="cx-precio" role="listitem"><span class="cx-p-n">Una sección</span><b class="cx-p-v">Desde 30 USD</b><ul><li>Una sola página con tus redes y enlaces</li><li>Diseño a medida</li><li>Celular y computadora</li><li>Publicación en línea</li></ul><a class="cx-p-go" href="#contacto" data-pick="id:web">Pedir este</a></div><div class="cx-precio" role="listitem"><span class="cx-p-n">3 a 5 secciones</span><b class="cx-p-v">Desde 80 USD</b><small class="cx-p-nota">Según secciones y efectos</small><ul><li>Todo lo anterior</li><li>De 3 a 5 secciones</li><li>Animaciones y efectos al hacer scroll</li></ul><a class="cx-p-go" href="#contacto" data-pick="id:web2">Pedir este</a></div><div class="cx-precio cx-3d" role="listitem"><span class="cx-p-n">Con 3D</span><b class="cx-p-v">Desde 150 USD</b><small class="cx-p-nota">Según personajes, objetos y secciones</small><ul><li>Personaje u objeto 3D hecho para ti</li><li>Se mueve al bajar y al tocarlo</li><li>Todo lo de los otros paquetes</li></ul><div class="cx-demos"><a class="cx-demo" href="demos/streamer/" target="_blank" rel="noopener"><img src="comisiones-media/demo3d-streamer.webp" width="960" height="540" loading="lazy" alt="Página de muestra: Sapo Trasnocho, streamer"><span>Abrir ejemplo: streamer</span></a><a class="cx-demo" href="demos/paleteria/" target="_blank" rel="noopener"><img src="comisiones-media/demo3d-paleteria.webp" width="960" height="540" loading="lazy" alt="Página de muestra: Paletas Doña Nieves, negocio local"><span>Abrir ejemplo: negocio local</span></a></div><a class="cx-p-go" href="#contacto" data-pick="id:web3d">Pedir este</a></div></div>
     <section class="wtrack" id="wTrack" aria-label="Capturas de la página principal y subpáginas">
       <div class="wstage" id="wStage">
         <svg class="wlines" id="wLines" aria-hidden="true"></svg>
@@ -1003,7 +1003,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
       lead:'Tu página propia, con tu estilo y lista para compartir.',
       inc:['Diseño a medida, sin plantillas','Versión para celular y computadora','Publicación en línea','Animaciones y efectos al hacer scroll (en la de 3 a 5 secciones)'],
       ideal:['Creadores, marcas pequeñas y negocios que quieren reunir sus enlaces, su portafolio o sus servicios en un solo lugar.'],
-      price:'<div class="tiers" role="group" aria-label="Paquetes de páginas web"><button class="tier" type="button" data-pack="id:web" aria-pressed="false"><b>30 USD</b><span>Una sección</span><em>desde</em></button><button class="tier" type="button" data-pack="id:web2" aria-pressed="false"><b>80 USD</b><span>3 a 5 secciones</span><em>desde</em></button></div>',pick:'id:web'},
+      price:'<div class="tiers" role="group" aria-label="Paquetes de páginas web"><button class="tier" type="button" data-pack="id:web" aria-pressed="false"><b>30 USD</b><span>Una sección</span><em>desde</em></button><button class="tier" type="button" data-pack="id:web2" aria-pressed="false"><b>80 USD</b><span>3 a 5 secciones</span><em>desde</em></button><button class="tier" type="button" data-pack="id:web3d" aria-pressed="false"><b>150 USD</b><span>Con 3D</span><em>desde</em></button></div>',pick:'id:web'},
     software:{num:'// 06',title:'Desarrollo de <span class="serif">software</span>',
       lead:'Programas y herramientas hechas para resolver tu problema.',
       inc:['Programas de escritorio a la medida','Herramientas y automatizaciones','Scripts para tareas repetitivas','Instrucciones para usarlo'],
@@ -1672,7 +1672,7 @@ const PK=[
   {id:"mc1",n:"Servidor de Minecraft",p:"15 USD"},{id:"mc2",n:"Servidor con texturas",p:"25 a 50 USD"},{id:"mc3",n:"Servidor completo",p:"100 a 200 USD"},
   {id:"bot1",n:"1 bot de Discord",p:"7 USD"},{id:"bot2",n:"2 bots de Discord",p:"14 USD"},{id:"bot3",n:"3 bots de Discord",p:"18 USD"},
   {id:"obs1",n:"1 widget de OBS",p:"5 USD"},{id:"obs2",n:"2 widgets de OBS",p:"8 USD"},{id:"obs3",n:"3 widgets de OBS",p:"11 USD"},
-  {id:"web",n:"Página de una sección",p:"Desde 30 USD"},{id:"web2",n:"Página de 3 a 5 secciones",p:"Desde 80 USD"},{id:"soft",n:"Software",p:"Por cotizar"},{id:"app",n:"App",p:"Por cotizar"}
+  {id:"web",n:"Página de una sección",p:"Desde 30 USD"},{id:"web2",n:"Página de 3 a 5 secciones",p:"Desde 80 USD"},{id:"web3d",n:"Página con 3D",p:"Desde 150 USD"},{id:"soft",n:"Software",p:"Por cotizar"},{id:"app",n:"App",p:"Por cotizar"}
 ];
 const PAY_LINKS={
   v1:"https://buy.stripe.com/cNi9AMe314xV5csbpua7C03",
