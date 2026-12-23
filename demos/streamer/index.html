@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sapo Trasnocho · En vivo de noche</title>
+<meta name="description" content="Página de muestra para streamer: redes, horario y próximo directo.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#2440a6;--noche2:#1a2f80;--luna:#ffe07a;--papel:#fdf8e6;--tinta:#101a3a;--sapo:#62b84a;--sapo2:#3f8f35;--coral:#ff7259;--agua:#16286b}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--noche);color:var(--papel);font:500 17px/1.5 Figtree,system-ui,sans-serif;min-height:100svh;overflow-x:hidden}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--luna);outline-offset:3px;border-radius:8px}
+.muestra{position:relative;z-index:9;background:var(--tinta);font-size:14px;padding:8px 20px;text-align:center}
+.muestra a{color:var(--luna);font-weight:700}
+.escena{position:relative;min-height:calc(100svh - 38px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:clamp(18px,3vh,56px) clamp(20px,6vw,96px) 126px;gap:32px}
+.luna{position:absolute;right:7vw;top:7vh;width:min(42vw,560px);aspect-ratio:1;border-radius:50%;background:var(--luna)}
+.luna::before,.luna::after{content:"";position:absolute;border-radius:50%;background:#f6cf57}
+.luna::before{width:15%;height:15%;left:17%;top:28%}.luna::after{width:9%;height:9%;left:36%;top:14%}
+.estrellas{position:absolute;inset:0;width:100%;height:100%}
+.agua{position:absolute;left:0;right:0;bottom:0;height:120px;background:var(--agua);z-index:3}
+.agua svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:26px;display:block}
+.info{position:relative;z-index:5;align-self:center;max-width:600px}
+h1{font:900 clamp(60px,min(8.4vw,15vh),132px)/.84 Grandstander,cursive;letter-spacing:-.035em;text-wrap:balance}
+.lema{font-size:clamp(18px,1.6vw,22px);margin:16px 0 20px;max-width:32ch}
+.vivo{display:inline-grid;background:var(--papel);color:var(--tinta);border-radius:22px;padding:16px 22px;border:4px solid var(--tinta)}
+.vivo b{font:800 25px/1.15 Grandstander,cursive}
+.vivo span{font-size:16px}
+.redes{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 22px;padding:0;list-style:none}
+.redes button{cursor:pointer;display:flex;align-items:center;gap:10px;border:4px solid var(--tinta);background:var(--sapo);color:var(--tinta);font-weight:700;padding:11px 20px 11px 16px;border-radius:999px;transition:transform .18s,background .18s}
+.redes li:first-child button{background:var(--coral)}
+.redes button:hover{transform:translateY(-4px) rotate(-1.5deg);background:var(--luna)}
+.redes svg{width:22px;height:22px;flex:none}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;list-style:none;padding:0}
+.semana li{border-radius:14px;padding:10px 4px;text-align:center;font-size:13.5px;line-height:1.25;background:var(--noche2)}
+.semana b{display:block;font:800 17px/1.3 Grandstander,cursive}
+.semana .no{background:var(--noche);box-shadow:inset 0 0 0 2px var(--noche2)}
+.semana .hoy{background:var(--luna);color:var(--tinta);box-shadow:none}
+.sapo{position:absolute;z-index:2;right:4vw;bottom:84px;width:min(48vw,740px);overflow:visible}
+.pupila,.parpado{transition:transform .12s linear}
+.boca-a{opacity:0}.come .boca-a{opacity:1}.come .boca-c{opacity:0}
+.nenufar{position:absolute;z-index:4;right:2vw;bottom:14px;width:min(54vw,820px)}
+#lengua{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.mosca{position:absolute;z-index:7;left:0;top:0;width:64px;height:64px;border:0;background:none;cursor:pointer;padding:9px;touch-action:manipulation}
+.mosca svg{width:100%;height:100%;overflow:visible}
+.mosca .ala{animation:ala .09s linear infinite alternate;transform-origin:50% 60%}
+@keyframes ala{to{transform:scaleY(.55)}}
+.cuenta{position:absolute;z-index:8;right:clamp(20px,4vw,60px);bottom:22px;font:800 19px/1.2 Grandstander,cursive;background:var(--tinta);padding:9px 18px;border-radius:999px}
+.aviso{position:fixed;z-index:20;left:50%;bottom:26px;transform:translate(-50%,160%);background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:18px;padding:12px 20px;font-weight:600;transition:transform .3s cubic-bezier(.2,1.3,.4,1);max-width:min(92vw,460px);text-align:center;visibility:hidden}
+.aviso.ver{transform:translate(-50%,0);visibility:visible}
+@media(max-width:860px){
+ .escena{display:block;padding:26px 20px calc(72vw + 118px)}
+ .luna{width:78vw;right:-14vw;top:auto;bottom:90px}
+ .sapo{width:88vw;right:6vw;bottom:62px}.nenufar{width:104vw;right:-2vw;bottom:46px}.agua{height:96px}
+ h1{font-size:clamp(58px,19vw,104px)}
+ .lema{margin:14px 0 18px}.redes{gap:10px;margin:18px 0 22px}.redes button{padding:9px 16px 9px 13px}
+ .semana{gap:4px}.semana li{font-size:12px;padding:8px 1px}.semana b{font-size:15px}
+ .cuenta{bottom:14px;right:16px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p class="muestra">Página de muestra: este streamer no existe. <a href="../../comisiones.html#contacto">Pide la tuya con Alexito FS</a></p>
+<main class="escena" id="escena">
+ <svg class="estrellas" aria-hidden="true"><g fill="#fdf8e6"><circle cx="2.5%" cy="5%" r="3"/><circle cx="21%" cy="5%" r="2"/><circle cx="38%" cy="12%" r="3.5"/><circle cx="47%" cy="30%" r="2"/><circle cx="54%" cy="7%" r="2.5"/><circle cx="3%" cy="46%" r="2.5"/><circle cx="49%" cy="58%" r="3"/><circle cx="97%" cy="4%" r="3"/><circle cx="97%" cy="50%" r="2"/></g></svg>
+ <div class="luna" aria-hidden="true"></div>
+ <section class="info">
+  <h1>Sapo Trasnocho</h1>
+  <p class="lema">Juegos tranquilos y uno que otro susto, en vivo a la hora en que ya deberías estar durmiendo.</p>
+  <div class="vivo" role="status"><b id="cuando"></b><span id="falta"></span></div>
+  <ul class="redes" aria-label="Redes">
+   <li><button data-red="tu canal de Twitch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M4 3h16v11l-4 4h-4l-3 3v-3H4zM11 7v5M16 7v5"/></svg>Twitch</button></li>
+   <li><button data-red="tu canal de YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</button></li>
+   <li><button data-red="tu TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M13 3v12a4 4 0 1 1-4-4M13 3c.4 3 2.600 5 6 5"/></svg>TikTok</button></li>
+   <li><button data-red="tu servidor de Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M4 5h16v11h-8l-5 4v-4H4z"/><path d="M9 10.500h.01M15 10.500h.01" stroke-linecap="round" stroke-width="3.400"/></svg>Discord</button></li>
+  </ul>
+  <ul class="semana" id="semana" aria-label="Horario de la semana"></ul>
+ </section>
+
+ <svg class="sapo" id="sapo" viewBox="0 0 640 520" role="img" aria-label="Un sapo con gorro de dormir">
+  <g transform="translate(0 32)" stroke="#101a3a" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+   <path fill="#ff7259" d="M212 160C232 44 372-20 500 34c62 26 96 84 98 152-44-62-116-74-190-32z"/>
+   <path fill="none" stroke="#fdf8e6" stroke-width="20" d="M306 40c14 26 20 54 20 88M420 26c4 26 0 52-12 78M520 62c-6 18-16 34-30 46"/>
+   <path fill="none" d="M212 160C232 44 372-20 500 34c62 26 96 84 98 152-44-62-116-74-190-32"/>
+   <circle cx="600" cy="206" r="28" fill="#fdf8e6"/>
+  </g>
+  <g fill="#62b84a" stroke="#101a3a" stroke-width="20" stroke-linejoin="round"><path d="M36 530C14 330 130 214 320 214s306 116 284 316z"/><circle cx="184" cy="222" r="76"/><circle cx="456" cy="222" r="76"/></g>
+  <g fill="#62b84a"><path d="M36 530C14 330 130 214 320 214s306 116 284 316z"/><circle cx="184" cy="222" r="76"/><circle cx="456" cy="222" r="76"/></g>
+  <path fill="#3f8f35" d="M604 530c16-150-40-252-128-292 60 92 60 200 22 292z"/>
+  <path fill="#e4efa8" d="M150 530c4-78 74-118 170-118s166 40 170 118z"/>
+  <rect x="222" y="176" width="196" height="54" rx="27" transform="rotate(-3 320 203)" fill="#fdf8e6" stroke="#101a3a" stroke-width="10"/>
+  <g class="ojo"><circle cx="184" cy="222" r="54" fill="#fdf8e6" stroke="#101a3a" stroke-width="9"/><g class="pupila"><circle cx="184" cy="226" r="25" fill="#101a3a"/><circle cx="193" cy="216" r="8" fill="#fdf8e6"/></g></g>
+  <g class="ojo"><circle cx="456" cy="222" r="54" fill="#fdf8e6" stroke="#101a3a" stroke-width="9"/><g class="pupila"><circle cx="456" cy="226" r="25" fill="#101a3a"/><circle cx="465" cy="216" r="8" fill="#fdf8e6"/></g></g>
+  <g fill="#3f8f35" stroke="#101a3a" stroke-width="9" stroke-linejoin="round"><path d="M130 212a54 54 0 0 1 108 0c-34-12-74-12-108 0z"/><path d="M402 212a54 54 0 0 1 108 0c-34-12-74-12-108 0z"/></g>
+  <g fill="#101a3a"><ellipse cx="300" cy="292" rx="6" ry="9"/><ellipse cx="340" cy="292" rx="6" ry="9"/></g>
+  <g fill="#ff7259" opacity=".75"><ellipse cx="112" cy="340" rx="32" ry="19"/><ellipse cx="528" cy="340" rx="32" ry="19"/></g>
+  <path class="boca-c" d="M160 338c44 66 276 66 320 0" fill="none" stroke="#101a3a" stroke-width="11" stroke-linecap="round"/>
+  <path class="boca-a" d="M200 340c40-14 200-14 240 0-6 82-234 82-240 0z" fill="#8c2438" stroke="#101a3a" stroke-width="11" stroke-linejoin="round"/>
+  <circle id="garganta" cx="320" cy="372" r="1" fill="none"/>
+ </svg>
+ <svg id="lengua" aria-hidden="true"><path id="lt" fill="none" stroke="#101a3a" stroke-width="30" stroke-linecap="round"/><path id="lc" fill="none" stroke="#ff8fa0" stroke-width="17" stroke-linecap="round"/></svg>
+ <div class="agua" aria-hidden="true"><svg viewBox="0 0 1200 26" preserveAspectRatio="none"><path fill="#16286b" d="M0 26V14c100-18 200-18 300 0s200 18 300 0 200-18 300 0 200 18 300 0v12z"/></svg></div>
+ <svg class="nenufar" viewBox="0 0 820 130" aria-hidden="true"><path d="M20 60c0-34 170-54 390-54s390 20 390 54-170 62-390 62c-90 0-170-4-236-14l126-44-250 22C30 78 20 70 20 60z" fill="#3f8f35" stroke="#101a3a" stroke-width="9" stroke-linejoin="round"/><path d="M420 56c90-16 200-20 300-10M420 64c100 6 190 20 250 32M410 50C340 34 250 28 160 34" fill="none" stroke="#62b84a" stroke-width="7" stroke-linecap="round"/><g fill="#62b84a" stroke="#101a3a" stroke-width="9" stroke-linejoin="round"><path d="M150 52c-26 0-40-10-36-22 4-10 18-10 26-2-4-16 4-24 16-24s20 8 16 24c10-10 24-8 28 2 4 14-14 22-50 22z"/><path d="M650 52c-26 0-40-10-36-22 4-10 18-10 26-2-4-16 4-24 16-24s20 8 16 24c10-10 24-8 28 2 4 14-14 22-50 22z"/></g></svg>
+ <button class="mosca" id="mosca" aria-label="Darle la mosca al sapo"><svg viewBox="0 0 46 46"><g class="ala" fill="#fdf8e6" stroke="#101a3a" stroke-width="2.500"><ellipse cx="14" cy="17" rx="11" ry="7" transform="rotate(28 14 17)"/><ellipse cx="32" cy="17" rx="11" ry="7" transform="rotate(-28 32 17)"/></g><ellipse cx="23" cy="27" rx="9" ry="11" fill="#101a3a"/><circle cx="19" cy="35" r="3" fill="#ff7259"/><circle cx="27" cy="35" r="3" fill="#ff7259"/></svg></button>
+ <p class="cuenta" id="cuenta" aria-live="polite">Toca la mosca</p>
+</main>
+<div class="aviso" id="aviso" role="status"></div>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)}, esc=$('escena'), quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* horario: 0 = domingo. Hora de Ciudad de Mexico (UTC-6 todo el año) */
+ var H={1:'Granjas',2:'Terror',4:'Pueblitos',5:'Terror',6:'Con chat'}, HORA=23, D=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'], DL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+ function mx(){return new Date(Date.now()-6*36e5)}
+ var hoy=mx().getUTCDay();
+ $('semana').innerHTML=[1,2,3,4,5,6,0].map(function(d){return '<li class="'+(d===hoy?'hoy ':'')+(H[d]?'':'no')+'"><b>'+D[d]+'</b>'+(H[d]||'Duermo')+'</li>'}).join('');
+ function prox(){
+  var a=mx(), t;
+  for(var i=-1;i<8;i++){ t=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate()+i,HORA)); var d=t.getUTCDay();
+   if(!H[d]||t.getTime()+3*36e5<=a.getTime()) continue;
+   var m=Math.floor((t-a)/6e4);
+   if(m<=0){ $('cuando').textContent='Directo de esta noche'; $('falta').textContent='Toca '+H[d].toLowerCase()+' hasta las 2 AM'; }
+   else{ $('cuando').textContent=(i===0?'Hoy':i===1?'Mañana':'El '+DL[d])+' a las 11 PM'; $('falta').textContent='Faltan '+(m>=1440?Math.floor(m/1440)+' d ':'')+Math.floor(m%1440/60)+' h '+m%60+' min (hora de México)'; }
+   return; }
+ }
+ prox(); setInterval(prox,2e4);
+ var ta; function aviso(t){ $('aviso').textContent=t; $('aviso').classList.add('ver'); clearTimeout(ta); ta=setTimeout(function(){$('aviso').classList.remove('ver')},2600); }
+ document.querySelectorAll('[data-red]').forEach(function(b){b.onclick=function(){aviso('En tu página, este botón abre '+b.dataset.red+'.')}});
+ /* ojos y mosca */
+ var mosca=$('mosca'), M={x:0,y:0}, t0=Math.random()*9, preso=false, n=0, ojos=[].slice.call(document.querySelectorAll('.ojo')), raton=null;
+ function zona(){ var s=$('sapo').getBoundingClientRect(), e=esc.getBoundingClientRect(); return {x:s.left-e.left,y:s.top-e.top,w:s.width,h:s.height,W:e.width}; }
+ function mira(x,y){ var e=esc.getBoundingClientRect(); ojos.forEach(function(o){ var r=o.firstElementChild.getBoundingClientRect(), dx=x+e.left-(r.left+r.width/2), dy=y+e.top-(r.top+r.height/2), a=Math.atan2(dy,dx), k=Math.min(20,Math.hypot(dx,dy)/8); o.querySelector('.pupila').style.transform='translate('+Math.cos(a)*k+'px,'+Math.max(-6,Math.sin(a)*k)+'px)'; }); }
+ function paso(t){
+  if(!preso){ var z=zona(), k=t/1000+t0; M.x=z.x+z.w*(.5+.43*Math.sin(k*.7)+.05*Math.sin(k*3.1)); M.y=z.y+z.h*(.12+.1*Math.sin(k*1.3)+.03*Math.sin(k*5)); M.x=Math.max(34,Math.min(z.W-34,M.x));
+   mosca.style.transform='translate('+(M.x-32)+'px,'+(M.y-32)+'px)'; mira(M.x,M.y); }
+  if(!quieto) requestAnimationFrame(paso);
+ }
+ paso(0); addEventListener('resize',function(){paso(performance.now())}); if(document.fonts) document.fonts.ready.then(function(){if(quieto)paso(0)});
+ mosca.onclick=function(){
+  if(preso) return; preso=true; var s=$('sapo'), g=$('garganta').getBoundingClientRect(), e=esc.getBoundingClientRect(), gx=g.left-e.left+g.width/2, gy=g.top-e.top, mx0=M.x, my0=M.y, ini=performance.now(), dur=quieto?1:360;
+  s.classList.add('come'); mira(mx0,my0);
+  (function f(t){ var p=Math.min(1,(t-ini)/dur), k=p<.45?p/.45:1-(p-.45)/.55, x=gx+(mx0-gx)*k, y=gy+(my0-gy)*k, d=k<=.01?'':'M'+gx+' '+gy+'Q'+(gx+(x-gx)*.2)+' '+(y+(gy-y)*.3)+' '+x+' '+y; $('lt').setAttribute('d',d); $('lc').setAttribute('d',d);
+   if(p>=.45) mosca.style.transform='translate('+(x-32)+'px,'+(y-32)+'px) scale('+Math.max(.1,k)+')';
+   if(p<1) return requestAnimationFrame(f);
+   $('lt').setAttribute('d','');$('lc').setAttribute('d',''); s.classList.remove('come'); mosca.style.opacity=0; n++; $('cuenta').textContent=n===1?'1 mosca':n+' moscas'+(n===5?', ya se llenó':n===10?', pobre sapo':'');
+   setTimeout(function(){ t0+=2.6; mosca.style.opacity=1; preso=false; if(quieto)paso(n*900); },700);
+  })(ini);
+ };
+})();
+</script>
+</body>
+</html>

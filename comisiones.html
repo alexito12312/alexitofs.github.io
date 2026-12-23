@@ -577,6 +577,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 .cx-precio ul{list-style:none;padding:10px 0 0;margin:6px 0 0;border-top:1px solid var(--line);display:grid;gap:6px}
 .cx-precio li{position:relative;padding-left:18px;color:var(--ink-2);font-size:.88rem;line-height:1.4}
 .cx-precio li::before{content:"";position:absolute;left:2px;top:.45em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.cx-demo{display:block;margin-top:auto;padding-top:14px;color:var(--fg);text-decoration:none;font-weight:600;font-size:.9rem}.cx-demo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;transition:transform .2s}.cx-demo:hover img{transform:translateY(-3px)}.cx-demo span{text-decoration:underline;text-underline-offset:3px}.cx-demo+.cx-p-go{margin-top:0}
 .cx-p-go{margin-top:auto;padding-top:12px;color:var(--accent);font-weight:700;font-size:.9rem;text-decoration:none}
 .cx-p-go::after{content:" →"}
 @media (max-width:760px){.cx-precios:has(ul){grid-template-columns:1fr}.cx-precios:not(:has(ul)){gap:8px}.cx-precios:not(:has(ul)) .cx-precio{padding:14px 12px}.cx-precios:not(:has(ul)) .cx-p-v{font-size:1.25rem}.cx-p-go{font-size:.8rem;white-space:nowrap}}
@@ -761,9 +762,9 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
     <header class="folio-head reveal">
       <div class="eyebrow mono">Portafolio · páginas web</div>
       <h2>Mis <span class="serif">páginas web</span></h2>
-      <p>Mi propia web: una página principal y sus subpáginas. Sigue bajando y toca una para verla en grande.</p>
+      <p>Dos ejemplos que puedes abrir y probar, y más abajo mi propia web. Toca una captura para verla en grande.</p>
     </header>
-    <div class="cx-precios" role="list"><div class="cx-precio" role="listitem"><span class="cx-p-n">Una sección</span><b class="cx-p-v">Desde 30 USD</b><ul><li>Una sola página con tus redes y enlaces</li><li>Diseño a medida</li><li>Celular y computadora</li><li>Publicación en línea</li></ul><a class="cx-p-go" href="#contacto" data-pick="id:web">Pedir este</a></div><div class="cx-precio" role="listitem"><span class="cx-p-n">3 a 5 secciones</span><b class="cx-p-v">Desde 80 USD</b><small class="cx-p-nota">Según secciones y efectos</small><ul><li>Todo lo anterior</li><li>De 3 a 5 secciones</li><li>Animaciones y efectos al hacer scroll</li></ul><a class="cx-p-go" href="#contacto" data-pick="id:web2">Pedir este</a></div></div>
+    <div class="cx-precios" role="list"><div class="cx-precio" role="listitem"><span class="cx-p-n">Una sección</span><b class="cx-p-v">Desde 30 USD</b><ul><li>Una sola página con tus redes y enlaces</li><li>Diseño a medida</li><li>Celular y computadora</li><li>Publicación en línea</li></ul><a class="cx-demo" href="demos/streamer/" target="_blank" rel="noopener"><img src="comisiones-media/demo-streamer.webp" width="960" height="540" loading="lazy" alt="Página de muestra: Sapo Trasnocho, streamer"><span>Abrir ejemplo: streamer</span></a><a class="cx-p-go" href="#contacto" data-pick="id:web">Pedir este</a></div><div class="cx-precio" role="listitem"><span class="cx-p-n">3 a 5 secciones</span><b class="cx-p-v">Desde 80 USD</b><small class="cx-p-nota">Según secciones y efectos</small><ul><li>Todo lo anterior</li><li>De 3 a 5 secciones</li><li>Animaciones y efectos al hacer scroll</li></ul><a class="cx-demo" href="demos/paleteria/" target="_blank" rel="noopener"><img src="comisiones-media/demo-paleteria.webp" width="960" height="540" loading="lazy" alt="Página de muestra: Paletas Doña Nieves, negocio local"><span>Abrir ejemplo: negocio local</span></a><a class="cx-p-go" href="#contacto" data-pick="id:web2">Pedir este</a></div></div>
     <section class="wtrack" id="wTrack" aria-label="Capturas de la página principal y subpáginas">
       <div class="wstage" id="wStage">
         <svg class="wlines" id="wLines" aria-hidden="true"></svg>
