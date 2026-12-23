@@ -330,6 +330,14 @@ async function conApi(key) {
   [].forEach.call(document.querySelectorAll('[data-var]'), function (a) { a.href = a.getAttribute('data-var') + m[1] + '.html'; });
 })();
 
+/* ---------- enlaces directos a un apartado (index.html#beneficios): baja cuando ya se armó la página ---------- */
+(function () {
+  var d = location.hash && document.getElementById(location.hash.slice(1)); if (!d) return;
+  function bajar() { d.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+  bajar();
+  if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(bajar, 50); }, { once: true });
+})();
+
 /* ---------- aparición suave al bajar ---------- */
 (function () {
   document.documentElement.classList.add('js');

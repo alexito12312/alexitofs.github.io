@@ -5,8 +5,8 @@
      nombre       el título del juego
      seccion      'itch'       → publicado en itch.io
                   'roblox'     → juego de Roblox
-                  'mods'       → mod de Minecraft (Patreon)
-                  'video'      → juego hecho para un video
+                  'mods'       → mod de Minecraft (sale en "Mods y juegos de mis videos")
+                  'video'      → juego hecho para un video (sale en el mismo apartado que los mods)
                   'desarrollo' → juego de celular/PC todavía en desarrollo
      descripcion  una o dos frases
      etiquetas    lista corta, ej. ['Godot', 'Celular']
@@ -14,6 +14,7 @@
      color        color de la tarjeta, ej. '#ff5fa2'
      clip         (opcional) video corto que se repite como GIF, ej. 'funnystudios-media/conejo.mp4'
      portada      (opcional) imagen fija (si hay clip, se usa mientras carga)
+     recorte      (opcional) 'top' muestra la parte de arriba de la portada
      galeria      (opcional) fotos que se ven al tocar la tarjeta
      enlace       (opcional) link para jugar (itch.io, Roblox, descarga)
      enlaces      (opcional) varios botones, ej. [{ texto: 'Java', url: '...' }, { texto: 'Bedrock', url: '...' }]
@@ -29,6 +30,27 @@ window.FUNNY = {
 
   juegos: [
     /* ---------------- publicados en itch.io ---------------- */
+    {
+      nombre: 'Cota Cero',
+      seccion: 'itch',
+      descripcion: 'Survival horror en tercera persona en un balneario inundado. Desde los tableros de bombeo decides de qué cuarto sacas el agua y a cuál la mandas: lo que drenas se abre, lo que inundas deja de ser tuyo. La demo dura de 15 a 20 minutos.',
+      etiquetas: ['Godot', 'Windows', 'Terror'],
+      estado: 'Nuevo · Demo gratis',
+      color: '#3f8f9b',
+      /* imágenes de la página de itch.io: si las cambias allá, copia aquí los enlaces nuevos */
+      portada: 'https://img.itch.zone/aW1nLzM0NTI0NTA3LnBuZw==/original/r%2Ff2XD.png',
+      recorte: 'top',
+      galeria: [
+        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyNS5naWY=/original/9USeRX.gif',
+        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyMy5naWY=/original/atR8nA.gif',
+        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyNC5naWY=/original/hng4jc.gif',
+        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyMi5naWY=/original/tiRNti.gif',
+        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyNy5naWY=/original/xUFYWJ.gif',
+        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyNi5naWY=/original/klOtYm.gif'
+      ],
+      enlace: 'https://funny-studios.itch.io/cota-cero-demo',
+      textoEnlace: 'Descargar en itch.io'
+    },
     {
       nombre: 'Mi Taller Mecánico',
       seccion: 'itch',

@@ -217,6 +217,8 @@ button.day:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .plan li.more{color:var(--fg-3)}
 .plan li.more::before{display:none}
 .plan .btn{align-self:flex-start}
+.niv summary{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:4px}
+.niv h4{margin:10px 0 6px;font:700 .92rem/1.2 var(--f-head)}
 .emotes{margin-top:18px;padding:16px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .emove{display:flex;gap:22px;width:max-content;animation:roll var(--dur,50s) linear infinite}
 .emove img{width:64px;height:64px;object-fit:contain}

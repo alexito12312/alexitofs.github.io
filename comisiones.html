@@ -546,7 +546,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 .swlight .wlbox{width:min(1320px,94vw)}
 @media (prefers-reduced-motion: reduce){.swbody::after,.swhint svg{animation:none} .swbody img{transition:none}}
 </style>
-<link rel="stylesheet" href="tema.css?v=12">
+<link rel="stylesheet" href="tema.css?v=13">
 <style>
 .cx-folio{display:grid;gap:18px}
 .cx-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -581,7 +581,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 <body>
 
 
-<header class="barra"><div class="in"><a class="brand" href="index.html"><img src="img/avatar.jpg" alt="" width="30" height="30"><span>Alexito <b>FS</b></span></a><nav class="menu" aria-label="Páginas del sitio"><a href="index.html">Inicio</a><a href="comisiones.html" aria-current="page">Comisiones</a><a href="minecraft.html">Minecraft</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Tienda de puntos</a><a href="comunidad.html">Comunidad</a><a href="fanarts.html">Fanarts</a><a href="beneficios.html">Beneficios</a><a href="contacto.html">Contacto</a></nav><a class="cta" href="comisiones.html#contacto">Pedir comisión</a></div></header>
+<header class="barra"><div class="in"><a class="brand" href="index.html"><img src="img/avatar.jpg" alt="" width="30" height="30"><span>Alexito <b>FS</b></span></a><nav class="menu" aria-label="Páginas del sitio"><a href="index.html">Inicio</a><a href="comisiones.html" aria-current="page">Comisiones</a><a href="minecraft.html">Minecraft</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Tienda de puntos</a><a href="fanarts.html">Fanarts</a><a href="contacto.html">Contacto</a></nav><a class="cta" href="comisiones.html#contacto">Pedir comisión</a></div></header>
 
 <main class="wrap" id="top">
 
@@ -1154,7 +1154,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
     M.W=W; M.H=H; M.nar=nar;
     var ch=Math.min(H*(nar?.62:.86),nar?Math.max(560,W*.95):740);
     charEl.style.setProperty('--ch',ch+'px');
-    var hmax=nar?Math.min(560,Math.max(400,W*.62)):540;
+    var hmax=nar?Math.min(560,Math.max(400,W*.62)):640;
     var h=Math.max(260,Math.min(H-84-(nar?150:130),hmax)), w=h*9/16;
     if(nar&&w>W*.5){w=W*.5;h=w*16/9;}
     rail.style.setProperty('--w',w+'px'); rail.style.setProperty('--h',h+'px');
@@ -1171,23 +1171,30 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
       rail.style.top=(top0+Math.max(0,(room-h)/2))+'px';
     }
     else{
-      /* PC: el personaje queda pegado a la primera tarjeta (hueco chico) y el grupo se centra */
-      var charW=ch*.7477*M.s1, gap=Math.max(8,Math.min(26,W*.013)), group=charW+gap+w*2.4;
+      /* PC: el clip activo sale de detras del personaje (gap negativo = se encima) y el grupo se centra */
+      var charW=ch*.7477*M.s1, gap=-charW*.2;
+      w=Math.min(w,Math.max(200,(W*.97-charW-gap)/2.4)); h=w*16/9;
+      rail.style.setProperty('--w',w+'px'); rail.style.setProperty('--h',h+'px');
+      var group=charW+gap+w*2.4;
       var L=Math.max(W*.015,(W-group)/2), cardCx=L+charW+gap+w*.5;
       M.cxf=(L+charW/2)/W;
-      rail.style.left=(2*cardCx-W)+'px'; M.railCx=cardCx; rail.style.top='';
+      rail.style.left=(2*cardCx-W)+'px'; M.railCx=cardCx;
+      /* clip + titulo y botones: un solo bloque centrado en el alto */
+      rail.style.top=(84+Math.max(0,(H-84-h-24-ctrl.offsetHeight-14-16)/2))+'px';
       /* el titulo se ajusta para quedar arriba del personaje y sin tapar las tarjetas */
-      var nw=nameEl.offsetWidth, cl=cardCx-w*.5, avail=cl-gap-W*.012-8;
+      var nw=nameEl.offsetWidth, cl=cardCx-w*.5, avail=cl-W*.012-24;
       if(nw>avail&&avail>120){ nameEl.style.fontSize=(parseFloat(getComputedStyle(nameEl).fontSize)*avail/nw)+'px'; nw=nameEl.offsetWidth; }
-      M.nameCx=Math.min(Math.max(L+charW/2,W*.012+nw/2),cl-gap-nw/2);
+      M.nameCx=Math.min(Math.max(L+charW/2,W*.012+nw/2),cl-16-nw/2);
       /* el personaje se achica si sus orejas tapan el titulo */
       var room=(H+7-(nameEl.offsetTop+nameEl.offsetHeight+18))/M.s1;
       if(!measure.redo&&ch>room&&room>320){ charEl.style.setProperty('--ch',room+'px'); measure.redo=1; ch=room;
         charW=ch*.7477*M.s1; group=charW+gap+w*2.4; L=Math.max(W*.015,(W-group)/2); cardCx=L+charW+gap+w*.5; M.cxf=(L+charW/2)/W;
         rail.style.left=(2*cardCx-W)+'px'; M.railCx=cardCx; cl=cardCx-w*.5;
-        M.nameCx=Math.min(Math.max(L+charW/2,W*.012+nw/2),cl-gap-nw/2); }
+        M.nameCx=Math.min(Math.max(L+charW/2,W*.012+nw/2),cl-16-nw/2); }
       measure.redo=0;
     }
+    /* titulo y botones justo debajo del clip, no al fondo de la pantalla */
+    ctrl.style.bottom='auto'; ctrl.style.top=(h+38)+'px';
     update();
   }
   function update(){
