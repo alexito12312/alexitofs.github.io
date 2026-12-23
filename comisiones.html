@@ -360,6 +360,10 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 .slot[data-d="-2"]{transform:translate3d(calc(var(--w,270px) * -1.46),0,-180px) rotateY(-48deg) scale(.8); z-index:3; cursor:pointer}
 .slot[data-d="far-r"]{transform:translate3d(calc(var(--w,270px) * 2),0,-320px) rotateY(55deg) scale(.7); opacity:0; pointer-events:none}
 .slot[data-d="far-l"]{transform:translate3d(calc(var(--w,270px) * -2),0,-320px) rotateY(-55deg) scale(.7); opacity:0; pointer-events:none}
+.pc .slot[data-d="-1"]{transform:translate3d(calc(var(--w,270px) * -.6),7%,-60px) rotateY(-38deg) scale(.76)}
+.pc .slot[data-d="-2"]{transform:translate3d(calc(var(--w,270px) * -1.08),9%,-180px) rotateY(-48deg) scale(.68)}
+.pc .slot[data-d="0"] .vlabel{opacity:0}
+.pc .char img{-webkit-mask:linear-gradient(90deg,#000 91%,transparent 97%); mask:linear-gradient(90deg,#000 91%,transparent 97%)}
 .emerge{width:100%; height:100%; transform-style:preserve-3d; will-change:transform,opacity}
 .vcard{position:relative; width:100%; height:100%; border-radius:20px; overflow:hidden; background:#150f26; border:3px solid #fff;
   box-shadow:0 46px 70px -26px rgba(8,2,18,.85), 0 16px 32px rgba(8,2,18,.5); transition:filter .5s}
@@ -1195,6 +1199,11 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
     }
     /* titulo y botones justo debajo del clip, no al fondo de la pantalla */
     ctrl.style.bottom='auto'; ctrl.style.top=(h+38)+'px';
+    stage.classList.toggle('pc',!nar);
+    if(nar){ ctrl.style.left=ctrl.style.right=ctrl.style.width=''; }
+    else{ /* a la derecha del pelo, para que el personaje no tape la flecha ni el titulo */
+      var cr=M.cxf*W+charW/2+14; ctrl.style.right='auto'; ctrl.style.width='400px';
+      ctrl.style.left=(Math.max(cr,M.railCx-200)-parseFloat(rail.style.left))+'px'; }
     update();
   }
   function update(){
