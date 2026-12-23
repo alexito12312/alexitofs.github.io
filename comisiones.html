@@ -1683,10 +1683,14 @@ const PAY_LINKS={
 const EMAILJS={service:"service_lrkq0yr",template:"template_nw65o6l",key:"D5ux-nYroknsRB64B"};
 const POLICY=[
   "Mi contenido cumple los límites de edición (nada subido de tono, gore, política, polémicas, odio ni cosas peligrosas) y tengo derecho a usar los videos, imágenes y audio que envío.",
-  "El pago se hace antes de empezar a editar. Primero recibo una vista previa con marca de agua; el archivo final sin marca se entrega cuando el pago esté confirmado y yo apruebe la vista previa.",
-  "Incluye 2 rondas de cambios pequeños sobre la vista previa. Un cambio grande de idea después cuenta como pedido nuevo.",
-  "Una vez entregado el archivo final no hay reembolsos. Si Alexito no puede entregar lo acordado, me devuelve el pago completo.",
-  "Acepto que el chat, mis archivos, la vista previa y la entrega queden guardados como comprobante del pedido, y que no abriré disputas ni contracargos por un trabajo entregado conforme a lo acordado aquí."
+  "Pago el total antes de que empiece el trabajo. Primero recibo una vista previa (con marca de agua o en un enlace de prueba); la entrega final llega cuando el pago esté confirmado y yo apruebe la vista previa.",
+  "Incluye 2 rondas de cambios pequeños sobre la vista previa. Un cambio grande de idea cuenta como pedido nuevo. Los errores de Alexito se corrigen gratis si los aviso hasta 15 días después de la entrega final.",
+  "Si cancelo antes de que empiece el trabajo, recibo todo mi dinero; si ya empezó, 50 %; si ya recibí la vista previa, no hay devolución, salvo que el trabajo no cumpla lo acordado y no se corrija.",
+  "Después de la entrega final no hay reembolsos. Si Alexito no puede entregar lo acordado, o se retrasa y no acepto la nueva fecha, me devuelve el pago completo.",
+  "El plazo empieza cuando el pago está confirmado y ya envié todo el material. Si tardo en responder, la fecha se recorre; si no respondo en 30 días, el pedido se cierra y para retomarlo acordamos otra fecha.",
+  "Alexito puede usar herramientas de IA para hacer el trabajo y mostrarlo terminado en su portafolio, salvo que yo le pida por escrito que no lo muestre.",
+  "Si soy menor de edad, mi mamá, papá o tutor leyó estas condiciones y las acepta por mí.",
+  "Acepto que el chat, mis archivos, la vista previa y la entrega queden guardados como comprobante del pedido, y que no abriré disputas ni contracargos por un trabajo entregado conforme a lo acordado aquí. Esto no me quita los derechos que la ley me da como consumidor."
 ];
 const ST={nuevo:"Pedido enviado · esperando pago",pago_reportado:"Pago reportado · Alexito lo confirma",pagado:"Pago confirmado · en edición",preview:"Vista previa lista",entregado:"Entregado"};
 const STEP={nuevo:1,pago_reportado:1,pagado:2,preview:3,entregado:4};
@@ -1754,7 +1758,7 @@ form.addEventListener("submit",async e=>{
   try{
     const p=PK.filter(x=>x.id===sel)[0], now=Date.now();
     await setDoc(doc(db,"orders",u.uid),{pkg:p.id,pkgName:p.n,price:p.p,name:$("oname").value.trim(),contact:$("ocontact").value.trim(),idea:$("msg").value.trim(),links:$("olinks").value.trim(),files:[],
-      terms:{ver:1,acceptedAt:now,text:POLICY},status:"nuevo",paidClaim:false,at:now});
+      terms:{ver:2,acceptedAt:now,text:POLICY},status:"nuevo",paidClaim:false,at:now});
     await addDoc(collection(db,"orders",u.uid,"messages"),{from:"client",kind:"system",text:"Pedido enviado y condiciones aceptadas.",at:now});
     notify("Pedido nuevo: "+p.n,$("oname").value.trim()+" pidió "+p.n+" ("+p.p+").\n\n"+$("msg").value.trim());
     if(admin) openOrder(u.uid);
