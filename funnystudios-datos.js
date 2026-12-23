@@ -37,17 +37,9 @@ window.FUNNY = {
       etiquetas: ['Godot', 'Windows', 'Terror'],
       estado: 'Nuevo · Demo gratis',
       color: '#3f8f9b',
-      /* imágenes de la página de itch.io: si las cambias allá, copia aquí los enlaces nuevos */
-      portada: 'https://img.itch.zone/aW1nLzM0NTI0NTA3LnBuZw==/original/r%2Ff2XD.png',
+      portada: M + 'cotacero-portada.webp',
       recorte: 'top',
-      galeria: [
-        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyNS5naWY=/original/9USeRX.gif',
-        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyMy5naWY=/original/atR8nA.gif',
-        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyNC5naWY=/original/hng4jc.gif',
-        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyMi5naWY=/original/tiRNti.gif',
-        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyNy5naWY=/original/xUFYWJ.gif',
-        'https://img.itch.zone/aW1hZ2UvNTcxMDI0NC8zNDUyNDUyNi5naWY=/original/klOtYm.gif'
-      ],
+      galeria: [M + 'cotacero-1.webp', M + 'cotacero-2.webp', M + 'cotacero-3.webp', M + 'cotacero-4.webp', M + 'cotacero-5.webp', M + 'cotacero-6.webp', M + 'cotacero-7.webp'],
       enlace: 'https://funny-studios.itch.io/cota-cero-demo',
       textoEnlace: 'Descargar en itch.io'
     },
@@ -82,20 +74,46 @@ window.FUNNY = {
 
     /* ---------------- Roblox ---------------- */
     {
-      nombre: 'Juego de motos',
+      nombre: 'DinoMech Arena',
       seccion: 'roblox',
-      descripcion: 'Compra tu moto en el concesionario, corre rally, motocross y contrarreloj por la ciudad y la montaña, y mejórala en el taller.',
-      etiquetas: ['Roblox', 'Carreras', 'Multijugador'],
-      estado: 'Próximamente',
-      color: '#ff7a59'
+      descripcion: 'Dinosaurios con armas robot. Mejora tu dino, móntale armas y cohetes, derrota al Titán y domina la arena.',
+      etiquetas: ['Roblox', 'PvP', 'Multijugador'],
+      estado: 'Ya publicado',
+      color: '#a77bff',
+      portada: M + 'dinomech-1.webp',
+      galeria: [M + 'dinomech-1.webp', M + 'dinomech-2.webp', M + 'dinomech-3.webp', M + 'dinomech-4.webp'],
+      enlace: 'https://www.roblox.com/games/114054082969641/DinoMech-Arena',
+      textoEnlace: 'Jugar en Roblox'
     },
     {
-      nombre: 'Dino Royal',
+      nombre: 'Cuando el ojo parpadea',
       seccion: 'roblox',
-      descripcion: 'PvP de dinosaurios con prótesis robóticas: armas en los brazos, cohetes y torretas en los hombros.',
-      etiquetas: ['Roblox', 'PvP'],
-      estado: 'En desarrollo',
-      color: '#a77bff'
+      descripcion: 'Un ojo gigante vigila la ciudad. Corre mientras está cerrado y quédate quieto cuando se abre: si te ve moverte, te vuelves piedra.',
+      etiquetas: ['Roblox', 'Terror', 'Escape'],
+      estado: 'Próximamente',
+      color: '#e0364f',
+      portada: M + 'ojoparpadea-portada.webp',
+      galeria: [M + 'ojoparpadea-1.webp', M + 'ojoparpadea-2.webp', M + 'ojoparpadea-3.webp']
+    },
+    {
+      nombre: 'Rally de Motos',
+      seccion: 'roblox',
+      descripcion: 'Elige tu moto, mejórala en el taller y corre contra otros en pistas de playa, nieve, volcán y ciudad neón.',
+      etiquetas: ['Roblox', 'Carreras', 'Multijugador'],
+      estado: 'Próximamente',
+      color: '#ff7a59',
+      portada: M + 'motos-1.webp',
+      galeria: [M + 'motos-1.webp', M + 'motos-2.webp', M + 'motos-3.webp', M + 'motos-4.webp', M + 'motos-5.webp', M + 'motos-6.webp']
+    },
+    {
+      nombre: 'Huevo Caliente',
+      seccion: 'roblox',
+      descripcion: 'Agarra un huevo de un nido y llévalo a tu base antes de que explote. Mientras más se calienta, más vale. Y cuidado con las olas de lava: escóndete en las trincheras.',
+      etiquetas: ['Roblox', 'Mascotas', 'Multijugador'],
+      estado: 'Nuevo · En desarrollo',
+      color: '#ff9a3d',
+      portada: M + 'huevo-1.webp',
+      galeria: [M + 'huevo-1.webp', M + 'huevo-2.webp', M + 'huevo-3.webp', M + 'huevo-4.webp', M + 'huevo-5.webp', M + 'huevo-6.webp']
     },
 
     /* ---------------- mods de Minecraft (en Patreon) ---------------- */
