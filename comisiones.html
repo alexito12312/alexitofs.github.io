@@ -1102,6 +1102,9 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 
   /* portafolio: personaje y carrusel con el scroll */
   var V=[
+    {src:'comisiones-media/antes-despues-re2.mp4',poster:'comisiones-media/antes-despues-re2.jpg',t:'Antes y después: Tonto yo si la fallo',g:'Resident Evil 2',ad:1},
+    {src:'comisiones-media/antes-despues-area51.mp4',poster:'comisiones-media/antes-despues-area51.jpg',t:'Antes y después: ¡Frena!',g:'Roblox',ad:1},
+    {src:'comisiones-media/antes-despues-re3.mp4',poster:'comisiones-media/antes-despues-re3.jpg',t:'Antes y después: Mis juanetes',g:'Resident Evil 3',ad:1},
     {src:'comisiones-media/fortnite-es-facil.mp4',poster:'comisiones-media/fortnite-es-facil.jpg',t:'Fortnite es fácil',g:'Fortnite'},
     {src:'comisiones-media/falle-todas.mp4',poster:'comisiones-media/falle-todas.jpg',t:'Fallé todas qwq',g:'Fortnite'},
     {src:'comisiones-media/verity-me-traiciono.mp4',poster:'comisiones-media/verity-me-traiciono.jpg',t:'Verity me traicionó',g:'Minecraft · terror'},
@@ -1114,7 +1117,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
   var spk='<svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>';
   var slots=[], vids=[], active=0, P=1, M={}, inView=false, drag=false;
   cf.innerHTML=V.map(function(v,i){
-    return '<div class="slot" data-i="'+i+'"><div class="emerge"><div class="vcard"><video muted loop playsinline preload="metadata" poster="'+v.poster+'" src="'+v.src+'" aria-label="'+v.t+'"></video><div class="vlabel"><b>'+v.t+'</b><span>'+v.g+'</span></div><button class="snd" type="button" aria-label="Activar sonido" aria-pressed="false">'+spk+'</button></div></div></div>';
+    return '<div class="slot" data-i="'+i+'"><div class="emerge"><div class="vcard"><video muted loop playsinline preload="metadata" poster="'+v.poster+'" src="'+v.src+'" aria-label="'+v.t+'"></video>'+(v.ad?'':'<div class="vlabel"><b>'+v.t+'</b><span>'+v.g+'</span></div>')+'<button class="snd" type="button" aria-label="Activar sonido" aria-pressed="false">'+spk+'</button></div></div></div>';
   }).join('');
   slots=[].slice.call(cf.querySelectorAll('.slot'));
   vids=slots.map(function(s){return s.querySelector('video');});
