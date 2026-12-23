@@ -69,13 +69,18 @@
   .juego .port.media strong{z-index:1}
   .juego .port.alta img{object-fit:contain;background:radial-gradient(80% 80% at 50% 40%,color-mix(in srgb,var(--c) 45%,#140c1c),#0e0812)}
   .juego .estado{z-index:2}
+  .juego .con-video{position:absolute;left:12px;top:44px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#d3202f;color:#fff;font:700 .72rem/1 var(--f-body)}
+  .juego .con-video:before,.juego .links .yt:before{content:"";display:inline-block;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+  .juego .links .yt:before{margin-right:7px}
   .juego .fotos{position:absolute;right:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:rgba(10,6,14,.72);color:#fff;font:700 .72rem/1 var(--f-body);backdrop-filter:blur(6px)}
   .juego .fotos svg{width:13px;height:13px}
   .juego .port img+strong{display:block}
-  .lb{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;background:rgba(8,4,12,.92);padding:56px 64px}
+  .lb{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;background:rgba(8,4,12,.92);padding:24px 76px}
   .lb.on{display:flex}
-  .lb .marco{max-width:min(1200px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
-  .lb img,.lb video{max-width:100%;max-height:calc(100dvh - 150px);border-radius:12px;display:block}
+  .lb .marco{width:100%;max-width:1700px;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+  /* --r = ancho/alto de la imagen (lo pone el script): crece hasta llenar la pantalla sin deformarse */
+  .lb img,.lb video{width:min(100%,calc((100dvh - 110px)*var(--r,1.778)));height:auto;border-radius:12px;display:block;margin:auto}
+  .lb #lbMedia{width:100%}
   .lb .pie-lb{color:var(--mute);font-size:.9rem}
   .lb button{position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(26,17,32,.85);color:#fff;font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
   .lb .x{top:14px;right:14px}.lb .ant{left:12px;top:50%;transform:translateY(-50%)}.lb .sig{right:12px;top:50%;transform:translateY(-50%)}
@@ -95,7 +100,7 @@
       <div class="eyebrow">Estudio de juegos</div>
       <h1>Funny Studios</h1>
       <img class="logo" src="minecraft-media/logo-funny-studios.webp" alt="Funny Studios" width="600" height="100">
-      <p class="lede">Aquí están los juegos que programo: los que ya puedes jugar en itch.io, los mods y juegos que hago para mis videos, mis juegos de Roblox y lo que todavía estoy construyendo.</p>
+      <p class="lede">Aquí están los juegos que programo: los que hago para mis videos, los que ya puedes jugar en itch.io, mis mods de Minecraft, mis juegos de Roblox y lo que todavía estoy construyendo.</p>
       <div class="acciones" id="acciones">
         <a class="btn btn-primary" href="https://funny-studios.itch.io/cota-cero-demo" target="_blank" rel="noopener">Descargar Cota Cero</a>
         <a class="btn" href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">Ver mis videos</a>
@@ -106,13 +111,18 @@
     <nav class="fs-tabs" id="tabs" aria-label="Secciones" style="grid-column:1/-1"></nav>
   </section>
 
+  <section class="fs-sec" id="video">
+    <div class="fs-head"><div><h2>Juegos de mis videos</h2><p>Los juegos que hago para el canal, para que los pruebes tú también.</p></div></div>
+    <div id="g-video"></div>
+  </section>
+
   <section class="fs-sec" id="itch">
-    <div class="fs-head"><div><h2>Juegos publicados</h2><p>Gratis en itch.io: unos se juegan en el navegador y otros se descargan.</p></div><a id="itchLink" hidden target="_blank" rel="noopener">Ver perfil en itch.io →</a></div>
+    <div class="fs-head"><div><h2>Juegos publicados</h2><p>Ya los puedes jugar gratis en itch.io, desde el navegador.</p></div><a id="itchLink" hidden target="_blank" rel="noopener">Ver perfil en itch.io →</a></div>
     <div id="g-itch"></div>
   </section>
 
   <section class="fs-sec" id="mods">
-    <div class="fs-head"><div><h2>Mods y juegos de mis videos</h2><p>Los mods de Minecraft y los juegos que hago para el canal, para que los pruebes tú también.</p></div><a href="https://www.patreon.com/cw/AlexitoFS" target="_blank" rel="noopener">Ver en Patreon →</a></div>
+    <div class="fs-head"><div><h2>Mods de Minecraft</h2><p>Mis mods y add-ons de Minecraft. Se descargan desde mi Patreon.</p></div><a href="https://www.patreon.com/cw/AlexitoFS" target="_blank" rel="noopener">Ver en Patreon →</a></div>
     <div id="g-mods"></div>
   </section>
 
@@ -132,12 +142,12 @@
 
 <footer class="pie"><div class="in"><span>© 2026 Alexito FS · Funny Studios</span><nav aria-label="Redes"><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav></div></footer>
 
-<script src="funnystudios-datos.js?v=6"></script>
+<script src="funnystudios-datos.js?v=7"></script>
 <script>
 (function () {
   var D = window.FUNNY || { juegos: [] };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var SECC = [['itch', 'Publicados'], ['mods', 'Mods y juegos de mis videos'], ['roblox', 'Roblox'], ['desarrollo', 'En desarrollo']];
+  var SECC = [['video', 'De mis videos'], ['itch', 'Publicados'], ['mods', 'Mods de Minecraft'], ['roblox', 'Roblox'], ['desarrollo', 'En desarrollo']];
   var VACIO = { itch: ['Todavía no hay juegos publicados', 'El primero llega pronto.'] };
   var ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9" fill="currentColor"/><circle cx="18" cy="13.5" r=".9" fill="currentColor"/></svg>';
   var ICO_FOTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>';
@@ -155,14 +165,14 @@
     var links = '';
     if (j.enlace) links += '<a class="prin" href="' + esc(j.enlace) + '" target="_blank" rel="noopener">' + esc(j.textoEnlace || 'Jugar') + '</a>';
     (j.enlaces || []).forEach(function (e, k) { links += '<a' + (k === 0 && !j.enlace ? ' class="prin"' : '') + ' href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.texto) + '</a>'; });
-    if (j.video) links += '<a href="' + esc(j.video) + '" target="_blank" rel="noopener">Ver video</a>';
+    if (j.video) links += '<a class="yt" href="' + esc(j.video) + '" target="_blank" rel="noopener">Ver video</a>';
     var n = medios(j).length, port = '';
     if (j.clip) port = '<video src="' + esc(j.clip) + '"' + (j.portada ? ' poster="' + esc(j.portada) + '"' : '') + ' muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>';
     else if (j.portada) port = '<img src="' + esc(j.portada) + '" alt="" loading="lazy"' + (j.recorte ? ' style="object-position:' + esc(j.recorte) + '"' : '') + '>';
     var cls = 'port' + (port ? ' media' : '') + (j.ajustar ? ' alta' : '');
     return '<article class="juego" style="--c:' + esc(j.color || '#ff5fa2') + '">' +
       '<div class="' + cls + '"' + (n ? ' data-i="' + i + '" role="button" tabindex="0" aria-label="Ver fotos de ' + esc(j.nombre) + '"' : '') + '>' + port +
-      '<strong>' + esc(j.nombre) + '</strong>' + (j.estado ? '<span class="estado">' + esc(j.estado) + '</span>' : '') +
+      '<strong>' + esc(j.nombre) + '</strong>' + (j.estado ? '<span class="estado">' + esc(j.estado) + '</span>' : '') + (j.video ? '<span class="con-video">Tiene video</span>' : '') +
       (n > 1 ? '<span class="fotos">' + ICO_FOTO + n + '</span>' : '') + '</div>' +
       '<div class="cuerpo"><p>' + esc(j.descripcion) + '</p>' +
       (j.etiquetas && j.etiquetas.length ? '<div class="tags">' + j.etiquetas.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
@@ -173,7 +183,7 @@
   SECC.forEach(function (s) {
     var k = s[0], box = document.getElementById('g-' + k), sec = document.getElementById(k);
     var lista = [];
-    juegos.forEach(function (j, i) { if (j.seccion === k || k === 'mods' && j.seccion === 'video') lista.push(tarjeta(j, i)); });
+    juegos.forEach(function (j, i) { if (j.seccion === k) lista.push(tarjeta(j, i)); });
     if (lista.length) {
       box.className = 'fs-grid'; box.innerHTML = lista.join('');
       tabs.push('<a href="#' + k + '">' + s[1] + ' <b>' + lista.length + '</b></a>');
@@ -189,7 +199,7 @@
     document.getElementById('acciones').appendChild(b);
   }
   var cuenta = function (k) { return juegos.filter(function (j) { return j.seccion === k; }).length; };
-  var cif = [[cuenta('itch'), 'publicados'], [cuenta('roblox'), 'de Roblox'], [cuenta('mods'), 'mods'], [cuenta('desarrollo'), 'en desarrollo']];
+  var cif = [[cuenta('video'), 'de mis videos'], [cuenta('itch'), 'publicados'], [cuenta('roblox'), 'de Roblox'], [cuenta('mods'), 'mods'], [cuenta('desarrollo'), 'en desarrollo']];
   document.getElementById('cifras').innerHTML = cif.map(function (c) { return '<div><b>' + c[0] + '</b><span>' + c[1] + '</span></div>'; }).join('');
 
   /* los clips solo se reproducen cuando se ven en pantalla */
@@ -206,6 +216,8 @@
   function mostrar() {
     var m = act[pos];
     lbM.innerHTML = m.tipo === 'video' ? '<video src="' + esc(m.src) + '" muted loop playsinline autoplay controls></video>' : '<img src="' + esc(m.src) + '" alt="' + esc(nombre) + '">';
+    var med = lbM.firstChild, prop = function () { var w = med.naturalWidth || med.videoWidth, h = med.naturalHeight || med.videoHeight; if (w && h) { med.style.setProperty('--r', w / h); med.style.maxWidth = Math.round(w * 3.3) + 'px'; } }; /* las muy chicas no se estiran de más */
+    med.addEventListener('load', prop); med.addEventListener('loadedmetadata', prop); prop();
     lbP.textContent = nombre + ' · ' + (pos + 1) + ' de ' + act.length;
     lb.querySelector('.ant').hidden = lb.querySelector('.sig').hidden = act.length < 2;
   }

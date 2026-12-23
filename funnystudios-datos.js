@@ -5,8 +5,8 @@
      nombre       el título del juego
      seccion      'itch'       → publicado en itch.io
                   'roblox'     → juego de Roblox
-                  'mods'       → mod de Minecraft (sale en "Mods y juegos de mis videos")
-                  'video'      → juego hecho para un video (sale en el mismo apartado que los mods)
+                  'mods'       → mod de Minecraft (Patreon)
+                  'video'      → juego hecho para un video
                   'desarrollo' → juego de celular/PC todavía en desarrollo
      descripcion  una o dos frases
      etiquetas    lista corta, ej. ['Godot', 'Celular']
@@ -19,7 +19,7 @@
      enlace       (opcional) link para jugar (itch.io, Roblox, descarga)
      enlaces      (opcional) varios botones, ej. [{ texto: 'Java', url: '...' }, { texto: 'Bedrock', url: '...' }]
      textoEnlace  (opcional) texto del botón, ej. 'Jugar gratis'
-     video        (opcional) link al video de YouTube donde sale
+     video        (opcional) link al video de YouTube donde sale: pone la marca "Tiene video" y el botón "Ver video"
 
    Para publicar un juego: cambia su seccion y pon su enlace.
    ===================================================================== */
@@ -29,10 +29,10 @@ window.FUNNY = {
   itch: 'https://funny-studios.itch.io',
 
   juegos: [
-    /* ---------------- publicados en itch.io ---------------- */
+    /* ---------------- juegos de mis videos ---------------- */
     {
       nombre: 'Cota Cero',
-      seccion: 'itch',
+      seccion: 'video',
       descripcion: 'Survival horror en tercera persona en un balneario inundado. Desde los tableros de bombeo decides de qué cuarto sacas el agua y a cuál la mandas: lo que drenas se abre, lo que inundas deja de ser tuyo. La demo dura de 15 a 20 minutos.',
       etiquetas: ['Godot', 'Windows', 'Terror'],
       estado: 'Nuevo · Demo gratis',
@@ -51,6 +51,8 @@ window.FUNNY = {
       enlace: 'https://funny-studios.itch.io/cota-cero-demo',
       textoEnlace: 'Descargar en itch.io'
     },
+
+    /* ---------------- publicados en itch.io ---------------- */
     {
       nombre: 'Mi Taller Mecánico',
       seccion: 'itch',
