@@ -65,9 +65,10 @@ window.FUNNY = {
       etiquetas: ['Godot', 'Navegador', 'Para niños'],
       estado: 'Demo gratis',
       color: '#5fd39a',
-      clip: M + 'dinero.mp4',
-      portada: M + 'dinero.jpg',
-      galeria: [M + 'negocio-portada.webp', M + 'negocio-1.webp', M + 'negocio-2.webp', M + 'negocio-3.webp', M + 'negocio-4.webp', M + 'negocio-5.webp', M + 'negocio-6.webp'],
+      clip: M + 'negocio-a23.mp4',
+      portada: M + 'negocio-a23-portada.webp',
+      recorte: 'top',
+      galeria: [M + 'negocio-a23-portada.webp', M + 'negocio-a23-1.webp', M + 'negocio-a23-g2.webp', M + 'negocio-a23-g1.webp', M + 'negocio-a23-2.webp', M + 'negocio-a23-3.webp', M + 'negocio-a23-4.webp', M + 'negocio-a23-5.webp', M + 'negocio-a23-6.webp', M + 'negocio-a23-7.webp'],
       enlace: 'https://funny-studios.itch.io/mi-primer-negocio-demo',
       textoEnlace: 'Jugar en itch.io'
     },
@@ -190,13 +191,13 @@ window.FUNNY = {
     {
       nombre: 'Patos con Chispa',
       seccion: 'desarrollo',
-      descripcion: 'La Profe Chispa enseña electricidad: conecta cables, pilas y focos para devolverle la luz al estanque de los patitos.',
+      descripcion: 'La Profe Chispa enseña electricidad: conecta cables, pilas y focos para prender, una por una, las luces de tu casa.',
       etiquetas: ['Godot', 'Celular', 'Para niños'],
-      estado: 'Alpha 8',
+      estado: 'Alpha 9',
       color: '#f2c14e',
-      clip: M + 'patos.mp4',
-      portada: M + 'patos.jpg',
-      galeria: [M + 'patos-1.webp', M + 'patos-2.webp']
+      clip: M + 'patos-a9.mp4',
+      portada: M + 'patos-a9-portada.webp',
+      galeria: [M + 'patos-a9-portada.webp', M + 'patos-a9-2.webp', M + 'patos-a9-3.webp', M + 'patos-a9-4.webp', M + 'patos-a9-5.webp', M + 'patos-a9-7.webp', M + 'patos-a9-6.webp']
     },
     {
       nombre: 'Conejo Salta la Cuerda',
