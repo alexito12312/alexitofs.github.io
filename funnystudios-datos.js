@@ -101,14 +101,24 @@ window.FUNNY = {
       textoEnlace: 'Jugar en Roblox'
     },
     {
+      nombre: '¡Sé un Tornado!',
+      seccion: 'roblox',
+      descripcion: 'Eres un tornado que empieza pequeño y crece tragándose todo: vacas, coches y edificios enteros. Explora 9 zonas, evoluciona y cuida tu botín de los tornados rivales.',
+      etiquetas: ['Roblox', 'Aventura', 'Multijugador'],
+      estado: 'Próximamente',
+      color: '#5cc8ff',
+      portada: M + 'tornado-portada.webp',
+      galeria: [M + 'tornado-1.webp', M + 'tornado-2.webp', M + 'tornado-3.webp', M + 'tornado-4.webp', M + 'tornado-5.webp', M + 'tornado-6.webp']
+    },
+    {
       nombre: 'Cuando el ojo parpadea',
       seccion: 'roblox',
-      descripcion: 'Un ojo gigante vigila la ciudad. Corre mientras está cerrado y quédate quieto cuando se abre: si te ve moverte, te vuelves piedra.',
-      etiquetas: ['Roblox', 'Terror', 'Escape'],
+      descripcion: 'Luz roja, luz verde con un ojo gigante: corre mientras duerme y quédate quieto cuando te mira, o te vuelves piedra. Vota el mapa, elige entre 4 dificultades y rescata o empuja a los demás.',
+      etiquetas: ['Roblox', 'Escape', 'Multijugador'],
       estado: 'Próximamente',
       color: '#e0364f',
-      portada: M + 'ojoparpadea-portada.webp',
-      galeria: [M + 'ojoparpadea-1.webp', M + 'ojoparpadea-2.webp', M + 'ojoparpadea-3.webp']
+      portada: M + 'vigilante-portada.webp',
+      galeria: [M + 'vigilante-1.webp', M + 'vigilante-2.webp', M + 'vigilante-3.webp', M + 'vigilante-4.webp']
     },
     {
       nombre: 'Huevo Caliente',
