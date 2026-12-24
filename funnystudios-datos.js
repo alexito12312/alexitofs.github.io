@@ -111,7 +111,7 @@ window.FUNNY = {
       galeria: [M + 'tornado-1.webp', M + 'tornado-2.webp', M + 'tornado-3.webp', M + 'tornado-4.webp', M + 'tornado-5.webp', M + 'tornado-6.webp']
     },
     {
-      nombre: 'Cuando el ojo parpadea',
+      nombre: '¡No Te Muevas! El Vigilante',
       seccion: 'roblox',
       descripcion: 'Luz roja, luz verde con un ojo gigante: corre mientras duerme y quédate quieto cuando te mira, o te vuelves piedra. Vota el mapa, elige entre 4 dificultades y rescata o empuja a los demás.',
       etiquetas: ['Roblox', 'Escape', 'Multijugador'],
