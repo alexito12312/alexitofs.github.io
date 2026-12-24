@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cubicódigo</title>
+<meta name="description" content="Aprende a programar jugando: guía a tu mascota cubo con código por 7 mundos y 78 niveles. Un juego de Funny Studios.">
+<link rel="icon" href="../favicon.ico">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3498db">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/estilo.css?v=1">
+</head>
+<body>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+
+<main id="inicio" class="pantalla ver">
+  <header><h1>Cubicódigo</h1><p>Aprende a programar jugando</p></header>
+  <div class="hueco"></div>
+  <div class="menu">
+    <button id="jugar" class="grande">Jugar</button>
+    <div class="fila"><button id="ir-mascotas" class="suave">Mascotas</button><button id="ir-tienda" class="suave">Tienda</button><button id="ir-taller" class="suave">Crear niveles</button></div>
+    <div class="fila"><button id="b-sonido" class="suave" aria-pressed="true">Sonido</button><button id="b-voz" class="suave" aria-pressed="true">Voz</button><button id="b-edad" class="suave">Edad</button><button id="b-progreso" class="suave">Progreso</button></div>
+  </div>
+</main>
+
+<main id="mapa" class="pantalla lista">
+  <div class="barra"><button class="volver" data-ir="inicio" aria-label="Volver al inicio"></button><h2>Mundos</h2><span class="total"></span></div>
+  <div id="mundos"></div>
+</main>
+
+<main id="mascotas" class="pantalla lista">
+  <div class="barra"><button class="volver" data-ir="inicio" aria-label="Volver al inicio"></button><h2>Mascotas</h2><span class="total"></span></div>
+  <p class="nota">Gana estrellas para que lleguen nuevas amigas y amigos.</p>
+  <div id="lista-mascotas"></div>
+</main>
+
+<main id="tienda" class="pantalla">
+  <section class="arriba">
+    <div class="barra"><button class="volver" data-ir="inicio" aria-label="Volver al inicio"></button><h2>Tienda</h2><span id="saldo" class="total"></span></div>
+    <div class="hueco"></div>
+  </section>
+  <section class="panel">
+    <div id="lugares" class="pestanas" role="group" aria-label="Tipo de accesorio"></div>
+    <div id="prendas"></div>
+    <button id="comprar" class="grande"></button>
+  </section>
+</main>
+
+<main id="taller" class="pantalla lista">
+  <div class="barra"><button class="volver" data-ir="inicio" aria-label="Volver al inicio"></button><h2>Mis niveles</h2></div>
+  <p class="nota">Inventa un camino y resuélvelo con tu propio código.</p>
+  <div class="nota"><button id="nuevo-nivel" class="grande">Crear un nivel</button></div>
+  <div id="mis-niveles"></div>
+</main>
+
+<main id="creador" class="pantalla">
+  <section class="arriba">
+    <div class="barra"><button class="volver" data-ir="taller" aria-label="Volver a mis niveles"></button><input id="nombre-nivel" maxlength="18" autocomplete="off" aria-label="Nombre del nivel"></div>
+    <p id="aviso" aria-live="polite"></p>
+    <div class="hueco"></div>
+  </section>
+  <section class="panel">
+    <div id="pinceles"></div>
+    <div class="acciones"><button id="deshacer" class="suave icono" aria-label="Deshacer"></button><button id="ordenes" class="suave">Órdenes</button><button id="jugar-mio" class="grande">Jugar</button></div>
+  </section>
+</main>
+
+<main id="leccion" class="pantalla">
+  <section class="arriba">
+    <div class="barra"><button class="volver" data-ir="mapa" aria-label="Volver a los mundos"></button><h2 id="lec-t"></h2></div>
+    <div class="hueco"></div>
+  </section>
+  <section class="panel">
+    <button id="lec-d" aria-label="Escuchar otra vez"></button>
+    <div id="lec-codigo"></div>
+    <button id="lec-listo" class="grande">¡A jugar!</button>
+  </section>
+</main>
+
+<main id="juego" class="pantalla">
+  <section class="arriba">
+    <div class="barra"><button class="volver" data-ir="mapa" aria-label="Volver a los mundos"></button><h2 id="titulo"></h2><button id="ayuda" class="redondo" aria-label="Pedir una pista">?</button></div>
+    <button id="globo" aria-label="Escuchar otra vez"><span id="globo-t" aria-live="polite"></span></button>
+    <div class="hueco"></div>
+    <div id="tableros" role="group" aria-label="Tableros del nivel" hidden></div>
+    <button id="ampliar" class="redondo" aria-label="Ver el tablero grande" aria-pressed="false"></button>
+  </section>
+  <section id="panel">
+    <div id="cab"><span id="cuenta"></span><span id="valor" hidden></span><div id="modo" role="group" aria-label="Cómo ver el programa"><button data-modo="1">Código</button><button data-modo="0">Bloques</button></div></div>
+    <div id="programa"></div>
+    <div id="paleta"></div>
+    <div id="acciones">
+      <button id="borrar" class="suave icono" aria-label="Borrar línea"></button>
+      <button id="vaciar" class="suave icono" aria-label="Empezar de nuevo"></button>
+      <button id="paso" class="suave">Paso</button>
+      <button id="seguir" class="suave" hidden>Seguir</button>
+      <button id="probar" class="grande">Probar</button>
+    </div>
+  </section>
+</main>
+
+<div id="mano" hidden aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M17 30V9a5 5 0 0 1 10 0v15l11 3a7 7 0 0 1 5 7l-1 9a11 11 0 0 1-11 10h-6a11 11 0 0 1-9-5L6 36a4.500 4.500 0 0 1 7-5z" fill="#fff" stroke="#35313f" stroke-width="3.500" stroke-linejoin="round"/></svg></div>
+<div id="velo" hidden><div id="tarjeta" role="dialog" aria-modal="true" aria-labelledby="t-titulo" tabindex="-1"></div></div>
+<p id="falla" hidden>No se pudo cargar la parte 3D. Revisa tu conexión a internet y vuelve a abrir el juego.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>if (!window.THREE) document.getElementById('falla').hidden = false;</script>
+<script src="js/motor.js?v=1"></script>
+<script src="js/niveles.js?v=1"></script>
+<script src="js/ropa.js?v=1"></script>
+<script src="js/modelos.js?v=1"></script>
+<script src="js/vida.js?v=1"></script>
+<script src="js/escena.js?v=1"></script>
+<script src="js/juego.js?v=1"></script>
+</body>
+</html>
