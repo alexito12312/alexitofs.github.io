@@ -24,6 +24,8 @@
    Para publicar un juego: cambia su seccion y pon su enlace.
    ===================================================================== */
 var M = 'funnystudios-media/';
+/* la etiqueta del evento de Roblox se quita sola el 7 de enero de 2027 */
+var NAVIDAD = new Date() < new Date(2027, 0, 7) ? ['Evento de Navidad'] : [];
 window.FUNNY = {
   /* tu perfil de itch.io */
   itch: 'https://funny-studios.itch.io',
@@ -77,13 +79,25 @@ window.FUNNY = {
     {
       nombre: 'DinoMech Arena',
       seccion: 'roblox',
-      descripcion: 'Dinosaurios con armas robot. Mejora tu dino, móntale armas y cohetes, derrota al Titán y domina la arena.',
-      etiquetas: ['Roblox', 'PvP', 'Multijugador'],
+      descripcion: 'Elige entre 20 dinosaurios, móntale láseres, plasma y cohetes, y pelea solo, en dúo o en escuadrón. Derrota al jefe y sube de Bronce a Leyenda en 8 mapas.',
+      etiquetas: ['Roblox', 'PvP', 'Multijugador'].concat(NAVIDAD),
       estado: 'Ya publicado',
       color: '#a77bff',
-      portada: M + 'dinomech-1.webp',
-      galeria: [M + 'dinomech-1.webp', M + 'dinomech-2.webp', M + 'dinomech-3.webp', M + 'dinomech-4.webp'],
+      portada: M + 'dinomech-nav-portada.webp',
+      galeria: [M + 'dinomech-nav-1.webp', M + 'dinomech-nav-2.webp', M + 'dinomech-nav-3.webp', M + 'dinomech-nav-4.webp'],
       enlace: 'https://www.roblox.com/games/114054082969641/DinoMech-Arena',
+      textoEnlace: 'Jugar en Roblox'
+    },
+    {
+      nombre: 'Rally de Motos',
+      seccion: 'roblox',
+      descripcion: 'Acelera, derrapa y lanza cohetes en 6 pistas: pradera, desierto, nieve, volcán, playa y ciudad neón. Compra, mejora y pinta 14 motos.',
+      etiquetas: ['Roblox', 'Carreras', 'Multijugador'].concat(NAVIDAD),
+      estado: 'Recién publicado',
+      color: '#ff7a59',
+      portada: M + 'motos-nav-portada.webp',
+      galeria: [M + 'motos-nav-1.webp', M + 'motos-nav-2.webp', M + 'motos-nav-3.webp', M + 'motos-nav-4.webp', M + 'motos-nav-5.webp', M + 'motos-nav-6.webp', M + 'motos-nav-7.webp', M + 'motos-nav-8.webp'],
+      enlace: 'https://www.roblox.com/games/136837735420581/Rally-de-Motos',
       textoEnlace: 'Jugar en Roblox'
     },
     {
@@ -97,16 +111,6 @@ window.FUNNY = {
       galeria: [M + 'ojoparpadea-1.webp', M + 'ojoparpadea-2.webp', M + 'ojoparpadea-3.webp']
     },
     {
-      nombre: 'Rally de Motos',
-      seccion: 'roblox',
-      descripcion: 'Elige tu moto, mejórala en el taller y corre contra otros en pistas de playa, nieve, volcán y ciudad neón.',
-      etiquetas: ['Roblox', 'Carreras', 'Multijugador'],
-      estado: 'Próximamente',
-      color: '#ff7a59',
-      portada: M + 'motos-1.webp',
-      galeria: [M + 'motos-1.webp', M + 'motos-2.webp', M + 'motos-3.webp', M + 'motos-4.webp', M + 'motos-5.webp', M + 'motos-6.webp']
-    },
-    {
       nombre: 'Huevo Caliente',
       seccion: 'roblox',
       descripcion: 'Agarra un huevo de un nido y llévalo a tu base antes de que explote. Mientras más se calienta, más vale. Y cuidado con las olas de lava: escóndete en las trincheras.',
@@ -114,7 +118,7 @@ window.FUNNY = {
       estado: 'Nuevo · En desarrollo',
       color: '#ff9a3d',
       portada: M + 'huevo-1.webp',
-      galeria: [M + 'huevo-1.webp', M + 'huevo-2.webp', M + 'huevo-3.webp', M + 'huevo-4.webp', M + 'huevo-5.webp', M + 'huevo-6.webp']
+      galeria: [M + 'huevo-1.webp', M + 'huevo-nav-1.webp', M + 'huevo-nav-2.webp', M + 'huevo-nav-3.webp', M + 'huevo-nav-4.webp', M + 'huevo-nav-5.webp', M + 'huevo-2.webp', M + 'huevo-3.webp', M + 'huevo-4.webp', M + 'huevo-5.webp', M + 'huevo-6.webp']
     },
 
     /* ---------------- mods de Minecraft (en Patreon) ---------------- */
