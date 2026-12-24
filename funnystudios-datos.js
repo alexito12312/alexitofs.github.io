@@ -101,6 +101,17 @@ window.FUNNY = {
       textoEnlace: 'Jugar en Roblox'
     },
     {
+      nombre: 'Huevo Caliente',
+      seccion: 'roblox',
+      descripcion: 'Agarra un huevo de un nido y llévalo a tu base antes de que explote. Mientras más se calienta, más vale. Y cuidado con las olas de lava: escóndete en las trincheras.',
+      etiquetas: ['Roblox', 'Mascotas', 'Multijugador'].concat(NAVIDAD),
+      estado: 'Próximamente',
+      color: '#ff9a3d',
+      portada: M + 'huevo-pub-portada.webp',
+      galeria: [M + 'huevo-pub-1.webp', M + 'huevo-pub-2.webp', M + 'huevo-pub-3.webp', M + 'huevo-1.webp', M + 'huevo-nav-1.webp', M + 'huevo-nav-2.webp', M + 'huevo-nav-3.webp', M + 'huevo-nav-4.webp', M + 'huevo-nav-5.webp', M + 'huevo-2.webp', M + 'huevo-3.webp', M + 'huevo-4.webp', M + 'huevo-5.webp', M + 'huevo-6.webp']
+      /* al abrir en Roblox: https://www.roblox.com/games/93733488867704/Huevo-Caliente */
+    },
+    {
       nombre: '¡Sé un Tornado!',
       seccion: 'roblox',
       descripcion: 'Eres un tornado que empieza pequeño y crece tragándose todo: vacas, coches y edificios enteros. Explora 9 zonas, evoluciona y cuida tu botín de los tornados rivales.',
@@ -119,16 +130,6 @@ window.FUNNY = {
       color: '#e0364f',
       portada: M + 'vigilante-portada.webp',
       galeria: [M + 'vigilante-1.webp', M + 'vigilante-2.webp', M + 'vigilante-3.webp', M + 'vigilante-4.webp']
-    },
-    {
-      nombre: 'Huevo Caliente',
-      seccion: 'roblox',
-      descripcion: 'Agarra un huevo de un nido y llévalo a tu base antes de que explote. Mientras más se calienta, más vale. Y cuidado con las olas de lava: escóndete en las trincheras.',
-      etiquetas: ['Roblox', 'Mascotas', 'Multijugador'],
-      estado: 'Nuevo · En desarrollo',
-      color: '#ff9a3d',
-      portada: M + 'huevo-1.webp',
-      galeria: [M + 'huevo-1.webp', M + 'huevo-nav-1.webp', M + 'huevo-nav-2.webp', M + 'huevo-nav-3.webp', M + 'huevo-nav-4.webp', M + 'huevo-nav-5.webp', M + 'huevo-2.webp', M + 'huevo-3.webp', M + 'huevo-4.webp', M + 'huevo-5.webp', M + 'huevo-6.webp']
     },
 
     /* ---------------- mods de Minecraft (en Patreon) ---------------- */
@@ -169,6 +170,16 @@ window.FUNNY = {
     },
 
     /* ---------------- en desarrollo ---------------- */
+    {
+      nombre: 'Cubicódigo',
+      seccion: 'desarrollo',
+      descripcion: 'Aprende a programar jugando: arma el código línea por línea y guía a tu mascota cubo hasta la meta. 7 mundos y 78 niveles, con bucles, condiciones y variables.',
+      etiquetas: ['Navegador', 'Celular', 'Para niños'],
+      estado: 'Próximamente',
+      color: '#3498db',
+      portada: M + 'cubicodigo-portada.webp',
+      galeria: [M + 'cubicodigo-1.webp', M + 'cubicodigo-2.webp', M + 'cubicodigo-3.webp', M + 'cubicodigo-4.webp', M + 'cubicodigo-5.webp', M + 'cubicodigo-6.webp', M + 'cubicodigo-7.webp']
+    },
     {
       nombre: 'Valle Sereno',
       seccion: 'desarrollo',
