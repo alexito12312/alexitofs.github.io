@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Árbol de crafteos · Minecraft · Alexito FS</title>
+<meta name="description" content="Cómo se hace cada arma, armadura y material del server, qué encantamientos trae y para qué sirve.">
+<meta name="theme-color" content="#150c1f">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="stylesheet" href="crafteos.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="volver" href="minecraft.html#crafteos" target="_top" aria-label="Volver a Minecraft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Minecraft</span></a>
+  <h1>Árbol de crafteos</h1>
+  <div class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Busca un arma, armadura o material" autocomplete="off" aria-label="Buscar objeto" aria-controls="res"><div id="res" class="res" hidden></div></div>
+</header>
+<nav class="ramas" id="ramas" aria-label="Ramas"></nav>
+<main class="lienzo" id="lienzo" aria-label="Árbol">
+  <div class="capa" id="capa"><svg class="lineas" id="lineas" aria-hidden="true"></svg><div id="nodos"></div></div>
+  <div class="titulo" id="titulo"></div>
+  <div class="ayuda" id="ayuda"></div>
+  <div class="zoom"><button type="button" id="mas" aria-label="Acercar">+</button><button type="button" id="menos" aria-label="Alejar">−</button><button type="button" id="ver" aria-label="Ver todo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+</main>
+<aside class="ficha" id="ficha" aria-live="polite" hidden></aside>
+<script src="crafteos-datos.js?v=1"></script>
+<script src="crafteos.js?v=1"></script>
+</body>
+</html>

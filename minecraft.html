@@ -336,6 +336,23 @@ footer{text-align:center;padding:4rem 0 2.5rem}
     <div class="abajo"><a id="mapa-full" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a></div>
   </section>
 
+  <section class="mc-mapa" id="crafteos" aria-labelledby="crafteos-t">
+    <h2 id="crafteos-t">Árbol de crafteos</h2>
+    <p>Mira cómo se hace cada arma, armadura y material, qué encantamientos trae y para qué te sirve después.</p>
+    <div class="marco" id="crafteos-marco">
+      <div class="tapa"><a class="btn-mapa" id="crafteos-abrir" href="crafteos.html" style="text-decoration:none">Abrir el árbol</a><small>Busca un objeto y sigue las líneas para ver qué necesitas.</small></div>
+    </div>
+    <div class="abajo"><a href="crafteos.html">Abrir en pantalla completa ↗</a></div>
+    <script>
+    /* en PC se abre aquí mismo; en celular va a su propia página */
+    document.getElementById('crafteos-abrir').addEventListener('click', function (e) {
+      if (innerWidth < 900) return;
+      e.preventDefault(); var f = document.createElement('iframe'); f.src = 'crafteos.html'; f.title = 'Árbol de crafteos';
+      var m = document.getElementById('crafteos-marco'); m.innerHTML = ''; m.appendChild(f);
+    });
+    </script>
+  </section>
+
   <nav class="mc-tabs" id="tabs" role="tablist" aria-label="Categorías de la tienda"></nav>
   <div id="panels"></div>
 
