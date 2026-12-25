@@ -70,6 +70,20 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .zoom button{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:20px;line-height:1}
 .zoom button:hover{border-color:var(--accent)}
 .zoom svg{width:18px;height:18px}
+/* secciones de una rama: lo que ya sirve y lo que no */
+.letrero[class*=" t-"]{padding-left:16px}
+.letrero[class*=" t-"]:before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:5px;border-radius:3px;background:var(--t)}
+.t-si{--t:#7fd66b}.t-pr{--t:#3fffd8}.t-al{--t:var(--r6)}.t-no{--t:#8d8296}
+.corte{position:absolute;left:0;height:1px;background:var(--line)}
+/* lo de El Silencio: aún no existe en el server */
+.nodo.si .ran{border-style:dashed}
+.sombra{filter:brightness(0) invert(.62) sepia(1) hue-rotate(125deg) saturate(3)}
+.inc{display:grid;place-items:center;background:none;color:#3fffd8}
+.inc:before{content:"?";font:800 calc(var(--s)*.62)/1 var(--f-head)}
+.lineas path.prox{stroke:#2f9c88;stroke-dasharray:6 6}
+.lineas path.prox.on{stroke:#3fffd8}
+.pron.sil{background:none;border:1px solid #3fffd8;color:#3fffd8}
+.aviso{margin:14px 0 0;color:#8fe9d6;font-size:14px}
 /* ficha */
 .ficha{grid-area:ficha;width:392px;overflow:auto;padding:18px 18px 40px;border-left:1px solid var(--line);background:var(--card);scrollbar-width:thin;overscroll-behavior:contain}
 .cab{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start}
