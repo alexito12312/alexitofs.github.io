@@ -34,7 +34,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .ramas button[aria-current=true]{background:var(--accent);color:var(--accent-ink);font-weight:700}
 .ramas small{margin-left:auto;font-size:12.5px;opacity:.8;font-variant-numeric:tabular-nums}
 /* icono */
-.ic{--s:48px;display:block;flex:none;width:var(--s);height:var(--s);background-image:url(crafteos-media/iconos.webp?v=1);background-size:calc(var(--s)*28) auto;background-position:calc(var(--s)*-1*var(--x)) calc(var(--s)*-1*var(--y));image-rendering:pixelated}
+.ic{--s:48px;display:block;flex:none;width:var(--s);height:var(--s);background-image:url(crafteos-media/iconos.webp?v=2);background-size:calc(var(--s)*28) auto;background-position:calc(var(--s)*-1*var(--x)) calc(var(--s)*-1*var(--y));image-rendering:pixelated}
 /* lienzo */
 .lienzo{grid-area:lienzo;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
  background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0) var(--fx,0) var(--fy,0)/var(--fs,32px) var(--fs,32px),radial-gradient(900px 600px at 50% 40%,#2a173a,var(--bg))}
@@ -77,9 +77,6 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .corte{position:absolute;left:0;height:1px;background:var(--line)}
 /* lo de El Silencio: aún no existe en el server */
 .nodo.si .ran{border-style:dashed}
-.sombra{filter:brightness(0) invert(.62) sepia(1) hue-rotate(125deg) saturate(3)}
-.inc{display:grid;place-items:center;background:none;color:#3fffd8}
-.inc:before{content:"?";font:800 calc(var(--s)*.62)/1 var(--f-head)}
 .lineas path.prox{stroke:#2f9c88;stroke-dasharray:6 6}
 .lineas path.prox.on{stroke:#3fffd8}
 .pron.sil{background:none;border:1px solid #3fffd8;color:#3fffd8}

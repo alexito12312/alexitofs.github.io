@@ -6,8 +6,7 @@
   if (self !== top) document.documentElement.classList.add('dentro');
   var lienzo = $('lienzo'), capa = $('capa'), nodos = $('nodos'), lineas = $('lineas'), ficha = $('ficha');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  // lo de El Silencio (si) aún no tiene dibujo: sombra del arma de la que sale, o un signo de pregunta
-  function ic(i) { var si = I[i].si; if (si && I[i].im == null) return '<span class="ic inc" style=""></span>'; if (si) i = I[i].im; return '<span class="ic' + (si ? ' sombra' : '') + '" style="--x:' + (i % 28) + ';--y:' + Math.floor(i / 28) + '"></span>'; }
+  function ic(i) { return '<span class="ic" style="--x:' + (i % 28) + ';--y:' + Math.floor(i / 28) + '"></span>'; }
   function norm(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   function num(n) { return typeof n === 'number' ? n.toLocaleString('es-MX') : n; }
 
@@ -180,7 +179,7 @@
     var S = o.j && sets[o.j]; if (S && S.filter(function (x) { return x != null; }).length > 1) h += '<div class="piezas">' + S.map(function (x, z) { return x == null ? '' : '<button type="button" data-p="' + x + '" aria-pressed="' + (x === i) + '">' + ic(x) + PZ[z] + '</button>'; }).join('') + '</div>';
     if (estado.item !== i) h += '<button type="button" class="arbol">Ver todo su árbol</button>'; h += LISTA.botones(i);
     if (o.s) h += '<dl class="stats">' + Object.keys(o.s).map(function (k) { return '<div><dt>' + k + '</dt><dd>' + num(o.s[k]) + '</dd></div>'; }).join('') + '</dl>';
-    if (o.si) h += '<p class="aviso">Todavía no está en el server. ' + (o.im != null ? 'La imagen es la sombra del arma de la que sale, y sus' : 'Sus') + ' datos pueden cambiar.</p>';
+    if (o.si) h += '<p class="aviso">Todavía no está en el server. El dibujo es de muestra y los datos pueden cambiar.</p>';
     if (o.d) h += '<p class="lore">' + o.d.map(esc).join('<br>') + '</p>';
     if (o.e || o.p) {
       h += '<h3>Encantamientos</h3>' + (o.e ? '<ul class="enc">' + o.e.map(function (e) { return '<li>' + esc(D.ench[e[0]]) + ' ' + (['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][e[1]] || e[1]) + '</li>'; }).join('') + '</ul>' : '<p>No trae ninguno de fábrica.</p>');
