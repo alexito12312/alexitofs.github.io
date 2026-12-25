@@ -175,10 +175,10 @@
     return h + '</div>';
   }
   function verFicha(i) {
-    if (i == null) { ficha.hidden = true; return; }
+    if (i == null) { ficha.hidden = true; return; } if (window.LISTA) LISTA.cierra(); ficha.dataset.i = i;
     var o = I[i], h = '<div class="cab"><span class="ran r' + (o.r || 0) + '">' + ic(i) + '</span><div><h2>' + esc(o.n) + '</h2>' + (o.r ? '<div class="rar" style="color:var(--r' + o.r + ')">' + RAR[o.r] + '</div>' : '') + (o.pr ? '<span class="pron">Llega pronto</span>' : '') + (o.si ? '<span class="pron sil">Próximamente en El Silencio</span>' : '') + '</div><button type="button" class="cerrar" aria-label="Cerrar">×</button></div>';
     var S = o.j && sets[o.j]; if (S && S.filter(function (x) { return x != null; }).length > 1) h += '<div class="piezas">' + S.map(function (x, z) { return x == null ? '' : '<button type="button" data-p="' + x + '" aria-pressed="' + (x === i) + '">' + ic(x) + PZ[z] + '</button>'; }).join('') + '</div>';
-    if (estado.item !== i) h += '<button type="button" class="arbol">Ver todo su árbol</button>';
+    if (estado.item !== i) h += '<button type="button" class="arbol">Ver todo su árbol</button>'; h += LISTA.botones(i);
     if (o.s) h += '<dl class="stats">' + Object.keys(o.s).map(function (k) { return '<div><dt>' + k + '</dt><dd>' + num(o.s[k]) + '</dd></div>'; }).join('') + '</dl>';
     if (o.si) h += '<p class="aviso">Todavía no está en el server. ' + (o.im != null ? 'La imagen es la sombra del arma de la que sale, y sus' : 'Sus') + ' datos pueden cambiar.</p>';
     if (o.d) h += '<p class="lore">' + o.d.map(esc).join('<br>') + '</p>';
@@ -218,6 +218,7 @@
     Array.prototype.forEach.call($('ramas').children, function (b) { var on = b.dataset.r === estado.rama; b.setAttribute('aria-current', on); if (on && b.scrollIntoView && nuevo) $('ramas').scrollTo({ left: b.offsetLeft - 60 }); });
     document.title = (estado.item != null ? I[estado.item].n : (D.ramas.find(function (x) { return x[0] === estado.rama; }) || ['', ''])[1]) + ' · Árbol de crafteos';
   }
+  window.ARBOL = { ic: ic, esc: esc, num: num, origen: origen, cuenta: cuenta, sets: sets, ir: function (i) { ir({ item: i, sel: i }); } };
   addEventListener('hashchange', lee);
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ficha.hidden && $('res').hidden) ficha.querySelector('.cerrar').click(); });
 
@@ -242,5 +243,5 @@
   res.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) elige(+b.dataset.i); });
   addEventListener('pointerdown', function (e) { if (!e.target.closest('.busca')) res.hidden = true; });
   var ancho = innerWidth; addEventListener('resize', function () { if (Math.abs(innerWidth - ancho) > 60) { ancho = innerWidth; estado = {}; lee(); } });
-  lee();
+  document.addEventListener('DOMContentLoaded', lee);
 })();

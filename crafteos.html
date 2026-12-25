@@ -8,12 +8,13 @@
 <meta name="theme-color" content="#150c1f">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="stylesheet" href="crafteos.css?v=2">
+<link rel="stylesheet" href="crafteos.css?v=3">
 </head>
 <body>
 <header class="top">
   <a class="volver" href="minecraft.html#crafteos" target="_top" aria-label="Volver a Minecraft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Minecraft</span></a>
   <h1>Árbol de crafteos</h1>
+  <button type="button" class="abre-lista" id="abre-lista" aria-expanded="false" aria-controls="lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.5-2M4 12l1 1 1.5-2M4 18l1 1 1.5-2"/></svg><span>Mi lista</span><em></em></button>
   <div class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Busca un arma, armadura o material" autocomplete="off" aria-label="Buscar objeto" aria-controls="res"><div id="res" class="res" hidden></div></div>
 </header>
 <nav class="ramas" id="ramas" aria-label="Ramas"></nav>
@@ -24,7 +25,9 @@
   <div class="zoom"><button type="button" id="mas" aria-label="Acercar">+</button><button type="button" id="menos" aria-label="Alejar">−</button><button type="button" id="ver" aria-label="Ver todo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 </main>
 <aside class="ficha" id="ficha" aria-live="polite" hidden></aside>
+<aside class="ficha lista-c" id="lista" aria-label="Lista de compras" hidden></aside>
 <script src="crafteos-datos.js?v=2"></script>
-<script src="crafteos.js?v=2"></script>
+<script src="crafteos.js?v=3"></script>
+<script src="crafteos-lista.js?v=3"></script>
 </body>
 </html>
