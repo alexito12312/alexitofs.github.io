@@ -175,12 +175,10 @@ window.FUNNY = {
       seccion: 'desarrollo',
       descripcion: 'Aprende a programar jugando: arma el código línea por línea y guía a tu mascota cubo hasta la meta. 7 mundos y 78 niveles, con bucles, condiciones y variables.',
       etiquetas: ['Navegador', 'Celular', 'Para niños'],
-      estado: 'Ya se puede jugar',
+      estado: 'Próximamente',
       color: '#3498db',
       portada: M + 'cubicodigo-portada.webp',
-      galeria: [M + 'cubicodigo-1.webp', M + 'cubicodigo-2.webp', M + 'cubicodigo-3.webp', M + 'cubicodigo-4.webp', M + 'cubicodigo-5.webp', M + 'cubicodigo-6.webp', M + 'cubicodigo-7.webp'],
-      enlace: 'cubicodigo/index.html',
-      textoEnlace: 'Jugar ahora'
+      galeria: [M + 'cubicodigo-1.webp', M + 'cubicodigo-2.webp', M + 'cubicodigo-3.webp', M + 'cubicodigo-4.webp', M + 'cubicodigo-5.webp', M + 'cubicodigo-6.webp', M + 'cubicodigo-7.webp']
     },
     {
       nombre: 'Valle Sereno',
