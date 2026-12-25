@@ -105,11 +105,12 @@ window.FUNNY = {
       seccion: 'roblox',
       descripcion: 'Agarra un huevo de un nido y llévalo a tu base antes de que explote. Mientras más se calienta, más vale. Y cuidado con las olas de lava: escóndete en las trincheras.',
       etiquetas: ['Roblox', 'Mascotas', 'Multijugador'].concat(NAVIDAD),
-      estado: 'Próximamente',
+      estado: 'Recién publicado',
       color: '#ff9a3d',
       portada: M + 'huevo-pub-portada.webp',
-      galeria: [M + 'huevo-pub-1.webp', M + 'huevo-pub-2.webp', M + 'huevo-pub-3.webp', M + 'huevo-1.webp', M + 'huevo-nav-1.webp', M + 'huevo-nav-2.webp', M + 'huevo-nav-3.webp', M + 'huevo-nav-4.webp', M + 'huevo-nav-5.webp', M + 'huevo-2.webp', M + 'huevo-3.webp', M + 'huevo-4.webp', M + 'huevo-5.webp', M + 'huevo-6.webp']
-      /* al abrir en Roblox: https://www.roblox.com/games/93733488867704/Huevo-Caliente */
+      galeria: [M + 'huevo-pub-1.webp', M + 'huevo-pub-2.webp', M + 'huevo-pub-3.webp', M + 'huevo-1.webp', M + 'huevo-nav-1.webp', M + 'huevo-nav-2.webp', M + 'huevo-nav-3.webp', M + 'huevo-nav-4.webp', M + 'huevo-nav-5.webp', M + 'huevo-2.webp', M + 'huevo-3.webp', M + 'huevo-4.webp', M + 'huevo-5.webp', M + 'huevo-6.webp'],
+      enlace: 'https://www.roblox.com/games/93733488867704/Huevo-Caliente',
+      textoEnlace: 'Jugar en Roblox'
     },
     {
       nombre: '¡Sé un Tornado!',
