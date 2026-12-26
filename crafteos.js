@@ -84,7 +84,7 @@
     var A = con.map(mide).sort(function (a, b) { return b.ancho * 10 + b.alto - a.ancho * 10 - a.alto; }), max = Math.max(5, Math.min(9, Math.ceil(Math.sqrt(S.length * 1.7)))), pos = {}, y0 = 0, estrecho = lienzo.clientWidth < 600;
     if (estrecho) max = 4;
     A.forEach(function (a) { max = Math.max(max, a.ancho); });
-    if (A.length) { letrero(r === 'materiales' || r === 'comida' ? 'Se convierten en otros' : 'Ya se mejoran', 'De izquierda a derecha: cada una sirve para hacer la siguiente.', 0, 0, false, 'si'); y0 = 76; }
+    if (A.length) { letrero(r === 'materiales' || r === 'comida' ? 'Se convierten en otros' : r === 'maquinas' ? 'Se arman unas con otras' : 'Ya se mejoran', 'De izquierda a derecha: cada una sirve para hacer la siguiente.', 0, 0, false, 'si'); y0 = 76; }
     var x = 0, alto = 0;
     function pon(a, cx, cy) { var yy = cy, h = a.h.map(function (b) { var q = pon(b, cx + 1, yy); yy += b.alto; return q; }), y = h.length ? (h[0] + h[h.length - 1]) / 2 : cy; pos[a.i] = [cx * PX + 62, y0 + y * PY]; return y; }
     A.forEach(function (a) { if (x && x + a.ancho > max) { y0 += alto * PY + 16; x = 0; alto = 0; } pon(a, x, 0); x += a.ancho; alto = Math.max(alto, a.alto); });
