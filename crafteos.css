@@ -34,7 +34,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .ramas button[aria-current=true]{background:var(--accent);color:var(--accent-ink);font-weight:700}
 .ramas small{margin-left:auto;font-size:12.5px;opacity:.8;font-variant-numeric:tabular-nums}
 /* icono */
-.ic{--s:48px;display:block;flex:none;width:var(--s);height:var(--s);background-image:url(crafteos-media/iconos.webp?v=4);background-size:calc(var(--s)*28) auto;background-position:calc(var(--s)*-1*var(--x)) calc(var(--s)*-1*var(--y));image-rendering:pixelated}
+.ic{--s:48px;display:block;flex:none;width:var(--s);height:var(--s);background-image:url(crafteos-media/iconos.webp?v=5);background-size:calc(var(--s)*28) auto;background-position:calc(var(--s)*-1*var(--x)) calc(var(--s)*-1*var(--y));image-rendering:pixelated}
 /* lienzo */
 .lienzo{grid-area:lienzo;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
  background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0) var(--fx,0) var(--fy,0)/var(--fs,32px) var(--fs,32px),radial-gradient(900px 600px at 50% 40%,#2a173a,var(--bg))}
