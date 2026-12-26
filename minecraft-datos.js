@@ -36,6 +36,9 @@
       lobby: 'Puerto de Valdrena'
     },
 
+    /* CÓMO ENTRAR: si cambia la dirección, se cambia solo aquí. Nunca poner la de casa. */
+    entrar: { java: 'dedication-ragged.tun.ply.gg:19737', bedrock: 'dedication-emule.tun.ply.gg', puerto: '19132', version: '26.3' },
+
     tienda: {
       moneda: 'MXN',
       simbolo: '$',

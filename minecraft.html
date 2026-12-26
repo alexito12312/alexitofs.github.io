@@ -303,6 +303,35 @@ footer{text-align:center;padding:4rem 0 2.5rem}
 .mc-mapa .abajo a{color:var(--accent)}
 @media (max-width:640px){.mc-mapa .marco{aspect-ratio:3/4}}
 @media(max-width:640px){.mc-tabs{top:72px;margin:28px -6px 20px;border-radius:14px}.mc-tabs button{padding:8px 12px}.mc-mapa .marco{min-height:0;aspect-ratio:4/3}.mc-mapa .abajo{text-align:center}}
+/* ---------- cómo entrar ---------- */
+.mc-ir{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin-top:22px;padding:0 26px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 16px/1 var(--f-body);text-decoration:none}
+.mc-ir:hover{filter:brightness(1.08)}
+.mc-entrar{margin:34px 0 10px;scroll-margin-top:90px}
+.mc-entrar>h2{margin:0 0 6px;font:400 clamp(14px,2.4vw,18px)/1.4 var(--px)}
+.mc-entrar>p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.en-dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.en-c{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:rgba(18,12,36,.7);padding:clamp(16px,2.4vw,24px);min-width:0}
+.en-top{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.en-top img{width:104px;height:104px;object-fit:contain;image-rendering:pixelated;flex:none}
+.en-top h3{margin:0;font:900 22px/1.15 var(--f-display)}
+.en-top small{display:block;margin-top:6px;color:var(--mute);font-size:13px;line-height:1.35}
+.en-c ol{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:12px}
+.en-c li{counter-increment:p;position:relative;padding-left:38px;font-size:15px;line-height:1.5;color:var(--ink-2);min-width:0}
+.en-c li:before{content:counter(p);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(63,255,216,.14);color:var(--sel);font:700 13px/1 var(--f-mono)}
+.en-c li b{color:var(--ink)}
+.en-dir{display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.28)}
+.en-dir small{flex:none;width:64px;color:var(--mute);font-size:12px}
+.en-dir code{flex:1;min-width:0;overflow-wrap:anywhere;font:700 14px/1.35 var(--f-mono);color:var(--ink);user-select:all}
+.en-dir button{flex:none;min-height:40px;min-width:78px;padding:0 14px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);font:700 13px/1 var(--f-body);cursor:pointer}
+.en-nota{margin:16px 0 0;color:var(--mute);font-size:13px;line-height:1.5}
+.en-luego{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.en-luego li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(18,12,36,.5);font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.en-luego b{display:block;margin-bottom:4px;color:var(--ink);font-size:15px}
+.en-luego code{color:var(--sel);font:700 13px/1 var(--f-mono)}
+.en-ayuda{margin:14px 0 0!important}
+.en-ayuda a{color:var(--accent)}
+@media(max-width:860px){.en-dos{grid-template-columns:1fr}.en-luego{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.en-luego{grid-template-columns:1fr}.en-top img{width:84px;height:84px}.en-dir{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-left:-38px;padding:8px 8px 8px 12px}.en-dir small{width:auto;grid-column:1}.en-dir code{grid-column:1;font-size:12.5px;letter-spacing:-.02em}.en-dir button{grid-column:2;grid-row:1/span 2;min-height:44px}.en-dir:not(:has(small)) button{grid-row:1}}
 </style>
 
 <link rel="stylesheet" href="tema.css?v=13">
@@ -316,8 +345,44 @@ footer{text-align:center;padding:4rem 0 2.5rem}
     <div class="mc-info">
     <div class="mc-by"><span>Un servidor de</span><img src="minecraft-media/logo-funny-studios.webp" alt="Funny Studios" width="600" height="100"><b id="autor" hidden>AlexitoFS</b></div>
     <div class="mc-ver" id="version"></div>
+    <div><a class="mc-ir" href="#entrar">Cómo entrar</a></div>
     <div><div class="mc-ip" id="ipbox"><small>IP</small><code id="ip"></code><button type="button" id="copiar">Copiar</button></div></div>
     </div>
+  </section>
+
+  <section class="mc-entrar" id="entrar" aria-labelledby="entrar-t">
+    <h2 id="entrar-t">Cómo entrar</h2>
+    <p>Es gratis. Elige desde dónde juegas.</p>
+    <div class="en-dos" id="en-dos">
+      <article class="en-c" id="en-java">
+        <div class="en-top"><img src="minecraft-media/entrar-pc.webp" alt="" width="104" height="104"><div><h3>En computadora</h3><small>Minecraft Java, versión <span data-en="version"></span></small></div></div>
+        <ol>
+          <li>Abre Minecraft y entra a <b>Multijugador</b>.</li>
+          <li>Pica <b>Agregar servidor</b> y pega esta dirección:
+            <div class="en-dir"><code data-en="java"></code><button type="button" aria-label="Copiar la dirección para computadora">Copiar</button></div></li>
+          <li>Pica <b>Listo</b> y entra. Si te pide las texturas, <b>acéptalas</b>: sin ellas no se ven los jefes ni las armas.</li>
+          <li>Si el chat te lo pide, crea tu contraseña con <b>/register</b>. Usa una que no uses en otro lado.</li>
+        </ol>
+      </article>
+      <article class="en-c" id="en-bedrock">
+        <div class="en-top"><img src="minecraft-media/entrar-celular.webp" alt="" width="104" height="104"><div><h3>En celular</h3><small>Minecraft Bedrock, también en tablet y Windows</small></div></div>
+        <ol>
+          <li>Abre Minecraft, pica <b>Jugar</b> y ve a <b>Servidores</b>.</li>
+          <li>Baja hasta el final y pica <b>Agregar servidor</b>. Escribe estos datos:
+            <div class="en-dir"><small>Dirección</small><code data-en="bedrock"></code><button type="button" aria-label="Copiar la dirección para celular">Copiar</button></div>
+            <div class="en-dir"><small>Puerto</small><code data-en="puerto"></code><button type="button" aria-label="Copiar el puerto">Copiar</button></div></li>
+          <li>Guarda, entra y <b>descarga las texturas</b> cuando te las ofrezca.</li>
+        </ol>
+        <p class="en-nota">Las consolas (Xbox, PlayStation y Switch) no traen la opción de agregar un servidor propio.</p>
+      </article>
+    </div>
+    <ul class="en-luego">
+      <li><b>Llegas al lobby</b>Cruza el portal de Survival o elige un minijuego.</li>
+      <li><b>Sigue la guía</b>En Survival, un camino de luces te lleva por tus primeros pasos y te da premios.</li>
+      <li><b>¿Te invitaron?</b>Escribe <code>/invitado</code> y su nombre: los dos ganan premio.</li>
+      <li><b>¿Te pierdes?</b><code>/spawn</code> te regresa y <code>/menu</code> abre todo lo demás.</li>
+    </ul>
+    <p class="en-ayuda">¿No puedes entrar? <a data-en="discord" target="_blank" rel="noopener">Pide ayuda en el Discord</a>.</p>
   </section>
 
   <section class="mc-car" id="car" aria-roledescription="carrusel" aria-label="Ofertas y novedades">
@@ -360,9 +425,28 @@ footer{text-align:center;padding:4rem 0 2.5rem}
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="minecraft-datos.js?v=14"></script>
+<script src="minecraft-datos.js?v=15"></script>
 <script src="minecraft-3d.js?v=9"></script>
 <script src="minecraft.js?v=11"></script>
+<script>
+/* cómo entrar: los datos salen de minecraft-datos.js */
+(function () {
+  var F = window.FURRYLAND, E = F.entrar, q = function (s) { return [].slice.call(document.querySelectorAll('#entrar ' + s)); };
+  q('[data-en]').forEach(function (e) { var k = e.getAttribute('data-en'); if (k === 'discord') e.href = F.tienda.discord; else e.textContent = E[k]; });
+  function copia(t) {
+    return (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () { return aMano(t); });
+  }
+  function aMano(t) {
+    return new Promise(function (si, no) { var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); var ok = document.execCommand('copy'); a.remove(); ok ? si() : no(); });
+  }
+  q('.en-dir button').forEach(function (b) { b.addEventListener('click', function () {
+    var c = b.parentNode.querySelector('code'); copia(c.textContent).then(function () { b.textContent = '¡Copiado!'; }, function () { b.textContent = 'Cópialo'; getSelection().selectAllChildren(c); });
+    setTimeout(function () { b.textContent = 'Copiar'; }, 1800);
+  }); });
+  /* en celular, su tarjeta va primero */
+  if (/Android|iPhone|iPad/i.test(navigator.userAgent)) document.getElementById('en-dos').prepend(document.getElementById('en-bedrock'));
+})();
+</script>
 <script>
 (function(){var URL_MAPA="https://docker-a.taile362cc.ts.net:8443/";
 var full=document.getElementById("mapa-full");full.href=URL_MAPA;
