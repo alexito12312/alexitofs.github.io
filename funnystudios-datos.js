@@ -132,6 +132,36 @@ window.FUNNY = {
       portada: M + 'vigilante-portada.webp',
       galeria: [M + 'vigilante-1.webp', M + 'vigilante-2.webp', M + 'vigilante-3.webp', M + 'vigilante-4.webp']
     },
+    {
+      nombre: 'Última Parada',
+      seccion: 'roblox',
+      descripcion: 'Terror cooperativo para 1 a 4 amigos: manejen un camión de pasajeros 60 km por una carretera embrujada. Saqueen, mejoren el camión y cuídense de La Llorona, El Silbón y El Charro Negro.',
+      etiquetas: ['Roblox', 'Terror', 'Cooperativo'],
+      estado: 'Próximamente',
+      color: '#ff9a3d',
+      portada: M + 'parada-portada.webp',
+      galeria: [M + 'parada-1.webp', M + 'parada-2.webp', M + 'parada-3.webp', M + 'parada-4.webp', M + 'parada-5.webp', M + 'parada-6.webp', M + 'parada-7.webp']
+    },
+    {
+      nombre: 'Zombies en el metro',
+      seccion: 'roblox',
+      descripcion: 'Disparos cooperativos en primera persona para 1 a 4 jugadores: limpia 5 estaciones, sube al tren, elige mejoras y derrota a El Vigilante.',
+      etiquetas: ['Roblox', 'Zombies', 'Cooperativo'],
+      estado: 'Próximamente',
+      color: '#b8d63a',
+      portada: M + 'zombies-portada.webp',
+      galeria: [M + 'zombies-1.webp', M + 'zombies-2.webp', M + 'zombies-3.webp', M + 'zombies-4.webp', M + 'zombies-5.webp']
+    },
+    {
+      nombre: 'Guerra de Oficina',
+      seccion: 'roblox',
+      descripcion: 'Disparos absurdos en miniatura: pelea sobre un escritorio gigante con engrapadora, tostadora, chancla voladora y patos explosivos. 4 mapas y 3 modos de juego.',
+      etiquetas: ['Roblox', 'Disparos', 'Multijugador'],
+      estado: 'En desarrollo',
+      color: '#ff4d4d',
+      portada: M + 'oficina-portada.webp',
+      galeria: [M + 'oficina-1.webp', M + 'oficina-2.webp', M + 'oficina-3.webp', M + 'oficina-4.webp', M + 'oficina-5.webp', M + 'oficina-6.webp', M + 'oficina-7.webp', M + 'oficina-8.webp']
+    },
 
     /* ---------------- mods de Minecraft (en Patreon) ---------------- */
     {
@@ -180,6 +210,56 @@ window.FUNNY = {
       color: '#3498db',
       portada: M + 'cubicodigo-portada.webp',
       galeria: [M + 'cubicodigo-1.webp', M + 'cubicodigo-2.webp', M + 'cubicodigo-3.webp', M + 'cubicodigo-4.webp', M + 'cubicodigo-5.webp', M + 'cubicodigo-6.webp', M + 'cubicodigo-7.webp']
+    },
+    {
+      nombre: 'Cubidetective',
+      seccion: 'desarrollo',
+      descripcion: '¿Real o falso? Investiga pistas y descubre noticias falsas, imágenes hechas con IA, estafas y peligros en los chats. 50 casos en 5 mundos.',
+      etiquetas: ['Godot', 'Celular', 'Para niños'],
+      estado: 'Próximamente',
+      color: '#3d5a9e',
+      portada: M + 'cubidetective-portada.webp',
+      galeria: [M + 'cubidetective-1.webp', M + 'cubidetective-2.webp', M + 'cubidetective-3.webp', M + 'cubidetective-4.webp', M + 'cubidetective-5.webp', M + 'cubidetective-6.webp']
+    },
+    {
+      nombre: 'Cubihuerto',
+      seccion: 'desarrollo',
+      descripcion: 'Aprende a multiplicar y dividir cultivando: siembra en filas, reparte la cosecha y cuida tu propio huerto. 5 mundos y 60 niveles.',
+      etiquetas: ['Godot', 'Celular', 'Para niños'],
+      estado: 'Próximamente',
+      color: '#5fb04a',
+      portada: M + 'cubihuerto-portada.webp',
+      galeria: [M + 'cubihuerto-1.webp', M + 'cubihuerto-2.webp', M + 'cubihuerto-3.webp', M + 'cubihuerto-4.webp', M + 'cubihuerto-5.webp']
+    },
+    {
+      nombre: 'Cubicuerpo',
+      seccion: 'desarrollo',
+      descripcion: 'Acompaña a Nico y mira su cuerpo por dentro: haz latir el corazón, infla los pulmones y sigue la comida por todo su recorrido.',
+      etiquetas: ['Godot', 'Celular', 'Para niños'],
+      estado: 'En desarrollo',
+      color: '#d8344f',
+      portada: M + 'cubicuerpo-portada.webp',
+      galeria: [M + 'cubicuerpo-1.webp', M + 'cubicuerpo-2.webp', M + 'cubicuerpo-3.webp', M + 'cubicuerpo-4.webp', M + 'cubicuerpo-5.webp']
+    },
+    {
+      nombre: 'Cubicartero',
+      seccion: 'desarrollo',
+      descripcion: 'Las cartas llegaron sin dirección: léelas con atención, sigue las pistas y descubre a qué vecino hay que entregárselas.',
+      etiquetas: ['Godot', 'Celular', 'Para niños'],
+      estado: 'En desarrollo',
+      color: '#3f86d6',
+      portada: M + 'cubicartero-portada.webp',
+      galeria: [M + 'cubicartero-1.webp', M + 'cubicartero-2.webp', M + 'cubicartero-3.webp', M + 'cubicartero-4.webp']
+    },
+    {
+      nombre: 'Último Tren',
+      seccion: 'desarrollo',
+      descripcion: 'Limpia el metro infectado estación por estación y alcanza el último tren con una sola vida. 15 estaciones, 3 jefes y 16 armas en primera persona.',
+      etiquetas: ['Godot', 'PC', 'Zombies'],
+      estado: 'En desarrollo',
+      color: '#3f9e63',
+      portada: M + 'tren-portada.webp',
+      galeria: [M + 'tren-1.webp', M + 'tren-2.webp', M + 'tren-3.webp', M + 'tren-4.webp', M + 'tren-5.webp', M + 'tren-6.webp', M + 'tren-7.webp']
     },
     {
       nombre: 'Valle Sereno',
