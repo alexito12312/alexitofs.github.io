@@ -1,0 +1,18 @@
+/* ALEXITO FS · buzon.html: formulario, bandeja del dueño y modo directo. Va después de extras.css. */
+.bz-f{margin-top:18px}.bz-f label{display:block;margin-top:14px;font-weight:650}
+.bz-f :is(textarea,input){display:block;width:100%;min-height:50px;margin-top:7px;padding:12px 15px;border:1px solid var(--line-strong);border-radius:12px;background:#fff7fa;color:var(--fg);font:500 1rem/1.45 var(--f-body)}
+.bz-f textarea{min-height:118px;resize:vertical}.bz-n{display:block;margin-top:5px;color:var(--mute);font-size:.9rem;text-align:right}
+.bz-f .jugar{min-height:50px;margin-top:18px}.bz-f .jugar:disabled{opacity:.6}.sm-t .bz-e{min-height:1.6em;margin-top:12px;font-weight:650;color:var(--fg)}.sm-t .bz-e.mal{color:#a3123f}
+.bz-w{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cielo :is(.bz-f textarea,.bz-f input,.bz-d button,.bz-g button):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bz-d{margin-top:56px;padding:clamp(20px,3vw,34px);border-radius:26px;background:var(--card)}
+.bz-c{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}.bz-c h2{margin:0}.bz-c p{margin:4px 0 0;color:var(--ink-2)}
+.bz-k{display:flex;flex-wrap:wrap;gap:10px}.bz-k .jugar,.bz-k .otro{min-height:46px;cursor:pointer}.bz-k .jugar:disabled{opacity:.5}
+.bz-t{justify-content:flex-start;margin:20px 0 6px;padding:0;background:none;box-shadow:none}
+.bz-l{margin:0;padding:0;list-style:none}.bz-l li{padding:18px 0;border-top:1px solid var(--line)}.bz-l li:first-child{border:0}
+.bz-l b{font-weight:650}.bz-l time{margin-left:8px;color:var(--mute);font-size:.92rem}.bz-l p{margin:6px 0 12px;font-size:1.1rem;white-space:pre-line;overflow-wrap:anywhere}
+.bz-l button{min-height:44px;margin:0 6px 6px 0;padding:0 14px;border:0;border-radius:12px;background:var(--card-2);color:var(--fg);font:600 .95rem/1 var(--f-body);cursor:pointer}.bz-l button:hover{background:#f3cbda}.bz-l button.si{background:var(--accent);color:#fff}
+.bz-x{margin:10px 0 0;color:var(--ink-2)}.bz-x button{min-height:44px;border:0;background:none;color:var(--accent);font:650 1rem/1 var(--f-body);text-decoration:underline;cursor:pointer}
+.bz-i .panel a{color:var(--accent);font-weight:650}
+.bz-g{width:min(1100px,94vw);max-width:none;max-height:92vh;padding:clamp(26px,5vw,64px);border:0;border-radius:32px;background:var(--card);color:var(--fg)}.bz-g::backdrop{background:#f3bfd2}
+.bz-gn{margin:0 0 14px;color:var(--accent);font:700 clamp(1.2rem,2.4vw,1.8rem)/1.2 var(--f-head)}.bz-gt{margin:0 0 34px;font:750 clamp(1.7rem,4.4vw,3.5rem)/1.18 var(--f-head);letter-spacing:-.02em;white-space:pre-line;overflow-wrap:anywhere}.bz-gt.largo{font-size:clamp(1.3rem,3vw,2.3rem)}

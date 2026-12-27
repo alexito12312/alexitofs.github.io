@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buzón de preguntas · Alexito FS</title>
+<meta name="description" content="Mándale una pregunta a Alexito FS, con tu nombre o de forma anónima. Las contesta en sus directos.">
+<meta name="theme-color" content="#f7c6d8">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="base.css?v=4">
+<link rel="stylesheet" href="sobre.css?v=1">
+<link rel="stylesheet" href="extras.css?v=1">
+<link rel="stylesheet" href="buzon.css?v=1">
+<link rel="canonical" href="https://alexito12312.github.io/alexitofs.github.io/buzon.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Alexito FS">
+<meta property="og:title" content="Buzón de preguntas · Alexito FS">
+<meta property="og:description" content="Mándale una pregunta a Alexito FS, con tu nombre o de forma anónima. Las contesta en sus directos.">
+<meta property="og:url" content="https://alexito12312.github.io/alexitofs.github.io/buzon.html">
+<meta property="og:image" content="https://alexito12312.github.io/alexitofs.github.io/img/compartir/buzon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="cielo">
+<header class="cabe"><div class="in">
+  <a class="cabe-m" href="index.html" aria-label="Alexito FS, ir al inicio"><img src="img/avatar.jpg" alt="" width="34" height="34"><span>Alexito <b>FS</b></span></a>
+  <nav class="cabe-n" aria-label="Páginas del sitio"><a href="sobre-mi.html">Sobre mí</a><a href="comisiones.html">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Puntos</a><a href="fanarts.html">Fanarts</a><a href="contacto.html">Contacto</a></nav>
+  <div class="cabe-d"><details class="cabe-s"><summary><span class="solo-pc">Más</span><span class="solo-cel">Menú</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div class="cabe-l"><div class="solo-cel"><a href="sobre-mi.html">Sobre mí</a><a href="comisiones.html">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Puntos</a><a href="fanarts.html">Fanarts</a><a href="contacto.html">Contacto</a></div><a href="index.html">Inicio</a><a href="comunidad.html">Comunidad</a><a href="buzon.html" aria-current="page">Buzón</a><a href="botonera.html">Botonera</a><a href="fondos.html">Fondos</a><a href="crafteos.html">Crafteos</a></div></details><a class="jugar" href="comisiones.html#contacto">Pedir<i> comisión</i></a></div>
+</div></header>
+<main>
+  <section class="sm-p"><picture><source media="(max-width:700px)" srcset="img/portada/lago-rosa-m.webp"><img class="sm-f" src="img/portada/lago-rosa.webp" alt="" fetchpriority="high"></picture>
+    <div class="wrap sm-in"><div class="sm-t"><h1>Buzón de preguntas</h1><p>Pregúntame lo que quieras. Leo el buzón y contesto en mis directos.</p>
+      <form class="bz-f" id="bz" novalidate><label for="bzT">Tu pregunta</label><textarea id="bzT" maxlength="400" rows="4" placeholder="¿Cuál es el juego que más te ha asustado?" aria-describedby="bzN bzE"></textarea><span class="bz-n" id="bzN">0 de 400</span>
+        <label for="bzM">Tu nombre, si quieres</label><input id="bzM" type="text" maxlength="24" autocomplete="nickname" placeholder="Vacío sale como Anónimo">
+        <div class="bz-w" aria-hidden="true"><label>No llenes esto<input id="bzW" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <button class="jugar" type="submit" id="bzB">Mandar pregunta</button><p class="bz-e" id="bzE" role="status"></p></form></div>
+      <div class="sm-v"><img src="img/portada/alexito-hola.webp" alt="AlexitoFS saludando" width="897" height="1060"></div></div></section>
+  <section class="wrap bz-d" id="ban" hidden><div class="bz-c"><div><h2>Tu bandeja</h2><p>Solo tú ves esto.</p></div><div class="bz-k"><button type="button" class="jugar" id="leer">Leer en directo</button><button type="button" class="otro" id="act">Actualizar</button><button type="button" class="otro" id="abre"></button></div></div>
+    <div class="ropa bz-t" role="group" aria-label="Qué preguntas ver" id="tabs"></div><ul class="bz-l" id="lista"></ul><p class="bz-x" id="extra"></p></section>
+  <section class="wrap bo-s dos bz-i"><div class="panel"><h2>Cómo funciona</h2><ul><li>Escribe sin cuenta. Tu nombre es opcional.</li><li>Tu pregunta no se publica en la página: primero la leo yo.</li><li>Contesto en directo. Revisa el <a href="index.html#calendario">calendario</a> para no perdértelo.</li></ul></div>
+    <div class="panel"><h2>Antes de mandar</h2><ul><li>Hasta 400 letras y sin enlaces.</li><li>No pongas datos personales, ni tuyos ni de otros.</li><li>Tres preguntas cada 10 minutos. Los insultos no se leen.</li><li>Para frenar el spam se guarda una huella cifrada de tu conexión durante 30 días. <a href="privacidad.html#buzon">Más sobre privacidad</a></li></ul></div></section>
+</main>
+<dialog class="bz-g" id="gr" aria-label="Pregunta en grande"><p class="bz-gn" id="grN"></p><p class="bz-gt" id="grT"></p><div class="bz-k"><button type="button" class="jugar" id="grS">Contestada, siguiente</button><button type="button" class="otro" id="grB">Saltar</button><button type="button" class="otro" id="grC">Cerrar</button></div></dialog>
+<footer class="fin"><div class="fin-c">
+  <div class="fin-l"><img src="img/avatar.jpg" alt="Alexito FS" width="170" height="170" loading="lazy" style="width:112px;border-radius:26px"><small>VTuber de variedad</small></div>
+  <nav aria-label="Juega"><b>Juega</b><a href="minecraft.html">FurryLand</a><a href="crafteos.html">Crafteos</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Tienda de puntos</a><a href="comunidad.html">Comunidad</a><a href="buzon.html" aria-current="page">Buzón</a><a href="botonera.html">Botonera</a><a href="fondos.html">Fondos</a></nav>
+  <nav aria-label="Sitio"><b>Sitio</b><a href="index.html">Inicio</a><a href="sobre-mi.html">Sobre mí</a><a href="comisiones.html">Comisiones</a><a href="fanarts.html">Fanarts</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a></nav>
+  <nav aria-label="Redes"><b>Redes</b><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav>
+  </div><p class="fin-n">© 2026 Alexito FS</p>
+</footer>
+<script src="buzon.js?v=1"></script>
+</body>
+</html>
