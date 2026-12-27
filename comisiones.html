@@ -582,16 +582,16 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 .cx-p-go::after{content:" →"}
 @media (max-width:760px){.cx-precios:has(ul){grid-template-columns:1fr}.cx-precios:not(:has(ul)){gap:8px}.cx-precios:not(:has(ul)) .cx-precio{padding:14px 12px}.cx-precios:not(:has(ul)) .cx-p-v{font-size:1.25rem}.cx-p-go{font-size:.8rem;white-space:nowrap}}
 </style>
-<link rel="stylesheet" href="base.css?v=1">
-<link rel="stylesheet" href="sitio.css?v=3">
+<link rel="stylesheet" href="base.css?v=3">
+<link rel="stylesheet" href="sitio.css?v=4">
 </head>
 <body class="cielo">
 
 
 <header class="cabe"><div class="in">
   <a class="cabe-m" href="index.html" aria-label="Alexito FS, ir al inicio"><img src="img/avatar.jpg" alt="" width="34" height="34"><span>Alexito <b>FS</b></span></a>
-  <nav class="cabe-n" aria-label="Páginas del sitio"><a href="comisiones.html" aria-current="page">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Puntos</a><a href="fanarts.html">Fanarts</a></nav>
-  <div class="cabe-d"><details class="cabe-s"><summary><span class="solo-pc">Más</span><span class="solo-cel">Menú</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div class="cabe-l"><div class="solo-cel"><a href="comisiones.html" aria-current="page">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Puntos</a><a href="fanarts.html">Fanarts</a></div><a href="index.html">Inicio</a><a href="comunidad.html">Comunidad</a><a href="crafteos.html">Crafteos</a><a href="contacto.html">Contacto</a></div></details><a class="jugar" href="comisiones.html#contacto">Pedir<i> comisión</i></a></div>
+  <nav class="cabe-n" aria-label="Páginas del sitio"><a href="comisiones.html" aria-current="page">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Puntos</a><a href="fanarts.html">Fanarts</a><a href="contacto.html">Contacto</a></nav>
+  <div class="cabe-d"><details class="cabe-s"><summary><span class="solo-pc">Más</span><span class="solo-cel">Menú</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div class="cabe-l"><div class="solo-cel"><a href="comisiones.html" aria-current="page">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Puntos</a><a href="fanarts.html">Fanarts</a><a href="contacto.html">Contacto</a></div><a href="index.html">Inicio</a><a href="comunidad.html">Comunidad</a><a href="crafteos.html">Crafteos</a></div></details><a class="jugar" href="comisiones.html#contacto">Pedir<i> comisión</i></a></div>
 </div></header>
 <script>(function(){var m=document.querySelector('.cabe-s');document.addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.closest('a')))m.open=false});addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false})})()</script>
 
@@ -1351,10 +1351,10 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
   /* portafolio de paginas web: pagina principal + subpaginas */
   (function(){
     var WIN=[
-      {t:'Página principal',u:'alexitofs.github.io',href:'index.html',img:'comisiones-media/web-inicio-2.webp?v=2',d:'Mis canales, redes, videos recientes, calendario y beneficios de subs.'},
-      {t:'Comisiones',u:'alexitofs.github.io/comisiones',href:'comisiones.html',img:'comisiones-media/web-comisiones-2.webp',d:'Servicios, portafolio de clips, pedidos, pago y chat con clientes.'},
-      {t:'Contacto',u:'alexitofs.github.io/contacto',href:'contacto.html',img:'comisiones-media/web-contacto-2.webp?v=2',d:'Para marcas y empresas: colaboraciones, precios, alcance y afiliaciones.'},
-      {t:'Fanarts',u:'alexitofs.github.io/fanarts',href:'fanarts.html',img:'comisiones-media/web-fanarts-2.webp',d:'Los dibujos de la comunidad y un avatar para armar tu referencia.'}
+      {t:'Página principal',u:'alexitofs.github.io',href:'index.html',img:'comisiones-media/web-inicio-2.webp?v=4',d:'Mis canales, redes, videos recientes, calendario y beneficios de subs.'},
+      {t:'Comisiones',u:'alexitofs.github.io/comisiones',href:'comisiones.html',img:'comisiones-media/web-comisiones-2.webp?v=4',d:'Servicios, portafolio de clips, pedidos, pago y chat con clientes.'},
+      {t:'Contacto',u:'alexitofs.github.io/contacto',href:'contacto.html',img:'comisiones-media/web-contacto-2.webp?v=4',d:'Para marcas y empresas: colaboraciones, precios, alcance y afiliaciones.'},
+      {t:'Fanarts',u:'alexitofs.github.io/fanarts',href:'fanarts.html',img:'comisiones-media/web-fanarts-2.webp?v=4',d:'Los dibujos de la comunidad y un avatar para armar tu referencia.'}
     ];
     var st=$('wStage'), tr=$('wTrack'), host=$('wWins'), svg=$('wLines'), hint=$('wHint'), ctrl=$('wCtrl');
     if(!st||!tr||!host) return;

@@ -48,7 +48,7 @@
          discord: link de invitación al Discord (mejor uno que no caduque), ej. 'https://discord.gg/xxxxxx'
          Si alguno está vacío, su botón sale como "pronto". */
       paypal: 'AlexanderM83',
-      discord: 'https://discord.gg/HUHpyqYdVD',
+      discord: 'https://discord.gg/vR35JsWNce',
       notaCompra: 'Los pagos son por PayPal y se entregan a mano. Si algo falla, avísanos en tu ticket con el comprobante.'
     },
 
