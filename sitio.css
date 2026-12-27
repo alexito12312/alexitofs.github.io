@@ -167,6 +167,7 @@ body.cielo{padding:0!important}
 .priv h2{margin:34px 0 8px;font-size:1.3rem}.priv a{color:var(--accent);font-weight:600}.priv li{margin:6px 0}.fecha{color:var(--mute)}
 
 /* ---------- pantallas chicas ---------- */
+@media(min-width:1021px) and (max-width:1260px){.com-v{height:470px}.com-v>*{width:200px}.com-v .v0{width:232px}}
 @media(max-width:1020px){.esc-com .esc-in{grid-template-columns:1fr}.com-v{height:500px}}
 @media(max-width:860px){.pun-g{grid-template-columns:1fr;gap:20px}}
 @media(max-width:700px){
