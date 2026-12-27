@@ -244,8 +244,7 @@ async function conApi(key) {
       var vivo = ini && ahora >= ini.getTime();
       var cov = $('nextCover');
       if (e.portada) { cov.classList.remove('noimg'); cov.style.backgroundImage = 'url("' + e.portada + '")'; }
-      $('nextTag').textContent = vivo ? 'En vivo ahora' : (k === 0 ? 'Hoy' : k === 1 ? 'Mañana' : 'Próximo directo');
-      $('nextTag').classList.toggle('is-live', !!vivo);
+      $('nextTag').textContent = vivo ? 'Hoy' : (k === 0 ? 'Hoy' : k === 1 ? 'Mañana' : 'Próximo directo');
       $('nextGame').textContent = e.juego;
       var w = $('nextWhen'); w.textContent = '';
       var b = el('b', null, k < 2 ? (k ? 'Mañana' : 'Hoy') : cap(d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' })));
@@ -261,6 +260,21 @@ async function conApi(key) {
     $('nextGame').textContent = 'Horario por anunciar';
     $('nextWhen').textContent = 'Revisa mis redes para el próximo directo.';
   })();
+
+  /* ¿de verdad está en vivo? Se le pregunta a Twitch (decapi.me); sin respuesta no se dice nada */
+  function revisarVivo() {
+    fetch('https://decapi.me/twitch/uptime/alexitofs', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      if (!/^\s*\d+\s*(day|hour|minute|second)/i.test(t)) { if (/offline/i.test(t) && document.querySelector('.next.vivo')) location.reload(); return; }
+      if (document.querySelector('.next.vivo')) return;
+      $('next').classList.add('vivo'); $('next').setAttribute('aria-label', 'En vivo ahora');
+      $('nextTag').textContent = 'En vivo ahora'; $('nextTag').classList.add('is-live'); $('nextLocal').textContent = '';
+      $('nextWhen').textContent = 'Estoy en directo, ¡pásale!';
+      var a = el('a', 'btn btn-main ver', 'Ver el directo'); a.href = 'https://www.twitch.tv/alexitofs'; a.target = '_blank'; a.rel = 'noopener';
+      $('nextWhen').after(a);
+      fetch('https://decapi.me/twitch/game/alexitofs').then(function (r) { return r.ok ? r.text() : ''; }).then(function (g) { if (g && g.length < 60 && !/error|not found/i.test(g)) $('nextGame').textContent = g; }).catch(function () {});
+    }).catch(function () {});
+  }
+  revisarVivo(); setInterval(function () { if (!document.hidden) revisarVivo(); }, 180000);
 
   /* semana */
   var semana = new Date(hoy); /* la tira empieza hoy y muestra 7 días */

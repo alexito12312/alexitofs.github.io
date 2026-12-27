@@ -1,0 +1,45 @@
+/* ALEXITO FS · página "Sobre mí" (sobre-mi.html) y 404. Va después de base.css. */
+.cielo *{box-sizing:border-box}
+.cielo{font:400 1rem/1.6 var(--f-body)}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sm-p{position:relative;overflow:hidden;background:#f7c6d8;padding:112px 0 56px}
+.sm-f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sm-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:36px;align-items:end}
+.sm-t{padding:clamp(24px,3vw,38px);border-radius:26px;background:var(--card);box-shadow:0 14px 40px rgba(120,40,78,.2)}
+.sm-t h1{margin:0 0 12px;font:800 clamp(2.4rem,4.8vw,3.7rem)/1 var(--f-head);letter-spacing:-.04em}
+.sm-t p{margin:0;color:var(--ink-2);font-size:1.08rem}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:20px 0 0}
+.ficha div{padding:11px 0;border-top:1px solid var(--line)}
+.ficha dt{color:var(--mute);font-size:.9rem;line-height:1.3}
+.ficha dd{margin:2px 0 0;font-weight:650;line-height:1.35}
+.sm-v{text-align:center}
+.sm-v>img{display:block;width:auto;max-width:100%;height:470px;object-fit:contain;object-position:bottom;margin:auto;filter:drop-shadow(0 10px 18px rgba(120,40,78,.25))}
+.ropa{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px;border-radius:20px;background:var(--card);box-shadow:0 14px 40px rgba(120,40,78,.2)}
+.ropa button{min-height:44px;padding:0 11px;border:0;border-radius:12px;background:var(--card-2);color:var(--fg);font:600 .95rem/1 var(--f-body);cursor:pointer}
+.ropa button:hover{background:#f6cfdd}.ropa button[aria-pressed=true]{background:var(--accent);color:#fff}
+.ropa button:focus-visible,.cielo a:focus-visible,.cielo summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sm-s{padding-top:68px}.sm-s>h2{margin-bottom:8px}.sm-s>p{margin:0 0 22px;max-width:62ch;color:var(--ink-2)}
+.juegos{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.juegos li{padding:11px 17px;border-radius:13px;background:var(--card);font:650 1rem/1.25 var(--f-body)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:68px}
+.panel{padding:clamp(22px,3vw,34px);border-radius:26px;background:var(--card)}
+.panel h2{margin-bottom:14px}.panel ul{margin:0;padding:0;list-style:none}
+.panel li{padding:11px 0;border-top:1px solid var(--line)}.panel li:first-child{border:0}
+.panel li b{display:block;font-weight:600;color:var(--mute);font-size:.9rem}
+.panel p{margin:0 0 16px;color:var(--ink-2)}
+.preg{display:grid;gap:10px}
+.preg details{border-radius:18px;background:var(--card)}
+.preg summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:12px 22px;font:700 1.08rem/1.3 var(--f-head);cursor:pointer;list-style:none}
+.preg summary::-webkit-details-marker{display:none}
+.preg summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--accent);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+.preg details[open] summary::after{transform:rotate(-135deg)}
+.preg p{margin:0;padding:0 22px 20px;max-width:75ch;color:var(--ink-2)}
+.cielo main p a,.preg a{color:var(--accent);font-weight:650}
+.apoyo{display:flex;flex-wrap:wrap;gap:10px}
+.otro{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--line-strong);border-radius:12px;background:var(--card);color:var(--fg);font:650 .96rem/1.2 var(--f-body);text-decoration:none}.otro:hover{background:var(--card-2)}
+.panel small{display:block;margin-top:14px;color:var(--mute);font-size:.9rem}
+.dc{background:#f6cfdc}.dc strong{display:block;margin:0 0 14px;font:700 1.12rem/1.3 var(--f-head)}
+.perdido{min-height:72vh;display:grid;align-items:end}
+@media(max-width:900px){.sm-in{grid-template-columns:1fr;gap:18px}.sm-v{order:-1}.sm-v>img{height:380px}.dos{grid-template-columns:1fr;padding-top:52px}.sm-s{padding-top:52px}.sm-p{padding-top:84px}}
+@media(max-width:480px){.wrap{width:calc(100% - 28px)}.sm-v>img{height:310px}.ficha{gap:0 18px}.ropa button{flex:1 1 30%;padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.preg summary::after{transition:none}}

@@ -286,3 +286,8 @@ button.m-day:hover{border-color:var(--line-2)}
   .ptas{margin-top:-240px}.pta{flex:0 0 200px;scroll-snap-align:start}
   .mas-d{grid-template-columns:1fr;gap:14px}.mas-c{padding:22px}
 }
+
+.mas-c.c{grid-column:1/-1;background:var(--card)}
+.next.vivo{outline:4px solid var(--accent)}
+.next .ver{display:flex;justify-content:center;width:100%;margin-top:14px}
+@media(max-width:700px){.mas-c.c{grid-column:auto}}
