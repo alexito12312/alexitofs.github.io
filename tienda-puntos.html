@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="intro.js?v=6"></script>
-<script src="transicion.js?v=7"></script>
+<script src="intro.js?v=7"></script>
+<script src="transicion.js?v=8"></script>
 <title>Tienda de puntos · Funny Studios · Alexito FS</title>
 <meta name="description" content="Gana puntos viendo los directos de Alexito FS y cámbialos por cosméticos en los juegos de Funny Studios: Minecraft y Roblox.">
-<meta name="theme-color" content="#150c1f">
+<meta name="theme-color" content="#a9d5ee">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -149,21 +149,28 @@
   @media(max-width:340px){.premios{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.premio .dib img,.meta-b .barra-p i{transition:none}}
 </style>
+<link rel="stylesheet" href="base.css?v=1">
+<link rel="stylesheet" href="sitio.css?v=1">
 </head>
-<body>
-<header class="barra"><div class="in"><a class="brand" href="index.html"><img src="img/avatar.jpg" alt="" width="30" height="30"><span>Alexito <b>FS</b></span></a><nav class="menu" aria-label="Páginas del sitio"><a href="index.html">Inicio</a><a href="comisiones.html">Comisiones</a><a href="minecraft.html">Minecraft</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html" aria-current="page">Tienda de puntos</a><a href="fanarts.html">Fanarts</a><a href="contacto.html">Contacto</a></nav><a class="cta" href="comisiones.html#contacto">Pedir comisión</a></div></header>
+<body class="cielo">
+<header class="cabe"><div class="in">
+  <a class="cabe-m" href="index.html" aria-label="Alexito FS, ir al inicio"><img src="img/avatar.jpg" alt="" width="34" height="34"><span>Alexito <b>FS</b></span></a>
+  <nav class="cabe-n" aria-label="Páginas del sitio"><a href="comisiones.html">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html" aria-current="page">Puntos</a><a href="fanarts.html">Fanarts</a></nav>
+  <div class="cabe-d"><details class="cabe-s"><summary><span class="solo-pc">Más</span><span class="solo-cel">Menú</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div class="cabe-l"><div class="solo-cel"><a href="comisiones.html">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html" aria-current="page">Puntos</a><a href="fanarts.html">Fanarts</a></div><a href="index.html">Inicio</a><a href="comunidad.html">Comunidad</a><a href="crafteos.html">Crafteos</a><a href="contacto.html">Contacto</a></div></details><a class="jugar" href="comisiones.html#contacto">Pedir<i> comisión</i></a></div>
+</div></header>
+<script>(function(){var m=document.querySelector('.cabe-s');document.addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.closest('a')))m.open=false});addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false})})()</script>
 
-<main class="wrap">
-  <nav class="t-tabs" aria-label="Partes de la tienda de puntos"><a href="tienda-puntos.html" aria-current="page">Canjear puntos</a><a href="comunidad.html">Comunidad</a></nav>
-  <section class="hero rc-hero">
-    <div>
-      <img class="logo" src="minecraft-media/logo-funny-studios.webp" alt="Funny Studios" width="600" height="100">
+<main>
+  <section class="esc esc-pun"><picture><source media="(max-width:700px)" srcset="img/portada/lago-m.webp"><img class="esc-f" src="img/portada/lago.webp" alt="" width="2400" height="1160" fetchpriority="high"></picture><div class="esc-in">
+    <nav class="t-tabs" aria-label="Partes de la tienda de puntos"><a href="tienda-puntos.html" aria-current="page">Canjear puntos</a><a href="comunidad.html">Comunidad</a></nav>
+    <div class="pun-g"><div class="placa"><img class="masc" src="hub-media/mascota_corona_feliz.webp" alt="" width="360" height="360">
       <h1>Tienda de puntos</h1>
-      <p class="lede">Mira mis directos, junta puntos y cámbialos por cosméticos en mis juegos. Es una sola cuenta para Minecraft y Roblox.</p>
+      <p>Mira mis directos, junta puntos y cámbialos por cosméticos en mis juegos. Es una sola cuenta para Minecraft y Roblox.</p>
       <a class="vivo" id="vivo" hidden target="_blank" rel="noopener"><i></i>Estoy en directo: ven a juntar puntos</a>
     </div>
-    <div class="saldo" id="saldo" aria-live="polite"><p>Cargando…</p></div>
-  </section>
+    <div class="saldo" id="saldo" aria-live="polite"><p>Cargando…</p></div></div>
+  </div></section>
+  <div class="wrap">
 
   <section class="rc-sec" id="comunidad" hidden>
     <h2>Entre todos</h2>
@@ -213,13 +220,19 @@
   <details class="nota"><summary>Qué datos guarda esta página</summary>
     <p>Al entrar, Twitch solo me confirma tu nombre de usuario y tu número de cuenta: no veo tu correo ni tu contraseña, y no puedo hacer nada en tu cuenta. Kick me confirma lo mismo; también manda tu correo, pero no lo guardo. Si entras con Minecraft, solo recibo tu nombre y tu número de jugador. Guardo eso, tus puntos, tus canjes y el nombre de las cuentas de juego que vincules. En los directos se cuentan puntos para los usuarios que están en el chat de Twitch o escriben en el de Kick. Si entras aquí, tu nombre puede salir en la lista de quienes más puntos han ganado. Los puntos no son dinero, no se compran ni se venden. Para borrar tus datos, escríbeme en <a href="contacto.html">Contacto</a>.</p>
   </details>
-</main>
+</div></main>
 
 <dialog id="dCanje"><h3 id="cT"></h3><p id="cP"></p><p class="err" id="cE" role="alert"></p><div class="fila"><button class="btn" type="button" data-cerrar>Cancelar</button><button class="btn btn-primary" type="button" id="cOk">Canjear</button></div></dialog>
 <dialog id="dLiga"><form id="lF"><h3 id="lT"></h3><p id="lP"></p><input id="lC" maxlength="6" minlength="6" required autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de 6 letras"><p class="err" id="lE" role="alert"></p><div class="fila"><button class="btn" type="button" data-cerrar>Cancelar</button><button class="btn btn-primary" type="submit">Vincular</button></div></form></dialog>
 <div class="aviso" id="aviso" role="status" hidden></div>
 
-<footer class="pie"><div class="in"><span>© 2026 Alexito FS · Funny Studios</span><nav aria-label="Redes"><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav></div></footer>
+<footer class="fin"><div class="fin-c">
+  <div class="fin-l"><img src="img/avatar.jpg" alt="Alexito FS" width="170" height="170" loading="lazy" style="width:112px;border-radius:26px"><small>VTuber de variedad</small></div>
+  <nav aria-label="Juega"><b>Juega</b><a href="minecraft.html">FurryLand</a><a href="crafteos.html">Crafteos</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Tienda de puntos</a><a href="comunidad.html">Comunidad</a></nav>
+  <nav aria-label="Sitio"><b>Sitio</b><a href="index.html">Inicio</a><a href="comisiones.html">Comisiones</a><a href="fanarts.html">Fanarts</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a></nav>
+  <nav aria-label="Redes"><b>Redes</b><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav>
+  </div><p class="fin-n">© 2026 Alexito FS · Funny Studios</p>
+</footer>
 
 <script src="tienda-puntos.js?v=8"></script>
 </body>

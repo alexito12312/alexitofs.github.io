@@ -197,10 +197,11 @@
 
   /* ---------- pestañas ---------- */
   var MODOS = ((D.network || {}).modos || []);
+  var ICONOS = { pvp: 'mandoble_carmesi', skywars: 'arco_rayo', bedwars: 'hacha_berserker', escondidas: 'daga_sombria' }; /* iconos: objetos del propio server */
   var CATS = [
-    { id: 'globales', nombre: 'Globales', emoji: '✦', color: '#ffb35c' },
+    { id: 'globales', nombre: 'Globales', img: TEXDIR + 'items/totem_fenix.png' },
     { id: 'survival', nombre: 'Survival', img: TEXDIR + 'items/katana_kitsune.png' }
-  ].concat(MODOS.map(function (m) { return { id: m.id, nombre: m.nombre, emoji: m.icono, color: m.color }; }));
+  ].concat(MODOS.map(function (m) { return { id: m.id, nombre: m.nombre, img: ICONOS[m.id] ? TEXDIR + 'items/' + ICONOS[m.id] + '.png' : '', emoji: m.icono, color: m.color }; }));
   /* enlaces viejos (#rangos, #items...) abren el Survival en su parte */
   var ALIAS = { rangos: 'tienda', items: 'tienda', donadores: 'tienda', armas: 'catalogo', armaduras: 'catalogo', catalogo: 'catalogo', tienda: 'tienda' };
   var PIDX = '', FILTRO_R = '', subActual = 'catalogo';
@@ -364,8 +365,8 @@
       p.innerHTML = '<span class="eyebrow">' + esc(N.nombre || 'Network') + '</span><h2>' + esc(G.titulo || 'Rangos globales') + '</h2><p class="lede">' + esc(G.texto || '') + '</p>';
       p.appendChild(tarjetasRango(G.rangos || [], 'Global', 'Rango global'));
       var tabla = '<div class="mc-box mc-mapa"><h3>Todas las modalidades</h3><div class="mc-modos">' +
-        '<a href="#survival" class="mc-modo" style="--c:#7cf0b8"><b>⛏ Survival</b><small>Catálogo gratis y tienda VIP</small></a>' +
-        MODOS.map(function (m) { return '<a href="#' + esc(m.id) + '" class="mc-modo" style="--c:' + esc(m.color) + '"><b>' + esc(m.icono + ' ' + m.nombre) + '</b><small>' + esc(m.lema || '') + '</small></a>'; }).join('') + '</div></div>';
+        '<a href="#survival" class="mc-modo" style="--c:#7cf0b8"><b>Survival</b><small>Catálogo gratis y tienda VIP</small></a>' +
+        MODOS.map(function (m) { return '<a href="#' + esc(m.id) + '" class="mc-modo" style="--c:' + esc(m.color) + '"><b>' + esc(m.nombre) + '</b><small>' + esc(m.lema || '') + '</small></a>'; }).join('') + '</div></div>';
       p.appendChild(el(tabla));
     },
     survival: function (p) {
@@ -390,7 +391,7 @@
   };
   MODOS.forEach(function (m) {
     CONSTRUIR[m.id] = function (p) {
-      p.innerHTML = '<span class="eyebrow">Modalidad</span><h2 style="color:' + esc(m.color) + '">' + esc(m.icono + ' ' + m.nombre) + '</h2><p class="lede">' + esc(m.texto || m.lema || '') + '</p>' +
+      p.innerHTML = '<span class="eyebrow">Modalidad</span><h2 style="color:' + esc(m.color) + '">' + esc(m.nombre) + '</h2><p class="lede">' + esc(m.texto || m.lema || '') + '</p>' +
         '<h3 class="mc-sub-t">Rangos de ' + esc(m.nombre) + ' <small>solo valen en esta modalidad · se suman al rango global · lo marcado como “Pronto” se activa en próximas actualizaciones</small></h3>';
       p.appendChild(tarjetasRango(m.rangos || [], m.nombre, 'Rango de ' + m.nombre));
       if (m.extra) p.appendChild(el('<div class="mc-box" style="margin-top:22px"><h3>' + esc(m.extra.titulo) + '</h3><ul class="mc-perks">' + m.extra.lista.map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('') + '</ul></div>'));
@@ -468,6 +469,8 @@
     var id = a.getAttribute('href').slice(1); if (!ALIAS[id] && !CATS.some(function (c) { return c.id === id; })) return;
     e.preventDefault(); abrir(id, 'link');
   });
-  addEventListener('hashchange', function () { abrir(location.hash.slice(1)); });
-  abrir((location.hash || '#globales').slice(1), false);
+  addEventListener('hashchange', function () { var id = location.hash.slice(1); if (ALIAS[id] || CATS.some(function (c) { return c.id === id; })) abrir(id); }); /* #entrar o #mapa no cambian la tienda */
+  var ini = location.hash.slice(1), directo = ALIAS[ini] || CATS.some(function (c) { return c.id === ini; });
+  abrir(ini, false);
+  if (directo) addEventListener('load', function () { scrollTo({ top: tabs.getBoundingClientRect().top + scrollY - 90, behavior: 'instant' }); }); /* enlace compartido: baja a la tienda */
 })();

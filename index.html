@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="intro.js?v=6"></script>
-<script src="transicion.js?v=7"></script>
+<script src="intro.js?v=7"></script>
+<script src="transicion.js?v=8"></script>
 <title>Alexito FS · Canales, directos y comunidad</title>
 <meta name="description" content="Alexito FS, VTuber de variedad: puzzles, cozy games, horror, Minecraft y Roblox. Todos sus canales, el calendario de directos, beneficios de subs y el servidor de Minecraft.">
-<meta name="theme-color" content="#0c0a0d">
+<meta name="theme-color" content="#a9d5ee">
 <meta property="og:title" content="Alexito FS">
 <meta property="og:description" content="VTuber de variedad. Canales, calendario de directos y comunidad.">
-<meta property="og:image" content="img/fondo.jpg">
+<meta property="og:image" content="https://alexito12312.github.io/alexitofs.github.io/img/portada/aldea-m.webp">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/bricolage.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="inicio.css?v=8">
+<link rel="stylesheet" href="base.css?v=1">
+<link rel="stylesheet" href="inicio.css?v=9">
 </head>
-<body>
+<body class="cielo">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -36,27 +37,21 @@
   </defs>
 </svg>
 
-<header class="barra"><div class="in"><a class="brand" href="index.html"><img src="img/avatar.jpg" alt="" width="30" height="30"><span>Alexito <b>FS</b></span></a><nav class="menu" aria-label="Páginas del sitio"><a href="index.html" aria-current="page">Inicio</a><a href="comisiones.html">Comisiones</a><a href="minecraft.html">Minecraft</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Tienda de puntos</a><a href="fanarts.html" data-var="fanarts">Fanarts</a><a href="contacto.html" data-var="contacto">Contacto</a></nav><a class="cta" href="comisiones.html#contacto">Pedir comisión</a></div></header>
+<header class="cabe"><div class="in">
+  <a class="cabe-m" href="index.html" aria-label="Alexito FS, ir al inicio"><img src="img/avatar.jpg" alt="" width="34" height="34"><span>Alexito <b>FS</b></span></a>
+  <nav class="cabe-n" aria-label="Páginas del sitio"><a href="comisiones.html">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Puntos</a><a href="fanarts.html">Fanarts</a></nav>
+  <div class="cabe-d"><details class="cabe-s"><summary><span class="solo-pc">Más</span><span class="solo-cel">Menú</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div class="cabe-l"><div class="solo-cel"><a href="comisiones.html">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Puntos</a><a href="fanarts.html">Fanarts</a></div><a href="index.html" aria-current="page">Inicio</a><a href="comunidad.html">Comunidad</a><a href="crafteos.html">Crafteos</a><a href="contacto.html">Contacto</a></div></details><a class="jugar" href="comisiones.html#contacto">Pedir<i> comisión</i></a></div>
+</div></header>
+<script>(function(){var m=document.querySelector('.cabe-s');document.addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.closest('a')))m.open=false});addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false})})()</script>
 
 <main>
   <!-- ============ PORTADA ============ -->
-  <section class="hero wrap">
-    <div class="banner"><img src="img/fondo.jpg" alt="" width="1400" height="560" fetchpriority="high"></div>
-    <div class="profile">
-      <div>
-        <div class="who">
-          <img class="pic" src="img/avatar.jpg" alt="Avatar de Alexito FS" width="132" height="132">
-          <div class="who-txt">
-            <h1>Alexito FS</h1>
-            <div class="meta">
-              <span>VTuber de variedad</span>
-              <span id="totalSubs">21 mil suscriptores en YouTube</span>
-              <span>Directo casi todos los días</span>
-            </div>
-          </div>
-        </div>
-        <p class="bio">Juego un poco de todo: <strong>puzzles y cozy games</strong> para relajarse, <strong>horror</strong> para gritar un rato, y mucho <strong>Minecraft y Roblox</strong>. Hago directo casi todos los días y subo Shorts y videos cada semana.</p>
-        <div class="actions">
+  <section class="ini"><picture><source media="(max-width:700px)" srcset="img/portada/aldea-m.webp"><img class="ini-f" src="img/portada/aldea.webp" alt="" width="2400" height="1160" fetchpriority="high"></picture><div class="ini-in">
+    <div class="ini-t">
+      <h1>Alexito FS</h1>
+      <p class="meta"><span>VTuber de variedad</span><span id="totalSubs">21 mil suscriptores en YouTube</span></p>
+      <p class="bio">Juego un poco de todo: puzzles y cozy games para relajarse, horror para gritar un rato, y mucho Minecraft y Roblox. Hago directo casi todos los días y subo Shorts y videos cada semana.</p>
+      <div class="actions">
           <a class="btn btn-main" href="https://www.youtube.com/@Alexito_FS?sub_confirmation=1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-youtube"/></svg>Suscribirme</a>
           <a class="btn" href="#calendario"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Ver horario</a>
           <div class="socials" aria-label="Redes sociales">
@@ -67,9 +62,9 @@
             <a href="https://x.com/AlexitoFS" target="_blank" rel="noopener" aria-label="X"><svg class="i"><use href="#i-x"/></svg></a>
           </div>
         </div>
-      </div>
-
-      <aside class="next" id="next" aria-label="Próximo directo">
+    </div>
+    <img class="ini-pj" src="img/portada/alexito-saluda.webp" alt="AlexitoFS saludando" width="584" height="1114">
+    <aside class="next" id="next" aria-label="Próximo directo">
         <div class="next-cover noimg" id="nextCover"><span class="tag" id="nextTag">Próximo directo</span></div>
         <div class="next-body">
           <h2 id="nextGame">Cargando horario…</h2>
@@ -84,8 +79,8 @@
           </div>
         </div>
       </aside>
-    </div>
-  </section>
+  </div></section>
+  <nav class="ptas" aria-label="Lo que hago"><div class="ptas-in"><a class="pta p1" href="comisiones.html"><span class="pta-f"></span><img src="comisiones-media/antes-despues-re2.jpg" alt="" loading="lazy"><span class="pta-t"><b>Comisiones</b><small>Edición, webs y apps</small></span></a><a class="pta p2" href="minecraft.html"><span class="pta-f" style="--f:url(minecraft-media/portada/castillo-m.webp)"></span><img src="minecraft-media/portada/kitsune.webp" alt="" loading="lazy"><span class="pta-t"><b>FurryLand</b><small>Mi server de Minecraft</small></span></a><a class="pta p3" href="funnystudios.html"><span class="pta-f" style="--f:url(funnystudios-media/patos-a9-5.webp)"></span><img src="img/portada/pato.webp" alt="" loading="lazy"><span class="pta-t"><b>Funny Studios</b><small>Los juegos que programo</small></span></a><a class="pta p4" href="tienda-puntos.html"><span class="pta-f" style="--f:url(img/portada/lago-m.webp)"></span><img src="hub-media/mascota_corona_feliz.webp" alt="" loading="lazy"><span class="pta-t"><b>Puntos</b><small>Mira y canjea</small></span></a></div></nav>
 
   <!-- ============ CANALES ============ -->
   <section class="sec wrap" id="canales">
@@ -237,28 +232,18 @@
   </section>
 
   <!-- ============ MÁS ============ -->
-  <section class="sec wrap" id="mas">
-    <div class="more-grid">
-      <a class="more-card reveal" href="comisiones.html"><h3>Comisiones<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Edición de videos, páginas web y apps a medida. Mira ejemplos y precios.</p></a>
-      <a class="more-card reveal" href="funnystudios.html"><h3>Funny Studios<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cota Cero, el juego de terror de mis videos, mis otros juegos y mis mods de Minecraft.</p></a>
-      <a class="more-card reveal" href="fanarts.html" data-var="fanarts"><h3>Fanarts<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Los dibujos que ha hecho la comunidad.</p></a>
-      <a class="more-card reveal" href="contacto.html" data-var="contacto"><h3>Contacto<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Colaboraciones, marcas o cualquier otra cosa. Te contesto por aquí.</p></a>
-    </div>
-  </section>
+  <section class="sec wrap" id="mas"><div class="mas-d">
+      <a class="mas-c a" href="fanarts.html" data-var="fanarts"><span><b>Fanarts</b><small>Los dibujos que ha hecho la comunidad, y un armador para que hagas tu propia referencia.</small></span><img src="img/emotes/emote-06.png" alt="" width="112" height="112" loading="lazy"></a>
+      <a class="mas-c b" href="contacto.html" data-var="contacto"><span><b>Contacto</b><small>Colaboraciones, marcas o cualquier otra cosa. Te contesto por aquí.</small></span><img src="img/emotes/emote-01.png" alt="" width="112" height="112" loading="lazy"></a>
+  </div></section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <span>© 2026 Alexito FS</span>
-    <nav aria-label="Redes">
-      <a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a>
-      <a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a>
-      <a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a>
-    </nav>
-  </div>
+<footer class="fin"><div class="fin-c">
+  <div class="fin-l"><img src="img/avatar.jpg" alt="Alexito FS" width="170" height="170" loading="lazy" style="width:112px;border-radius:26px"><small>VTuber de variedad</small></div>
+  <nav aria-label="Juega"><b>Juega</b><a href="minecraft.html">FurryLand</a><a href="crafteos.html">Crafteos</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Tienda de puntos</a><a href="comunidad.html">Comunidad</a></nav>
+  <nav aria-label="Sitio"><b>Sitio</b><a href="index.html">Inicio</a><a href="comisiones.html">Comisiones</a><a href="fanarts.html">Fanarts</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a></nav>
+  <nav aria-label="Redes"><b>Redes</b><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav>
+  </div><p class="fin-n">© 2026 Alexito FS</p>
 </footer>
 
 <!-- calendario del mes -->

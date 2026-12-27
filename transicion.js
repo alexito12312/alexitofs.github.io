@@ -5,7 +5,7 @@
    - Se salta si el visitante tiene "reducir movimiento"; funciona con el botón Atrás.
    - Para cambiar nombres, icono o velocidad, edita las variables de abajo. */
 (function () {
-  var NOMBRES = { 'index': 'Inicio', 'comisiones': 'Comisiones', 'contacto': 'Contacto', 'fanarts': 'Fanarts', 'beneficios': 'Beneficios', 'minecraft': 'Minecraft' };
+  var NOMBRES = { 'index': 'Inicio', 'comisiones': 'Comisiones', 'contacto': 'Contacto', 'fanarts': 'Fanarts', 'beneficios': 'Beneficios', 'minecraft': 'FurryLand', 'funnystudios': 'Funny Studios', 'tienda-puntos': 'Tienda de puntos', 'comunidad': 'Comunidad', 'crafteos': 'Crafteos' };
   var SIN_EFECTO = '__inicio';
   var ICONO = 'icono-192.png', ENTRADA = 260; /* ms que tarda en cubrir antes de cambiar de página */
 
@@ -15,10 +15,10 @@
 
   var css =
     '#trans{position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;pointer-events:none;opacity:1;' +
-    'background:radial-gradient(circle at 50% 42%,#2a1220 0,#140d14 55%,#0c0a0d 100%);color:#fff}' +
+    'background:#a9d5ee;color:#1b2444}' +
     '#trans .t{display:grid;justify-items:center;gap:10px}' +
-    '#trans img{width:56px;height:56px;border-radius:26%;border:2px solid #fff;box-shadow:0 0 0 5px rgba(255,111,174,.22),0 14px 40px -8px rgba(255,111,174,.6);animation:trPop .5s cubic-bezier(.2,1.2,.3,1) both}' +
-    '#trans b{font:800 clamp(26px,7vw,38px)/1 "Big Shoulders Display","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#ffb3d6;animation:trUp .5s ease .05s both}' +
+    '#trans img{width:56px;height:56px;border-radius:26%;border:2px solid #fff;box-shadow:0 10px 26px rgba(27,52,92,.25);animation:trPop .5s cubic-bezier(.2,1.2,.3,1) both}' +
+    '#trans b{font:800 clamp(26px,7vw,38px)/1 "Big Shoulders Display","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#1b2444;animation:trUp .5s ease .05s both}' +
     '#trans.entra{pointer-events:auto;animation:trIn ' + ENTRADA + 'ms ease-out both}' +
     '#trans.sale{animation:trOut .6s ease forwards}' +
     '@keyframes trIn{from{opacity:0}to{opacity:1}}' +

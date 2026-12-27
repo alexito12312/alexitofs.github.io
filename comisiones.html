@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/x-icon" href="favicon.ico"> <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"> <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"> <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1"> <script src="intro.js?v=6"></script> <script src="transicion.js?v=7"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1"> <script src="intro.js?v=7"></script> <script src="transicion.js?v=8"></script>
 <title>Comisiones Alexito FS</title>
 <style>
 /* Layout: pill nav flotante, hero de Edicion de video (siempre arriba), cinta marquee con iconos, 3 tarjetas que aparecen al bajar. Cada tarjeta se expande a casi pantalla completa con su propio fondo y el resto de la pagina se difumina. */
@@ -582,37 +582,32 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
 .cx-p-go::after{content:" →"}
 @media (max-width:760px){.cx-precios:has(ul){grid-template-columns:1fr}.cx-precios:not(:has(ul)){gap:8px}.cx-precios:not(:has(ul)) .cx-precio{padding:14px 12px}.cx-precios:not(:has(ul)) .cx-p-v{font-size:1.25rem}.cx-p-go{font-size:.8rem;white-space:nowrap}}
 </style>
+<link rel="stylesheet" href="base.css?v=1">
+<link rel="stylesheet" href="sitio.css?v=1">
 </head>
-<body>
+<body class="cielo">
 
 
-<header class="barra"><div class="in"><a class="brand" href="index.html"><img src="img/avatar.jpg" alt="" width="30" height="30"><span>Alexito <b>FS</b></span></a><nav class="menu" aria-label="Páginas del sitio"><a href="index.html">Inicio</a><a href="comisiones.html" aria-current="page">Comisiones</a><a href="minecraft.html">Minecraft</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Tienda de puntos</a><a href="fanarts.html">Fanarts</a><a href="contacto.html">Contacto</a></nav><a class="cta" href="comisiones.html#contacto">Pedir comisión</a></div></header>
+<header class="cabe"><div class="in">
+  <a class="cabe-m" href="index.html" aria-label="Alexito FS, ir al inicio"><img src="img/avatar.jpg" alt="" width="34" height="34"><span>Alexito <b>FS</b></span></a>
+  <nav class="cabe-n" aria-label="Páginas del sitio"><a href="comisiones.html" aria-current="page">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Puntos</a><a href="fanarts.html">Fanarts</a></nav>
+  <div class="cabe-d"><details class="cabe-s"><summary><span class="solo-pc">Más</span><span class="solo-cel">Menú</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div class="cabe-l"><div class="solo-cel"><a href="comisiones.html" aria-current="page">Comisiones</a><a href="minecraft.html">FurryLand</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Puntos</a><a href="fanarts.html">Fanarts</a></div><a href="index.html">Inicio</a><a href="comunidad.html">Comunidad</a><a href="crafteos.html">Crafteos</a><a href="contacto.html">Contacto</a></div></details><a class="jugar" href="comisiones.html#contacto">Pedir<i> comisión</i></a></div>
+</div></header>
+<script>(function(){var m=document.querySelector('.cabe-s');document.addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.closest('a')))m.open=false});addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false})})()</script>
 
-<main class="wrap" id="top">
-
-  <section class="hero" id="video">
+<main id="top">
+  <section class="esc esc-com" id="video"><div class="esc-in">
     <div>
-      <div class="eyebrow mono">01 · Comisiones abiertas</div>
-      <h1>Edición<br>de <span class="serif">video</span></h1>
+      <h1>Edición de video</h1>
       <p class="lede">Shorts verticales y clips listos para subir: subtítulos, zooms, efectos de sonido y de video, y textos que cuentan lo que pasa en pantalla.</p>
-      <div class="chips">
-        <span class="chip"><b>2 USD</b>por video</span>
-        <span class="chip"><b>5 USD</b>3 videos</span>
-        <span class="chip"><b>8 USD</b>5 videos</span>
-      </div>
-      <div class="row">
-        <button class="btn" type="button" data-open="video">Ver qué incluye</button>
-        <a class="btn ghost" href="#contacto" data-pick="Edición de video">Pedir edición</a>
-      </div>
+      <ul class="com-p"><li><b>2 USD</b>por video</li><li><b>5 USD</b>3 videos</li><li><b>8 USD</b>5 videos</li></ul>
+      <div class="btns"><a class="btn btn-primary" href="#contacto" data-pick="Edición de video">Pedir edición</a><button class="btn" type="button" data-open="video">Ver qué incluye</button></div>
     </div>
-    <div class="phone" role="img" aria-label="Ejemplo de Short vertical: juego arriba, VTuber abajo con subtítulos">
-      <span class="tag">9:16</span>
-      <div class="game"><span>Juego</span></div>
-      <div class="vt"><div class="fig"></div></div>
-      <div class="cap"><i>¡Cuidado!</i><i>Se acerca</i><i>¡Corre!</i></div>
-      <span class="note">ZOOM</span>
-    </div>
-  </section>
+    <div class="com-v"><img class="v1" src="comisiones-media/herobrine-es-real.jpg" alt="Short editado de Minecraft" width="540" height="960"><img class="v2" src="comisiones-media/falle-todas.jpg" alt="Short editado de Fortnite" width="540" height="960"><video class="v0" src="comisiones-media/antes-despues-re2.mp4" poster="comisiones-media/antes-despues-re2.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Antes y después de un Short editado"></video></div>
+  </div></section>
+  <div class="wrap">
+
+  
 
   <header class="policy-head reveal" id="politicas">
     <div class="eyebrow mono">Antes de pedir</div>
@@ -887,7 +882,7 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
   </section>
 
   <footer class="mono">Alexito FS · Comisiones</footer>
-</main>
+</div></main>
 
 <aside class="jump" id="jump" aria-label="Ir directo a un servicio">
   <button class="jump-tab" type="button" id="jumpBtn" aria-expanded="false" aria-controls="jumpPanel">
@@ -1356,10 +1351,10 @@ dialog.modal::backdrop{background:rgba(10,8,25,.38); backdrop-filter:blur(18px);
   /* portafolio de paginas web: pagina principal + subpaginas */
   (function(){
     var WIN=[
-      {t:'Página principal',u:'alexitofs.github.io',href:'index.html',img:'comisiones-media/web-inicio.jpg?v=2',d:'Mis canales, redes, videos recientes, calendario y beneficios de subs.'},
-      {t:'Comisiones',u:'alexitofs.github.io/comisiones',href:'comisiones.html',img:'comisiones-media/web-comisiones.jpg?v=2',d:'Servicios, portafolio de clips, pedidos, pago y chat con clientes.'},
-      {t:'Contacto',u:'alexitofs.github.io/contacto',href:'contacto.html',img:'comisiones-media/web-contacto.jpg?v=2',d:'Para marcas y empresas: colaboraciones, precios, alcance y afiliaciones.'},
-      {t:'Fanarts',u:'alexitofs.github.io/fanarts',href:'fanarts.html',img:'comisiones-media/web-fanarts.jpg?v=2',d:'Los dibujos de la comunidad y un avatar para armar tu referencia.'}
+      {t:'Página principal',u:'alexitofs.github.io',href:'index.html',img:'comisiones-media/web-inicio-2.webp',d:'Mis canales, redes, videos recientes, calendario y beneficios de subs.'},
+      {t:'Comisiones',u:'alexitofs.github.io/comisiones',href:'comisiones.html',img:'comisiones-media/web-comisiones-2.webp',d:'Servicios, portafolio de clips, pedidos, pago y chat con clientes.'},
+      {t:'Contacto',u:'alexitofs.github.io/contacto',href:'contacto.html',img:'comisiones-media/web-contacto-2.webp',d:'Para marcas y empresas: colaboraciones, precios, alcance y afiliaciones.'},
+      {t:'Fanarts',u:'alexitofs.github.io/fanarts',href:'fanarts.html',img:'comisiones-media/web-fanarts-2.webp',d:'Los dibujos de la comunidad y un avatar para armar tu referencia.'}
     ];
     var st=$('wStage'), tr=$('wTrack'), host=$('wWins'), svg=$('wLines'), hint=$('wHint'), ctrl=$('wCtrl');
     if(!st||!tr||!host) return;
@@ -1878,7 +1873,13 @@ onAuthStateChanged(auth,u=>{
 });
 drawBar();
 </script>
-<footer class="pie"><div class="in"><span>© 2026 Alexito FS</span><nav aria-label="Redes"><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav></div></footer>
+<footer class="fin"><div class="fin-c">
+  <div class="fin-l"><img src="img/avatar.jpg" alt="Alexito FS" width="170" height="170" loading="lazy" style="width:112px;border-radius:26px"><small>VTuber de variedad</small></div>
+  <nav aria-label="Juega"><b>Juega</b><a href="minecraft.html">FurryLand</a><a href="crafteos.html">Crafteos</a><a href="funnystudios.html">Funny Studios</a><a href="tienda-puntos.html">Tienda de puntos</a><a href="comunidad.html">Comunidad</a></nav>
+  <nav aria-label="Sitio"><b>Sitio</b><a href="index.html">Inicio</a><a href="comisiones.html">Comisiones</a><a href="fanarts.html">Fanarts</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a></nav>
+  <nav aria-label="Redes"><b>Redes</b><a href="https://www.youtube.com/@Alexito_FS" target="_blank" rel="noopener">YouTube</a><a href="https://www.twitch.tv/alexitofs" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/alexitofs" target="_blank" rel="noopener">Kick</a><a href="https://www.tiktok.com/@alexitofs_" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/alexitofs_/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AlexitoFS" target="_blank" rel="noopener">X</a></nav>
+  </div><p class="fin-n">© 2026 Alexito FS</p>
+</footer>
 <dialog class="cx-lb" id="cxLb" aria-label="Imagen ampliada">
   <button class="cx-lb-x" type="button" id="cxLbX" aria-label="Cerrar">✕</button>
   <figure><img id="cxLbImg" alt=""><figcaption id="cxLbCap"></figcaption></figure>
