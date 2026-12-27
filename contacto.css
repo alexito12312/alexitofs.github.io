@@ -12,6 +12,9 @@
 /* portada */
 .k-h{position:relative;overflow:hidden;background:#8a1040;color:#fff}
 .k-h .w{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;align-items:end;padding-top:118px}
+.idi{display:inline-flex;gap:4px;margin-bottom:22px;padding:5px;border-radius:14px;background:#6d0a31;font-weight:650}
+.idi>*{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;color:#fff;text-decoration:none}.idi [aria-current]{background:#fdeef3;color:#8a1040}.idi a:hover{background:#8a1040}
+.cielo .idi a:focus-visible,.cielo .k-h .k-b:focus-visible{outline-color:#fff}
 .k-h h1{margin:0 0 18px;max-width:11em;font:800 clamp(2.5rem,5.4vw,4.4rem)/1 var(--f-head);letter-spacing:-.04em;text-wrap:balance}
 .k-h p{margin:0;max-width:48ch;font-size:1.14rem;color:#fde3ec}
 .k-ht{padding-bottom:64px}.k-ac{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
