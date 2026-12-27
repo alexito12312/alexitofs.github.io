@@ -1,0 +1,40 @@
+/* ALEXITO FS · armador de avatar (fanarts.html). La lógica está en avatar-armador.js */
+.arm{margin-top:4.5rem;scroll-margin-top:96px}
+.arm>h2{text-align:left}
+.arm-sub{margin:.5rem 0 1.4rem;max-width:62ch;color:var(--ink-2)}
+.arm-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.arm-v{position:sticky;top:92px;height:min(760px,calc(100vh - 112px));min-height:520px;border-radius:26px;overflow:hidden;background:#f7c6d8 center/cover no-repeat;box-shadow:var(--shadow-card)}
+.arm-v canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.arm-v canvas.pan{cursor:grab}.arm-v canvas.pan:active{cursor:grabbing}
+.arm-m{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-weight:650}.arm-m[hidden]{display:none}
+.arm-b{position:absolute;z-index:3;display:flex;gap:6px;padding:6px;border-radius:16px;background:var(--card);box-shadow:0 6px 18px rgba(120,40,78,.2)}
+.arm-b button{min-width:44px;min-height:44px;padding:0 13px;border:0;border-radius:11px;background:none;color:var(--fg);font:650 .92rem/1 var(--f-body);cursor:pointer}
+.arm-b button:hover:not(:disabled){background:#f6cfdd}.arm-b button:disabled{opacity:.4;cursor:default}
+.arm-b button[aria-pressed=true]{background:var(--fg);color:#fff}
+.arm-b svg{width:20px;height:20px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.arm-b.vista{left:14px;top:14px}.arm-b.zoom{right:14px;top:14px}.arm-b.gesto{left:50%;bottom:14px;transform:translateX(-50%)}
+.arm-p{padding:22px 24px 24px;border-radius:26px;background:var(--card);box-shadow:var(--shadow-card)}
+.arm-p h3{margin:0 0 10px;font:750 1.12rem/1.2 var(--f-head)}
+.mini{position:relative;display:flex;flex-direction:column;min-width:0;padding:0;border:2px solid transparent;border-radius:16px;background:var(--card-2);color:var(--fg);font:650 .9rem/1.2 var(--f-body);cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s}
+.mini img{display:block;width:100%;height:auto;background:#f6cfdd}
+.mini span{padding:8px 4px 9px;text-align:center}
+.mini:hover:not(:disabled){border-color:#dfabbf}.mini:active:not(:disabled){transform:scale(.97)}
+.mini[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#fff}
+.mini:disabled{cursor:default;opacity:.65}
+.arm-t{display:flex;gap:4px;margin:0 0 14px;padding:5px;border-radius:15px;background:var(--card-2);overflow-x:auto;scrollbar-width:none}.arm-t::-webkit-scrollbar{display:none}
+.arm-t button{flex:1 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:none;color:var(--ink-2);font:650 .96rem/1 var(--f-body);cursor:pointer}
+.arm-t button:hover{color:var(--fg)}.arm-t button[aria-selected=true]{background:var(--fg);color:#fff}
+.arm-o{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;min-height:178px;align-content:start}.arm-o[hidden]{display:none}
+.mini.txt{min-height:52px;justify-content:center}
+.color{display:block;aspect-ratio:1.5}
+.arm-a{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.arm-a .btn{min-height:46px}.arm-a .btn-primary{flex:1 1 210px}
+.fondos{display:flex;gap:8px;margin:0 0 4px;flex-wrap:wrap}
+.fondos button{width:74px;height:50px;border:3px solid var(--line-strong);border-radius:13px;background:#f7c6d8 center/cover;cursor:pointer}
+.fondos button[aria-pressed=true]{border-color:var(--accent)}
+.arm-n{margin:14px 0 0;color:var(--mute);font-size:.9rem;line-height:1.5}
+.arm-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.arm button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:820px){.arm-g{grid-template-columns:minmax(0,1fr)}.arm-v{position:relative;top:0;height:560px;min-height:0}}
+@media(max-width:480px){.arm-v{height:480px}.arm-p{padding:18px 14px 20px}.arm-o{grid-template-columns:repeat(3,1fr);gap:8px}.arm-a .btn{flex:1 1 40%}.arm-b.zoom{top:auto;bottom:74px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.mini{transition:none}}

@@ -1,0 +1,45 @@
+{
+ "Version": 3,
+ "FileReferences": {
+  "Moc": "alex.moc3",
+  "Textures": [
+   "pelo_rosa_m.webp",
+   "navidad_m.webp"
+  ],
+  "Physics": "alex.physics3.json",
+  "Motions": {
+   "gestos": [
+    {
+     "File": "saludo.motion3.json",
+     "FadeInTime": 0.2,
+     "FadeOutTime": 0.35
+    },
+    {
+     "File": "risa.motion3.json",
+     "FadeInTime": 0.2,
+     "FadeOutTime": 0.35
+    },
+    {
+     "File": "susto.motion3.json",
+     "FadeInTime": 0.2,
+     "FadeOutTime": 0.35
+    }
+   ]
+  }
+ },
+ "Groups": [
+  {
+   "Target": "Parameter",
+   "Name": "EyeBlink",
+   "Ids": [
+    "ParamEyeLOpen",
+    "ParamEyeROpen"
+   ]
+  },
+  {
+   "Target": "Parameter",
+   "Name": "LipSync",
+   "Ids": []
+  }
+ ]
+}
