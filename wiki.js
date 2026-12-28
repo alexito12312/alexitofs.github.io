@@ -113,7 +113,9 @@
     var ok = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copiar enlace'; }, 1800); };
     navigator.clipboard ? navigator.clipboard.writeText(location.href).then(function () { ok('Copiado'); }, function () { ok('No se pudo copiar'); }) : ok('No se pudo copiar');
   });
-  addEventListener('hashchange', function () { var antes = actual; lee(); if (!hoja.open && antes !== actual) { var y = $('.wk-n').getBoundingClientRect().top + scrollY - 80; if (scrollY > y) scrollTo(0, y); } });
+  addEventListener('hashchange', function () { var antes = actual; lee(); if (!hoja.open && antes !== actual) { var y = arriba(); if (scrollY > y) scrollTo(0, y); } });
+  function arriba() { return vista.getBoundingClientRect().top + scrollY - 150; }
+  document.addEventListener('click', function (e) { var a = e.target.closest('.wk-n a,[data-ir]'); if (a && a.hash.indexOf('=') < 0) setTimeout(function () { scrollTo(0, arriba()); }, 30); });
 
   vista.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -159,5 +161,40 @@
     }, { passive: true });
     ['pointerleave', 'pointercancel'].forEach(function (n) { document.addEventListener(n, suelta); }); document.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') suelta(); });
   }
+  /* portada: jefes en tarjetas que pasan sin parar */
+  var cinta = $('#ptm');
+  if (cinta) {
+    var J = W.seres.filter(function (s) { return s.j && s.im && s.v; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 14).map(tarj).join('');
+    cinta.innerHTML = '<div><ul>' + J + '</ul><ul aria-hidden="true">' + J.replace(/<a /g, '<a tabindex="-1" ') + '</ul></div>';
+  }
   lee();
 })();
+
+/* portada: el fondo y los faroles se mueven a distinta velocidad */
+(function () {
+  var p = document.querySelector('.wk-p'), f = p && p.querySelector('.pt-cap');
+  if (!f || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var e = false, x = 0;
+  function pinta() { e = false; if (scrollY < p.offsetHeight) f.style.setProperty('--sy', scrollY); f.style.setProperty('--mx', x.toFixed(3)); }
+  function pide() { if (!e) { e = true; requestAnimationFrame(pinta); } }
+  addEventListener('scroll', pide, { passive: true });
+  if (matchMedia('(hover:hover)').matches) p.addEventListener('pointermove', function (ev) { x = ev.clientX / innerWidth * 2 - 1; pide(); });
+})();
+
+/* capítulos: cada escena se mueve un poco al bajar, el frente más que el fondo */
+(function () {
+  var S = [].slice.call(document.querySelectorAll('.pt-s')), e = false, n = document.querySelector('.wk-n'), v = document.getElementById('vista');
+  /* las secciones se quedan arriba solo cuando ya estás en las fichas: así no tapan las escenas */
+  function pega() { n.classList.toggle('fija', v.getBoundingClientRect().top < innerHeight * .45); }
+  addEventListener('scroll', pega, { passive: true }); pega();
+  if (!S.length || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  function pinta() { e = false; S.forEach(function (s) { var b = s.getBoundingClientRect(); if (b.bottom < -80 || b.top > innerHeight + 80) return; s.style.setProperty('--d', Math.max(-1, Math.min(1, (b.top + b.height / 2 - innerHeight / 2) / innerHeight)).toFixed(3)); }); }
+  function pide() { if (!e) { e = true; requestAnimationFrame(pinta); } }
+  addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); pinta();
+})();
+
+/* con un enlace directo a una sección (wiki.html#zonas) se baja hasta ella */
+if (/^#[a-z]+$/.test(location.hash)) addEventListener('load', function () {
+  var n = document.getElementById('vista');
+  if (n && !scrollY) scrollTo(0, n.getBoundingClientRect().top + scrollY - 150);
+});
