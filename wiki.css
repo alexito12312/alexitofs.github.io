@@ -29,7 +29,7 @@
 .wk-l a{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;margin-bottom:6px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--fg);font-weight:620;text-decoration:none;break-inside:avoid}.wk-l li{break-inside:avoid}
 .wk-l a:hover{background:#f6cfdd}.wk-l small{color:var(--mute);font-weight:500;white-space:nowrap}
 /* objetos: mismo dibujo que en el árbol de crafteos (28 columnas de 48 px) */
-.ic{display:inline-block;flex:none;width:48px;height:48px;background:url(crafteos-media/iconos.webp?v=8) calc(var(--x)*-48px) calc(var(--y)*-48px) no-repeat;image-rendering:pixelated}
+.ic{display:inline-block;flex:none;width:48px;height:48px;background:url(crafteos-media/iconos.webp?v=9) calc(var(--x)*-48px) calc(var(--y)*-48px) no-repeat;image-rendering:pixelated}
 .ip{width:48px;height:48px;object-fit:contain}
 .r1{color:#6c4a5d!important}.r2{color:#23702d!important}.r3{color:#1a62ad!important}.r4{color:#7a35c9!important}.r5{color:#8a5500!important}.r6{color:#b33c0c!important}
 .wk-m{display:block;margin:20px auto 0}
