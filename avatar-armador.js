@@ -1,15 +1,15 @@
-/* ALEXITO FS · armador de avatar (fanarts.html, #avt). Dibuja el Live2D navideño, que trae todos los atuendos.
-   Opciones: GRUPOS. Miniaturas en avatar/mini (se rehacen con E:\charakuru\atuendos-web). */
+/* ALEXITO FS · armador de avatar (fanarts.html, #avt). Dibuja el Live2D con todos los atuendos y los tres modelos.
+   Opciones: GRUPOS. Miniaturas en avatar/mini (se rehacen con E:\charakuru\atuendos-web; avatar/v3 sale de v3.py). */
 (function () {
   var raiz = document.getElementById('avt'); if (!raiz) return;
   var LIBS = ['https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js', 'https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js', 'https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js'];
-  var SUF = Math.min(innerWidth, screen.width || 9999) < 820 ? '_m' : '', V = 'avatar/v2/';
+  var SUF = Math.min(innerWidth, screen.width || 9999) < 820 ? '_m' : '', V = 'avatar/v3/';
   var QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* [nombre, miniatura, parámetros] */
+  /* [nombre, miniatura, parámetros]. Lo nuevo va al final de cada lista: los enlaces compartidos guardan la posición. `orden` = cómo se muestra */
   var GRUPOS = [
-    { t: 'Traje', o: [['Kimono', 't_kimono', {}], ['Navidad', 't_navidad', { Param20: 1 }], ['Sudadera', 't_sudadera', { Param: 1 }], ['Casual', 't_casual', { Param12: .5 }], ['Deportivo', 't_fitness', { Param12: 1 }], ['Vaporeon', 't_vaporeon', { Param12: -1 }], ['Vendas', '', { Param12: -.5 }], ['Bikini', '', { Param: -1 }]] },
+    { t: 'Traje', orden: [0, 10, 8, 9, 2, 3, 4, 5, 1, 6, 7], o: [['Kimono', 't_kimono', {}], ['Navidad', 't_navidad', { Param20: 1 }], ['Sudadera', 't_sudadera', { Param: 1 }], ['Casual', 't_casual', { Param12: .5 }], ['Deportivo', 't_fitness', { Param12: 1 }], ['Vaporeon', 't_vaporeon', { Param12: -1 }], ['Vendas', '', { Param12: -.5 }], ['Bikini', '', { Param: -1 }], ['Haori', 't_haori', { Param20: -.5 }], ['Gótico', 't_gotico', { Param20: -.75 }], ['Kimono largo', 't_largo', { Param20: -1 }]] },
     { t: 'Peinado', o: [['Largo', 'p_normal', {}], ['Corto', 'p_corto', { Param10: -1 }], ['Cola de caballo', 'p_cola', { Param15: -1, Param10: -1 }], ['Coletas', 'p_coletas', { Param15: 1, Param10: -1 }]] },
-    { t: 'Color', o: [['Rosa', '#f3a9c0', 'rosa'], ['Blanco', '#f4eef2', 'blanco'], ['Café', '#7d3a38', 'cafe'], ['Morado', '#a583ea', 'morado']] },
+    { t: 'Color', o: [['Rosa', '#f3a9c0', {}], ['Blanco', '#f4eef2', { Param16: -.5 }], ['Café', '#7d3a38', { Param16: 1 }], ['Morado', '#a583ea', { Param16: -1 }]] },
     { t: 'Expresión', o: [['Normal', 'e_normal', {}],
       ['Alegre', 'e_alegre', { ParamEyeLSmile: 1, ParamEyeRSTYLE: 1, ParamBrowLY: .5, ParamBrowRY: .5, ParamMouthForm: .6 }],
       ['Pícaro', 'e_picaro', { ParamBrowLY: .8, ParamBrowRY: -.5, ParamBrowRForm: -.7, ParamMouthForm: .6, ParamEyeLOpen: -.3, ParamEyeROpen: -.4 }],
@@ -20,21 +20,30 @@
       ['Miedo', 'e_miedo', { Param8: -1, EyeBright: -1 }], ['Sorpresa', 'e_sorpresa', { Surprise: 2 }],
       ['=.=', 'e_cerrados', { ParamEyeLSmile: 3, ParamEyeRSTYLE: 3, ParamBrowLForm: -1, ParamBrowRForm: -1, ParamMouthForm: -.38 }],
       ['o.o', 'e_oo', { ParamEyeLSmile: 2, ParamEyeRSTYLE: 2, ParamBrowLForm: 2, ParamBrowRForm: 2, ParamMouthForm: -.2 }],
-      ['Hump', 'e_hump', { ParamEyeLOpen: -.1, ParamEyeROpen: -.2, ParamBrowLForm: -1, ParamBrowRForm: -1, ParamMouthForm: 1.6 }]] },
-    { t: 'Extras', varios: 1, o: [['Vaporeon en brazos', 'x_vaporeon', { ParamShoulderLRotation: 60 }], ['Mano arriba', 'x_saludo', { ParamShoulderRRotation: 60, ParamMouthForm: .35 }], ['Sin cola', '', { Param9: -1 }], ['Sin medias', '', { Param11: -1 }]] }
+      ['Hump', 'e_hump', { ParamEyeLOpen: -.1, ParamEyeROpen: -.2, ParamBrowLForm: -1, ParamBrowRForm: -1, ParamMouthForm: 1.6 }],
+      ['Guiño', 'e_guino', { ParamEyeLOpen: -1, ParamEyeLSmile: 1, ParamBrowLY: .3, ParamBrowRY: .7, ParamMouthForm: .6, ParamMouthOpenY: .75, ParamAngleZ: 8, Param18: 2 }],
+      ['Presumida', 'e_presumida', { ParamEyeLOpen: -.45, ParamEyeROpen: -.45, ParamBrowLY: 1, ParamBrowRY: -.5, ParamBrowRForm: -.6, ParamMouthForm: .6, Mouth_X: .25, ParamEyeBallY: -.3, ParamAngleY: 20, ParamAngleZ: -6, Param18: 2 }],
+      ['Puchero', 'e_puchero', { blush: 1, ParamEyeLOpen: -.22, ParamEyeROpen: -.22, ParamBrowLY: .3, ParamBrowRY: .3, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamEyeBallY: .6, ParamMouthForm: 1.6, ParamAngleY: -10, ParamAngleZ: 6 }],
+      ['Sueño', 'e_sueno', { ParamEyeLOpen: -.75, ParamEyeROpen: -.75, ParamBrowLY: .4, ParamBrowRY: .4, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamMouthForm: -.4, ParamMouthOpenY: .2, ParamAngleZ: 14, ParamAngleY: -10 }],
+      ['Confundida', 'e_confundida', { ParamEyeLOpen: -.62, ParamBrowLY: -.8, ParamBrowLForm: -.6, ParamBrowRY: 1, ParamBrowRForm: .4, ParamMouthForm: -.4, ParamMouthOpenY: .15, ParamEyeBallX: .4, ParamEyeBallY: .5, ParamAngleZ: 18 }],
+      ['Fastidio', 'e_fastidio', { ParamEyeLOpen: -.5, ParamEyeROpen: -.5, ParamBrowLY: -.8, ParamBrowRY: -.8, ParamEyeBallX: 1, ParamEyeBallY: .2, ParamMouthForm: -.4, ParamAngleX: -12, ParamAngleZ: -5, Param18: 2 }],
+      ['Susto fuerte', 'e_susto', { Surprise: 2, Param8: -1, EyeBright: -1, ParamBrowLY: 1, ParamBrowRY: 1, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamMouthForm: -.4, ParamMouthOpenY: .3, ParamAngleY: -6 }],
+      ['Loba loca', 'e_loca', { Param8: -1, EyeBright: -1, Surprise: 2, ParamBrowLForm: -1, ParamBrowRForm: -1, ParamBrowLY: -.6, ParamBrowRY: -.6, ParamMouthForm: .6, ParamMouthOpenY: 1, ParamAngleZ: -12, ParamAngleY: -12, ParamEyeBallY: .25 }]] },
+    { t: 'Extras', varios: 1, o: [['Vaporeon en brazos', 'x_vaporeon', { ParamShoulderLRotation: 60 }], ['Mano arriba', 'x_saludo', { ParamShoulderRRotation: 60, ParamMouthForm: .35 }], ['Sin cola', '', { Param9: -1 }], ['Sin medias', '', { Param11: -1 }]] },
+    { t: 'Modelo', o: [['Original', 'm_orig', {}, 'orig'], ['Loba de luna', 'm_loba', {}, 'loba'], ['Terror', 'm_terror', {}, 'terror']] }
   ];
-  /* estado: traje, peinado, color, expresión, extras */
+  /* estado: traje, peinado, color, expresión, extras, modelo */
   var FONDOS = [['Rosa', ''], ['Aldea', 'img/portada/aldea-rosa-m.webp'], ['Lago', 'img/portada/lago-rosa-m.webp'], ['Castillo', 'minecraft-media/portada/castillo-rosa-m.webp']];
-  var est = [0, 0, 0, 0, []], pila = [], fondo = 0, forzar = null, app, mod, tex = {}, botones = [], z = { k: 1, x: 0, y: 0 }, cara = false;
+  var est = [0, 0, 0, 0, [], 0], act = null, pila = [], fondo = 0, forzar = null, app, mod, cual = -1, pide = 0, fila = Promise.resolve(), pelo = {}, botones = [], z = { k: 1, x: 0, y: 0 }, cara = false;
 
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
   function $(s) { return raiz.querySelector(s); }
   function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
-  function copia(e) { return [e[0], e[1], e[2], e[3], e[4].slice()]; }
+  function copia(e) { return [e[0], e[1], e[2], e[3], e[4].slice(), e[5]]; }
   function igual(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function params(e) {
     var r = {}; function s(p) { for (var k in p) r[k] = (r[k] || 0) + p[k]; }
-    GRUPOS.forEach(function (g, i) { if (i === 2) return; (g.varios ? e[i] : [e[i]]).forEach(function (k) { s(g.o[k][2]); }); }); return r;
+    GRUPOS.forEach(function (g, i) { (g.varios ? e[i] : [e[i]]).forEach(function (k) { s(g.o[k][2]); }); }); return r;
   }
   function mini(nom, img, fn) {
     var b = el('button', 'mini' + (img ? '' : ' txt'));
@@ -47,16 +56,17 @@
   var P = $('.arm-p'), OB = [], TB = [], OP = [];
   P.append(el('h3', null, 'Ármalo a tu gusto'));
   var tb = el('div', 'arm-t'); tb.setAttribute('role', 'tablist'); tb.setAttribute('aria-label', 'Partes del avatar'); P.append(tb);
-  GRUPOS.forEach(function (g, i) {
-    var t = el('button', null, g.t), o = el('div', 'arm-o'); t.id = 'armT' + i; o.id = 'armO' + i;
+  [5, 0, 1, 2, 3, 4].forEach(function (i) {
+    var g = GRUPOS[i], t = el('button', null, g.t), o = el('div', 'arm-o'); t.id = 'armT' + i; o.id = 'armO' + i;
     t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', o.id); o.setAttribute('role', 'tabpanel'); o.setAttribute('aria-labelledby', t.id);
     t.addEventListener('click', function () { pestana(i); });
-    t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { var n = (i + d + 5) % 5; pestana(n); TB[n].focus(); e.preventDefault(); } });
+    t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { var n = (i + d + 6) % 6; pestana(n); TB[n].focus(); e.preventDefault(); } });
     OP[i] = g.o.map(function (x, k) {
       var b = mini(x[0], x[1], function () { var n = copia(est); if (g.varios) { var p = n[i].indexOf(k); p < 0 ? n[i].push(k) : n[i].splice(p, 1); n[i].sort(); } else n[i] = k; cambiar(n); });
-      o.append(b); return b;
+      return b;
     });
-    TB.push(t); OB.push(o); tb.append(t); P.append(o);
+    (g.orden || g.o.map(function (_, k) { return k; })).forEach(function (k) { o.append(OP[i][k]); });
+    TB[i] = t; OB[i] = o; tb.append(t); P.append(o);
   });
   function pestana(i) { TB.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; OB[k].hidden = k !== i; }); }
   pestana(0);
@@ -66,11 +76,11 @@
   function accion(t, c, fn) { var b = el('button', 'btn ' + c, t); b.disabled = true; b.addEventListener('click', fn); botones.push(b); ac.append(b); return b; }
   accion('Aleatorio', '', function () {
     var r = function (n) { return Math.floor(Math.random() * n); }, n;
-    do n = [r(6), r(4), r(4), r(12), Math.random() < .25 ? [r(2)] : []]; while (igual(n, est)); cambiar(n);
+    do n = [[0, 1, 2, 3, 4, 5, 8, 9, 10][r(9)], r(4), r(4), r(20), Math.random() < .25 ? [r(2)] : [], est[5]]; while (igual(n, est)); cambiar(n);
   });
   var bd = accion('Deshacer', '', function () { if (pila.length) { est = pila.pop(); pintar(); } });
   var be = accion('Copiar enlace', '', function () {
-    var u = location.origin + location.pathname + '#look=' + est.slice(0, 4).join('.') + '.' + (est[4].join('-') || 'n');
+    var u = location.origin + location.pathname + '#look=' + est.slice(0, 4).join('.') + '.' + (est[4].join('-') || 'n') + (est[5] ? '.' + est[5] : '');
     navigator.clipboard.writeText(u).then(function () { aviso(be, 'Enlace copiado'); }, function () { prompt('Copia este enlace:', u); });
   });
   accion('Imagen sin fondo', '', function () { guardar(foto(est, 1600, 2400, 'cuerpo'), 'alexito.png'); });
@@ -80,16 +90,21 @@
   function aviso(b, t) { var a = b.dataset.t || (b.dataset.t = b.textContent); b.textContent = t; $('.arm-k').textContent = t; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = a; }, 1800); }
 
   function cambiar(n) { if (igual(n, est)) return; pila.push(est); if (pila.length > 40) pila.shift(); est = n; pintar(); }
-  function textura(e) {
-    if (!mod) return; var k = GRUPOS[2].o[e[2]][2];
-    if (!tex[k]) tex[k] = PIXI.Texture.from(V + 'pelo_' + k + SUF + '.webp');
-    if (tex[k].baseTexture.valid) mod.textures[0] = tex[k]; else tex[k].baseTexture.once('loaded', function () { if (GRUPOS[2].o[est[2]][2] === k) mod.textures[0] = tex[k]; });
+  /* deja listo el modelo y el color de pelo que pide `est`, y hasta entonces no cambia el dibujo */
+  function preparar() {
+    if (!app) return; var n = ++pide, e = copia(est), m = $('.arm-m'), t = setTimeout(function () { if (n === pide) { m.textContent = 'Cargando…'; m.hidden = false; } }, 350);
+    /* de uno en uno: dos cargas del mismo modelo comparten texturas y al soltar una se borra la otra */
+    fila = fila.then(function () { return n === pide && e[5] !== cual ? cargar(e[5], n) : 0; }).then(function () { return n === pide && e[2] ? tonos(e[5]) : 0; }).then(function () { clearTimeout(t); if (n === pide) { act = e; m.hidden = true; } }, function (x) { clearTimeout(t); if (n === pide) fallo(x); });
+  }
+  function tonos(d) {
+    if (pelo[d]) return pelo[d]; var o = mod;
+    return pelo[d] = Promise.all([6, 7].map(function (k) { return PIXI.Texture.fromURL(V + GRUPOS[5].o[d][3] + '_' + k + SUF + '.webp').then(function (x) { o.textures[k] = x; }); })).catch(function (x) { delete pelo[d]; throw x; });
   }
   function pintar() {
     OP.forEach(function (g, i) { g.forEach(function (b, k) { b.setAttribute('aria-pressed', GRUPOS[i].varios ? est[i].indexOf(k) > -1 : est[i] === k); }); });
     FB.forEach(function (b, i) { b.setAttribute('aria-pressed', i === fondo); });
     $('.arm-v').style.backgroundImage = FONDOS[fondo][1] ? 'url(' + FONDOS[fondo][1] + ')' : '';
-    bd.disabled = !pila.length || !mod; textura(est);
+    bd.disabled = !pila.length || !mod; preparar();
   }
 
   /* ---------- vista ---------- */
@@ -134,12 +149,12 @@
 
   /* ---------- fotos ---------- */
   function foto(e, w, h, q) {
-    var im = mod.internalModel, ren = app.renderer, res = ren.resolution, fc = im.focusController, ant = [fc.targetX, fc.targetY, fc.x, fc.y], eb = im.eyeBlink, t0 = mod.textures[0], k = GRUPOS[2].o[e[2]][2];
-    forzar = params(e); im.eyeBlink = undefined; fc.targetX = fc.targetY = fc.x = fc.y = 0; if (tex[k] && tex[k].baseTexture.valid) mod.textures[0] = tex[k];
+    var im = mod.internalModel, ren = app.renderer, res = ren.resolution, fc = im.focusController, ant = [fc.targetX, fc.targetY, fc.x, fc.y], eb = im.eyeBlink;
+    forzar = params(e); im.eyeBlink = undefined; fc.targetX = fc.targetY = fc.x = fc.y = 0;
     im.motionManager.stopAllMotions(); base();
     ren.resolution = 1; ren.resize(w, h); poner(w, h, q); mod.deltaTime = 16; ren.render(app.stage); mod.deltaTime = 16; ren.render(app.stage);
     var c = el('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(ren.view, 0, 0);
-    forzar = null; im.eyeBlink = eb; fc.targetX = ant[0]; fc.targetY = ant[1]; fc.x = ant[2]; fc.y = ant[3]; mod.textures[0] = t0; ren.resolution = res; medir(); ren.render(app.stage); return c;
+    forzar = null; im.eyeBlink = eb; fc.targetX = ant[0]; fc.targetY = ant[1]; fc.x = ant[2]; fc.y = ant[3]; ren.resolution = res; medir(); ren.render(app.stage); return c;
   }
   function guardar(c, n) { c.toBlob(function (b) { var a = el('a'); a.href = URL.createObjectURL(b); a.download = n; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); }, 'image/png'); }
   function imagen(u) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = u; }); }
@@ -164,7 +179,7 @@
       function en(img, a, b, w, h) { x.save(); x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, 44) : x.rect(a, b, w, h); x.clip(); x.drawImage(img, a, b, w, h); x.restore(); }
       x.fillStyle = '#f6d9e4'; x.fillRect(0, 0, W, H);
       var cu = foto(est, 1000, 1580, 'cuerpo'); caja(60, 60, 1000, 1580, '#f7c6d8'); en(cu, 60, 60, 1000, 1580);
-      txt('Alexito FS', 1120, 150, '800 104px Bricolage'); txt('Hoja de referencia · ' + GRUPOS[0].o[est[0]][0] + ', pelo ' + GRUPOS[1].o[est[1]][0].toLowerCase(), 1124, 212, '600 36px Figtree', '#5f3f52');
+      txt('Alexito FS', 1120, 150, '800 104px Bricolage'); txt('Hoja de referencia · ' + GRUPOS[0].o[est[0]][0] + (est[5] ? ' · ' + GRUPOS[5].o[est[5]][0] : '') + ', pelo ' + GRUPOS[1].o[est[1]][0].toLowerCase(), 1124, 212, '600 36px Figtree', '#5f3f52');
       caja(1120, 260, 620, 700, '#f7c6d8'); en(foto(est, 620, 700, 'cara'), 1120, 260, 620, 700);
       [1, 5, 8, 6].forEach(function (k, i) { var e = copia(est); e[3] = k; var a = 1770 + (i % 2) * 295, b = 260 + (i >> 1) * 355; caja(a, b, 275, 345, '#f7c6d8'); en(foto(e, 275, 292, 'rostro'), a, b, 275, 292); txt(GRUPOS[3].o[k][0], a + 137, b + 329, '650 28px Figtree', '#38162d', 'center'); });
       txt('Colores', 1120, 1056, '750 52px Bricolage');
@@ -180,19 +195,31 @@
   function base() { var c = mod.internalModel.coreModel; c._parameterIds.forEach(function (k, i) { c.setParameterValueByIndex(i, c.getParameterDefaultValue(i)); }); c.saveParameters(); }
   function arrancar() {
     app = new PIXI.Application({ view: cv, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, 2), autoDensity: true, preserveDrawingBuffer: true, width: cj.clientWidth, height: cj.clientHeight });
-    return PIXI.live2d.Live2DModel.from(V + 'alex' + SUF + '.model3.json', { autoInteract: false, motionPreload: 'ALL' }).then(function (m) {
-      mod = m; tex.rosa = m.textures[0]; app.stage.addChild(m); var c = m.internalModel.coreModel;
-      m.internalModel.on('beforeModelUpdate', function () { var p = forzar || params(est); for (var k in p) c.addParameterValueById(k, p[k]); });
-      m.internalModel.motionManager.on('motionFinish', base);
-      $('.arm-m').hidden = true; botones.forEach(function (b) { b.disabled = false; }); vista(false); pintar(); medir(); addEventListener('resize', medir);
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { e[0].isIntersecting ? app.start() : app.stop(); }).observe(cj);
-      if (!QUIETO) setTimeout(function () { gesto(0); }, 700);
+    addEventListener('resize', medir);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { e[0].isIntersecting ? app.start() : app.stop(); }).observe(cj);
+    var e = copia(est); return cargar(e[5], pide).then(function () { return e[2] ? tonos(e[5]) : 0; }).then(function () {
+      act = e; $('.arm-m').hidden = true; botones.forEach(function (b) { b.disabled = false; }); vista(false); pintar(); medir(); if (!QUIETO) setTimeout(function () { gesto(0); }, 700);
     });
   }
-  (function () { var m = /#look=(\d+)\.(\d+)\.(\d+)\.(\d+)\.([\d-]+|n)/.exec(location.hash); if (!m) return; var n = [+m[1], +m[2], +m[3], +m[4], m[5] === 'n' ? [] : m[5].split('-').map(Number)];
-    if (n.slice(0, 4).every(function (v, i) { return v < GRUPOS[i].o.length; }) && n[4].every(function (v) { return v < GRUPOS[4].o.length; })) { est = n; setTimeout(function () { raiz.scrollIntoView(); }, 300); } })();
+  function cargar(d, n) {
+    return PIXI.live2d.Live2DModel.from(V + GRUPOS[5].o[d][3] + SUF + '.model3.json', { autoInteract: false, motionPreload: 'ALL' }).then(function (m) {
+      if (n !== pide && mod) { m.destroy({ children: true, texture: true, baseTexture: true }); return; }
+      var v = mod; mod = m; cual = d; app.stage.addChild(m); if (v) { app.stage.removeChild(v); v.destroy({ children: true, texture: true, baseTexture: true }); pelo = {}; }
+      var c = m.internalModel.coreModel; tinte(m.internalModel); act = act && copia(est);
+      m.internalModel.on('beforeModelUpdate', function () { var p = forzar || params(act || est); for (var k in p) c.addParameterValueById(k, p[k]); });
+      m.internalModel.motionManager.on('motionFinish', base); medir();
+    });
+  }
+  /* el visor no aplica el tinte por pieza de Cubism 4.2 (cejas, según el color de pelo): se lo damos al color base */
+  function tinte(im) {
+    var c = im.coreModel, w = im.renderer, D = c._model.drawables, k = -1, op = c.getDrawableOpacity, mc = w.getModelColor; if (!D.multiplyColors) return;
+    c.getDrawableOpacity = function (i) { k = i; return op.call(c, i); };
+    w.getModelColor = function () { var q = mc.call(w), M = D.multiplyColors; if (k >= 0) { q.R *= M[k * 4]; q.G *= M[k * 4 + 1]; q.B *= M[k * 4 + 2]; } return q; };
+  }
+  (function () { var m = /#look=(\d+)\.(\d+)\.(\d+)\.(\d+)\.([\d-]+|n)(?:\.(\d+))?/.exec(location.hash); if (!m) return; var n = [+m[1], +m[2], +m[3], +m[4], m[5] === 'n' ? [] : m[5].split('-').map(Number), +(m[6] || 0)];
+    if (n.slice(0, 4).every(function (v, i) { return v < GRUPOS[i].o.length; }) && n[4].every(function (v) { return v < GRUPOS[4].o.length; }) && n[5] < GRUPOS[5].o.length) { est = n; setTimeout(function () { raiz.scrollIntoView(); }, 300); } })();
   pintar();
   var ya = false; function ir() { if (ya) return; ya = true; LIBS.reduce(function (p, u) { return p.then(function () { return script(u); }); }, Promise.resolve()).then(arrancar).catch(fallo); }
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); ir(); } }, { rootMargin: '400px' }); io.observe(raiz); } else ir();
-  window.__arm = { hoja: hoja, foto: foto, conFondo: conFondo, cambiar: cambiar, estado: function () { return est; }, params: params, listo: function () { return !!mod; } };
+  window.__arm = { hoja: hoja, foto: foto, conFondo: conFondo, cambiar: cambiar, estado: function () { return est; }, params: params, listo: function () { return !!act && igual(act, est); } };
 })();

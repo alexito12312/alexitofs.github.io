@@ -1,0 +1,51 @@
+{
+ "Version": 3,
+ "FileReferences": {
+  "Moc": "terror.moc3",
+  "Textures": [
+   "terror_0_m.webp",
+   "terror_1_m.webp",
+   "terror_2_m.webp",
+   "terror_3_m.webp",
+   "terror_4_m.webp",
+   "terror_5_m.webp",
+   "vacia.png?terror6",
+   "vacia.png?terror7"
+  ],
+  "Physics": "terror.physics3.json",
+  "Motions": {
+   "gestos": [
+    {
+     "File": "saludo.motion3.json",
+     "FadeInTime": 0.2,
+     "FadeOutTime": 0.35
+    },
+    {
+     "File": "risa.motion3.json",
+     "FadeInTime": 0.2,
+     "FadeOutTime": 0.35
+    },
+    {
+     "File": "susto.motion3.json",
+     "FadeInTime": 0.2,
+     "FadeOutTime": 0.35
+    }
+   ]
+  }
+ },
+ "Groups": [
+  {
+   "Target": "Parameter",
+   "Name": "EyeBlink",
+   "Ids": [
+    "ParamEyeLOpen",
+    "ParamEyeROpen"
+   ]
+  },
+  {
+   "Target": "Parameter",
+   "Name": "LipSync",
+   "Ids": []
+  }
+ ]
+}

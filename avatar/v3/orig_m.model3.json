@@ -1,0 +1,51 @@
+{
+ "Version": 3,
+ "FileReferences": {
+  "Moc": "orig.moc3",
+  "Textures": [
+   "orig_0_m.webp",
+   "orig_1_m.webp",
+   "orig_2_m.webp",
+   "orig_3_m.webp",
+   "orig_4_m.webp",
+   "orig_5_m.webp",
+   "vacia.png?orig6",
+   "vacia.png?orig7"
+  ],
+  "Physics": "orig.physics3.json",
+  "Motions": {
+   "gestos": [
+    {
+     "File": "saludo.motion3.json",
+     "FadeInTime": 0.2,
+     "FadeOutTime": 0.35
+    },
+    {
+     "File": "risa.motion3.json",
+     "FadeInTime": 0.2,
+     "FadeOutTime": 0.35
+    },
+    {
+     "File": "susto.motion3.json",
+     "FadeInTime": 0.2,
+     "FadeOutTime": 0.35
+    }
+   ]
+  }
+ },
+ "Groups": [
+  {
+   "Target": "Parameter",
+   "Name": "EyeBlink",
+   "Ids": [
+    "ParamEyeLOpen",
+    "ParamEyeROpen"
+   ]
+  },
+  {
+   "Target": "Parameter",
+   "Name": "LipSync",
+   "Ids": []
+  }
+ ]
+}
