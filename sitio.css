@@ -192,3 +192,6 @@ body.cielo{padding:0!important}
   .cielo .sheet .inner *{min-width:0}.cielo .sheet .tier{flex-wrap:wrap;gap:4px 12px}.cielo .sheet .tier *{white-space:normal}
   .cielo #avtTip{display:none}
 }
+.notas-t{overflow-x:auto}.notas-t table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.notas-t th,.notas-t td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:right}.notas-t th:first-child{text-align:left;min-width:150px;font-weight:600}
+.notas ul{list-style:disc;padding-left:1.2em}.notas li::marker{color:var(--accent)}
+@media(max-width:560px){.notas-t{font-size:.86rem;line-height:1.4}.notas-t th,.notas-t td{padding:9px 0 9px 8px}.notas-t th:first-child{min-width:0;padding-left:0}}

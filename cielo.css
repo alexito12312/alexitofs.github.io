@@ -58,6 +58,7 @@
 .ahora li{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .ahora li:last-child{border:0;padding:0}
 .ahora img{width:84px;height:84px;object-fit:contain}
+.ahora-mas{margin:18px 0 0}.ahora-mas a{color:var(--accent);font-weight:700}
 .ahora b{font:750 1.12rem/1.2 var(--f-head)}.ahora p{margin:4px 0 0;color:var(--ink-2);line-height:1.45}
 
 /* ---------- cómo entrar ---------- */
