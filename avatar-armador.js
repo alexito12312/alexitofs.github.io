@@ -1,40 +1,40 @@
 /* ALEXITO FS · armador de avatar (fanarts.html, #avt). Dibuja el Live2D con todos los atuendos y los tres modelos.
-   Opciones: GRUPOS. Miniaturas en avatar/mini (se rehacen con E:\charakuru\atuendos-web; avatar/v3 sale de v3.py). */
+   Opciones: GRUPOS. Miniaturas en avatar/mini (se rehacen con E:\charakuru\atuendos-web; avatar/v4 sale de v4.py). */
 (function () {
   var raiz = document.getElementById('avt'); if (!raiz) return;
   var LIBS = ['https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js', 'https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js', 'https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js'];
-  var SUF = Math.min(innerWidth, screen.width || 9999) < 820 ? '_m' : '', V = 'avatar/v3/';
+  var SUF = Math.min(innerWidth, screen.width || 9999) < 820 ? '_m' : '', V = 'avatar/v4/';
   var QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [nombre, miniatura, parámetros]. Lo nuevo va al final de cada lista: los enlaces compartidos guardan la posición. `orden` = cómo se muestra */
   var GRUPOS = [
-    { t: 'Traje', orden: [0, 10, 8, 9, 2, 3, 4, 5, 1, 6, 7], o: [['Kimono', 't_kimono', {}], ['Navidad', 't_navidad', { Param20: 1 }], ['Sudadera', 't_sudadera', { Param: 1 }], ['Casual', 't_casual', { Param12: .5 }], ['Deportivo', 't_fitness', { Param12: 1 }], ['Vaporeon', 't_vaporeon', { Param12: -1 }], ['Vendas', '', { Param12: -.5 }], ['Bikini', '', { Param: -1 }], ['Haori', 't_haori', { Param20: -.5 }], ['Gótico', 't_gotico', { Param20: -.75 }], ['Kimono largo', 't_largo', { Param20: -1 }]] },
+    { t: 'Traje', orden: [0, 10, 8, 9, 2, 3, 4, 5, 11, 1, 6, 7], o: [['Kimono', 't_kimono', {}], ['Navidad', 't_navidad', { Param20: 1 }], ['Sudadera', 't_sudadera', { Param: 1 }], ['Pijama', 't_casual', { Param12: .5 }], ['Deportivo', 't_fitness', { Param12: 1 }], ['Vaporeon', 't_vaporeon', { Param12: -1 }], ['Vendas', '', { Param12: -.5 }], ['Bikini', '', { Param: -1 }], ['Haori', 't_haori', { Param20: -.5 }], ['Gótico', 't_gotico', { Param20: -.75 }], ['Kimono largo', 't_largo', { Param20: -1 }], ['Conejita', 't_conejita', { Param: -1, Conejita: 1 }]] },
     { t: 'Peinado', o: [['Largo', 'p_normal', {}], ['Corto', 'p_corto', { Param10: -1 }], ['Cola de caballo', 'p_cola', { Param15: -1, Param10: -1 }], ['Coletas', 'p_coletas', { Param15: 1, Param10: -1 }]] },
     { t: 'Color', o: [['Rosa', '#f3a9c0', {}], ['Blanco', '#f4eef2', { Param16: -.5 }], ['Café', '#7d3a38', { Param16: 1 }], ['Morado', '#a583ea', { Param16: -1 }]] },
     { t: 'Expresión', o: [['Normal', 'e_normal', {}],
-      ['Alegre', 'e_alegre', { ParamEyeLSmile: 1, ParamEyeRSTYLE: 1, ParamBrowLY: .5, ParamBrowRY: .5, ParamMouthForm: .6 }],
-      ['Pícaro', 'e_picaro', { ParamBrowLY: .8, ParamBrowRY: -.5, ParamBrowRForm: -.7, ParamMouthForm: .6, ParamEyeLOpen: -.3, ParamEyeROpen: -.4 }],
-      ['Sonrojado', 'e_sonrojado', { blush: 1 }],
-      ['Pena', 'e_pena', { blush: 1, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamBrowLY: .3, ParamBrowRY: .3, ParamMouthForm: -.25, ParamEyeLOpen: -.2, ParamEyeROpen: -.2, ParamEyeBallY: -.35 }],
-      ['Enojo', 'e_enojo', { ParamBrowLForm: -1, ParamBrowRForm: -1, ParamBrowLY: -.7, ParamBrowRY: -.7, ParamMouthForm: -.4, ParamEyeLOpen: -.15, ParamEyeROpen: -.15 }],
-      ['Lágrimas', 'e_lagrimas', { Param8: 1, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamMouthForm: -.4 }],
-      ['Miedo', 'e_miedo', { Param8: -1, EyeBright: -1 }], ['Sorpresa', 'e_sorpresa', { Surprise: 2 }],
-      ['=.=', 'e_cerrados', { ParamEyeLSmile: 3, ParamEyeRSTYLE: 3, ParamBrowLForm: -1, ParamBrowRForm: -1, ParamMouthForm: -.38 }],
+      ['Alegre', 'e_alegre', { ParamEyeLOpen: -1, ParamEyeROpen: -1, ParamEyeLSmile: 1, ParamEyeRSTYLE: 1, ParamBrowLY: .7, ParamBrowRY: .7, ParamBrowLForm: .25, ParamBrowRForm: .25, ParamMouthForm: .2 }],
+      ['Pícaro', 'e_picaro', { ParamBrowLY: 1, ParamBrowLForm: .2, ParamBrowRY: -.7, ParamBrowRForm: -.9, ParamMouthForm: .2, ParamEyeLOpen: -.25, ParamEyeROpen: -.42, Param18: 2 }],
+      ['Sonrojado', 'e_sonrojado', { blush: 1, ParamBrowLY: .3, ParamBrowRY: .3, ParamBrowLForm: .6, ParamBrowRForm: .6 }],
+      ['Pena', 'e_pena', { blush: 1, ParamBrowLY: .5, ParamBrowRY: .5, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamMouthForm: -.4, ParamEyeLOpen: -.25, ParamEyeROpen: -.25, ParamEyeBallY: -.35 }],
+      ['Enojo', 'e_enojo', { ParamBrowLY: -.75, ParamBrowRY: -.75, ParamBrowLForm: -1, ParamBrowRForm: -1, ParamEyeLOpen: -.12, ParamEyeROpen: -.12, ParamMouthForm: -.4 }],
+      ['Lágrimas', 'e_lagrimas', { Param8: 1, ParamEyeLOpen: -.22, ParamEyeROpen: -.22, ParamBrowLY: .5, ParamBrowRY: .5, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamMouthForm: -.4 }],
+      ['Miedo', 'e_miedo', { Param8: -1, EyeBright: -1, ParamBrowLY: .6, ParamBrowRY: .6, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamMouthForm: -.4 }], ['Sorpresa', 'e_sorpresa', { Surprise: 2, ParamBrowLY: 1, ParamBrowRY: 1, ParamBrowLForm: .15, ParamBrowRForm: .15 }],
+      ['=.=', 'e_cerrados', { ParamEyeLOpen: -1, ParamEyeROpen: -1, ParamBrowLY: -.4, ParamBrowRY: -.4, ParamBrowLForm: -.3, ParamBrowRForm: -.3, ParamMouthForm: -.38 }],
       ['o.o', 'e_oo', { ParamEyeLSmile: 2, ParamEyeRSTYLE: 2, ParamBrowLForm: 2, ParamBrowRForm: 2, ParamMouthForm: -.2 }],
-      ['Hump', 'e_hump', { ParamEyeLOpen: -.1, ParamEyeROpen: -.2, ParamBrowLForm: -1, ParamBrowRForm: -1, ParamMouthForm: 1.6 }],
+      ['Hump', 'e_hump', { ParamEyeLOpen: -.12, ParamEyeROpen: -.12, ParamBrowLY: -.6, ParamBrowRY: -.6, ParamBrowLForm: -1, ParamBrowRForm: -1, ParamMouthForm: 1.6, blush: 1 }],
       ['Guiño', 'e_guino', { ParamEyeLOpen: -1, ParamEyeLSmile: 1, ParamBrowLY: .3, ParamBrowRY: .7, ParamMouthForm: .6, ParamMouthOpenY: .75, ParamAngleZ: 8, Param18: 2 }],
-      ['Presumida', 'e_presumida', { ParamEyeLOpen: -.45, ParamEyeROpen: -.45, ParamBrowLY: 1, ParamBrowRY: -.5, ParamBrowRForm: -.6, ParamMouthForm: .6, Mouth_X: .25, ParamEyeBallY: -.3, ParamAngleY: 20, ParamAngleZ: -6, Param18: 2 }],
-      ['Puchero', 'e_puchero', { blush: 1, ParamEyeLOpen: -.22, ParamEyeROpen: -.22, ParamBrowLY: .3, ParamBrowRY: .3, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamEyeBallY: .6, ParamMouthForm: 1.6, ParamAngleY: -10, ParamAngleZ: 6 }],
-      ['Sueño', 'e_sueno', { ParamEyeLOpen: -.75, ParamEyeROpen: -.75, ParamBrowLY: .4, ParamBrowRY: .4, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamMouthForm: -.4, ParamMouthOpenY: .2, ParamAngleZ: 14, ParamAngleY: -10 }],
-      ['Confundida', 'e_confundida', { ParamEyeLOpen: -.62, ParamBrowLY: -.8, ParamBrowLForm: -.6, ParamBrowRY: 1, ParamBrowRForm: .4, ParamMouthForm: -.4, ParamMouthOpenY: .15, ParamEyeBallX: .4, ParamEyeBallY: .5, ParamAngleZ: 18 }],
-      ['Fastidio', 'e_fastidio', { ParamEyeLOpen: -.5, ParamEyeROpen: -.5, ParamBrowLY: -.8, ParamBrowRY: -.8, ParamEyeBallX: 1, ParamEyeBallY: .2, ParamMouthForm: -.4, ParamAngleX: -12, ParamAngleZ: -5, Param18: 2 }],
+      ['Presumida', 'e_presumida', { ParamEyeLOpen: -.45, ParamEyeROpen: -.45, ParamBrowLY: 1, ParamBrowLForm: .1, ParamBrowRY: -.5, ParamBrowRForm: -.8, ParamMouthForm: .2, ParamEyeBallY: -.3, Param18: 2 }],
+      ['Puchero', 'e_puchero', { blush: 1, ParamEyeLOpen: -.22, ParamEyeROpen: -.22, ParamBrowLY: .4, ParamBrowRY: .4, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamEyeBallY: .6, ParamMouthForm: 1.6 }],
+      ['Sueño', 'e_sueno', { ParamEyeLOpen: -.75, ParamEyeROpen: -.75, ParamBrowLY: .4, ParamBrowRY: .4, ParamBrowLForm: .6, ParamBrowRForm: .6, ParamMouthForm: -.4 }],
+      ['Confundida', 'e_confundida', { ParamEyeLOpen: -.35, ParamBrowLY: -.8, ParamBrowLForm: -.8, ParamBrowRY: 1, ParamBrowRForm: .5, ParamMouthForm: -.4, ParamEyeBallX: .4, ParamEyeBallY: .5 }],
+      ['Fastidio', 'e_fastidio', { ParamEyeLOpen: -.5, ParamEyeROpen: -.5, ParamBrowLY: -.7, ParamBrowRY: -.7, ParamBrowLForm: -.35, ParamBrowRForm: -.35, ParamEyeBallX: 1, ParamEyeBallY: .2, ParamMouthForm: -.4, Param18: 2 }],
       ['Susto fuerte', 'e_susto', { Surprise: 2, Param8: -1, EyeBright: -1, ParamBrowLY: 1, ParamBrowRY: 1, ParamBrowLForm: 1, ParamBrowRForm: 1, ParamMouthForm: -.4, ParamMouthOpenY: .3, ParamAngleY: -6 }],
-      ['Loba loca', 'e_loca', { Param8: -1, EyeBright: -1, Surprise: 2, ParamBrowLForm: -1, ParamBrowRForm: -1, ParamBrowLY: -.6, ParamBrowRY: -.6, ParamMouthForm: .6, ParamMouthOpenY: 1, ParamAngleZ: -12, ParamAngleY: -12, ParamEyeBallY: .25 }]] },
-    { t: 'Extras', varios: 1, o: [['Vaporeon en brazos', 'x_vaporeon', { ParamShoulderLRotation: 60 }], ['Mano arriba', 'x_saludo', { ParamShoulderRRotation: 60, ParamMouthForm: .35 }], ['Sin cola', '', { Param9: -1 }], ['Sin medias', '', { Param11: -1 }]] },
+      ['Loba loca', 'e_loca', { Param8: -1, EyeBright: -1, Surprise: 2, ParamBrowLY: -.7, ParamBrowRY: -.7, ParamBrowLForm: -1, ParamBrowRForm: -1, ParamMouthForm: .2 }]] },
+    { t: 'Extras', varios: 1, o: [['Vaporeon en brazos', 'x_vaporeon', { ParamShoulderLRotation: 60 }], ['Mano arriba', 'x_saludo', { ParamShoulderRRotation: 60, ParamMouthForm: .35 }], ['Sin cola', '', { Param9: -1 }], ['Sin medias', '', { Param11: -1 }], ['Capucha', 'x_capucha', { Capucha: 1 }], ['Lengua', 'x_lengua', { Lengua: 1, ParamMouthOpenY: .4 }]] },
     { t: 'Modelo', o: [['Original', 'm_orig', {}, 'orig'], ['Loba de luna', 'm_loba', {}, 'loba'], ['Terror', 'm_terror', {}, 'terror']] }
   ];
   /* estado: traje, peinado, color, expresión, extras, modelo */
   var FONDOS = [['Rosa', ''], ['Aldea', 'img/portada/aldea-rosa-m.webp'], ['Lago', 'img/portada/lago-rosa-m.webp'], ['Castillo', 'minecraft-media/portada/castillo-rosa-m.webp']];
-  var est = [0, 0, 0, 0, [], 0], act = null, pila = [], fondo = 0, forzar = null, app, mod, cual = -1, pide = 0, fila = Promise.resolve(), pelo = {}, botones = [], z = { k: 1, x: 0, y: 0 }, cara = false;
+  var est = [0, 0, 0, 0, [], 0], act = null, pila = [], fondo = 0, forzar = null, app, mod, cual = '', pide = 0, fila = Promise.resolve(), botones = [], z = { k: 1, x: 0, y: 0 }, cara = false;
 
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
   function $(s) { return raiz.querySelector(s); }
@@ -43,7 +43,7 @@
   function igual(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function params(e) {
     var r = {}; function s(p) { for (var k in p) r[k] = (r[k] || 0) + p[k]; }
-    GRUPOS.forEach(function (g, i) { (g.varios ? e[i] : [e[i]]).forEach(function (k) { s(g.o[k][2]); }); }); return r;
+    GRUPOS.forEach(function (g, i) { (g.varios ? e[i] : [e[i]]).forEach(function (k) { if (i !== 4 || k !== 4 || e[0] === 2) s(g.o[k][2]); }); }); return r;
   }
   function mini(nom, img, fn) {
     var b = el('button', 'mini' + (img ? '' : ' txt'));
@@ -62,7 +62,7 @@
     t.addEventListener('click', function () { pestana(i); });
     t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { var n = (i + d + 6) % 6; pestana(n); TB[n].focus(); e.preventDefault(); } });
     OP[i] = g.o.map(function (x, k) {
-      var b = mini(x[0], x[1], function () { var n = copia(est); if (g.varios) { var p = n[i].indexOf(k); p < 0 ? n[i].push(k) : n[i].splice(p, 1); n[i].sort(); } else n[i] = k; cambiar(n); });
+      var b = mini(x[0], x[1], function () { var n = copia(est); if (g.varios) { var p = n[i].indexOf(k); p < 0 ? n[i].push(k) : n[i].splice(p, 1); n[i].sort(); if (k === 4 && p < 0) n[0] = 2; } else n[i] = k; cambiar(n); });
       return b;
     });
     (g.orden || g.o.map(function (_, k) { return k; })).forEach(function (k) { o.append(OP[i][k]); });
@@ -94,12 +94,29 @@
   function preparar() {
     if (!app) return; var n = ++pide, e = copia(est), m = $('.arm-m'), t = setTimeout(function () { if (n === pide) { m.textContent = 'Cargando…'; m.hidden = false; } }, 350);
     /* de uno en uno: dos cargas del mismo modelo comparten texturas y al soltar una se borra la otra */
-    fila = fila.then(function () { return n === pide && e[5] !== cual ? cargar(e[5], n) : 0; }).then(function () { return n === pide && e[2] ? tonos(e[5]) : 0; }).then(function () { clearTimeout(t); if (n === pide) { act = e; m.hidden = true; } }, function (x) { clearTimeout(t); if (n === pide) fallo(x); });
+    fila = fila.then(function () { return n === pide ? clave(e) !== cual ? cargar(e, n) : texturas(mod, e) : 0; }).then(function () { clearTimeout(t); if (n === pide) { act = e; m.hidden = true; } }, function (x) { clearTimeout(t); if (n === pide) fallo(x); });
   }
-  function tonos(d) {
-    if (pelo[d]) return pelo[d]; var o = mod;
-    return pelo[d] = Promise.all([6, 7].map(function (k) { return PIXI.Texture.fromURL(V + GRUPOS[5].o[d][3] + '_' + k + SUF + '.webp').then(function (x) { o.textures[k] = x; }); })).catch(function (x) { delete pelo[d]; throw x; });
+  /* hojas del dibujo que se ven con `e`, también con gestos, parpadeo y el brillo de la tela */
+  var CASOS = [{}, { Param8: 1 }, { Param8: -1, EyeBright: -1 }, { Surprise: 2 }, { blush: 1 }, { ParamEyeLOpen: -1, ParamEyeROpen: -1 }, { ParamEyeLSmile: 1, ParamEyeRSTYLE: 1 }, { ParamEyeLSmile: 2, ParamEyeRSTYLE: 2 }, { ParamMouthOpenY: .9 }, { ParamShoulderRRotation: 60 }, { ParamShoulderLRotation: 60 }, { Agua: .2 }, { Agua: .45 }, { Agua: .7 }, { Agua: .95 }];
+  function hojas(m, e) {
+    var c = m.internalModel.coreModel, D = c._model.drawables, p = params(e), h = {}, n = c.getDrawableCount();
+    CASOS.forEach(function (q) {
+      c._parameterIds.forEach(function (k, i) { c.setParameterValueByIndex(i, c.getParameterDefaultValue(i)); });
+      [p, q].forEach(function (o) { for (var k in o) c.addParameterValueById(k, o[k]); }); c._model.update();
+      for (var i = 0; i < n; i++) if (D.opacities[i] > .001) { h[D.textureIndices[i]] = 1; for (var j = 0; j < D.maskCounts[i]; j++) if (D.masks[i][j] >= 0) h[D.textureIndices[D.masks[i][j]]] = 1; }
+    });
+    return Object.keys(h);
   }
+  /* una sola copia de cada hoja, compartida entre los modelos de cada traje */
+  var HOJA = {};
+  function texturas(m, e) {
+    var t = m._hojas || (m._hojas = {});
+    return Promise.all(hojas(m, e).map(function (k) {
+      var n = GRUPOS[5].o[e[5]][3] + '_' + k; t[n] = 1;
+      return (HOJA[n] || (HOJA[n] = PIXI.Texture.fromURL(V + n + SUF + '.webp').catch(function (x) { delete HOJA[n]; throw x; }))).then(function (x) { m.textures[k] = x; });
+    }));
+  }
+  function limpiar() { Object.keys(HOJA).forEach(function (n) { if (!mod._hojas[n]) { var p = HOJA[n]; delete HOJA[n]; p.then(function (x) { x.destroy(true); }); } }); }
   function pintar() {
     OP.forEach(function (g, i) { g.forEach(function (b, k) { b.setAttribute('aria-pressed', GRUPOS[i].varios ? est[i].indexOf(k) > -1 : est[i] === k); }); });
     FB.forEach(function (b, i) { b.setAttribute('aria-pressed', i === fondo); });
@@ -151,9 +168,9 @@
   function foto(e, w, h, q) {
     var im = mod.internalModel, ren = app.renderer, res = ren.resolution, fc = im.focusController, ant = [fc.targetX, fc.targetY, fc.x, fc.y], eb = im.eyeBlink;
     forzar = params(e); im.eyeBlink = undefined; fc.targetX = fc.targetY = fc.x = fc.y = 0;
-    im.motionManager.stopAllMotions(); base();
-    ren.resolution = 1; ren.resize(w, h); poner(w, h, q); mod.deltaTime = 16; ren.render(app.stage); mod.deltaTime = 16; ren.render(app.stage);
-    var c = el('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(ren.view, 0, 0);
+    im.motionManager.stopAllMotions(); base(); asentar(im);
+    var d = w < 1300 ? 2 : 1; ren.resolution = 1; ren.resize(w * d, h * d); poner(w * d, h * d, q); mod.deltaTime = 16; ren.render(app.stage); mod.deltaTime = 16; ren.render(app.stage);
+    var c = el('canvas'); c.width = w; c.height = h; var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(ren.view, 0, 0, w, h);
     forzar = null; im.eyeBlink = eb; fc.targetX = ant[0]; fc.targetY = ant[1]; fc.x = ant[2]; fc.y = ant[3]; ren.resolution = res; medir(); ren.render(app.stage); return c;
   }
   function guardar(c, n) { c.toBlob(function (b) { var a = el('a'); a.href = URL.createObjectURL(b); a.download = n; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); }, 'image/png'); }
@@ -194,22 +211,51 @@
   function script(u) { return new Promise(function (ok, no) { var s = el('script'); s.removeAttribute('type'); s.src = u; s.onload = ok; s.onerror = function () { no(new Error(u)); }; document.head.append(s); }); }
   function base() { var c = mod.internalModel.coreModel; c._parameterIds.forEach(function (k, i) { c.setParameterValueByIndex(i, c.getParameterDefaultValue(i)); }); c.saveParameters(); }
   function arrancar() {
-    app = new PIXI.Application({ view: cv, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, 2), autoDensity: true, preserveDrawingBuffer: true, width: cj.clientWidth, height: cj.clientHeight });
+    PIXI.live2d.Live2DLoader.middlewares.unshift(moc);
+    app = new PIXI.Application({ view: cv, backgroundAlpha: 0, antialias: true, resolution: 2, autoDensity: true, preserveDrawingBuffer: true, width: cj.clientWidth, height: cj.clientHeight }); if (SUF) app.ticker.maxFPS = 30;
     addEventListener('resize', medir);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { e[0].isIntersecting ? app.start() : app.stop(); }).observe(cj);
-    var e = copia(est); return cargar(e[5], pide).then(function () { return e[2] ? tonos(e[5]) : 0; }).then(function () {
+    var e = copia(est); return cargar(e, pide).then(function () {
       act = e; $('.arm-m').hidden = true; botones.forEach(function (b) { b.disabled = false; }); vista(false); pintar(); medir(); if (!QUIETO) setTimeout(function () { gesto(0); }, 700);
     });
   }
-  function cargar(d, n) {
-    return PIXI.live2d.Live2DModel.from(V + GRUPOS[5].o[d][3] + SUF + '.model3.json', { autoInteract: false, motionPreload: 'ALL' }).then(function (m) {
-      if (n !== pide && mod) { m.destroy({ children: true, texture: true, baseTexture: true }); return; }
-      var v = mod; mod = m; cual = d; app.stage.addChild(m); if (v) { app.stage.removeChild(v); v.destroy({ children: true, texture: true, baseTexture: true }); pelo = {}; }
-      var c = m.internalModel.coreModel; tinte(m.internalModel); act = act && copia(est);
-      m.internalModel.on('beforeModelUpdate', function () { var p = forzar || params(act || est); for (var k in p) c.addParameterValueById(k, p[k]); });
+  /* un moc3 por traje, empacado: diferencias de dos en dos palabras, separadas por byte y con gzip (empaca.py) */
+  function clave(e) { return e[5] + '.' + e[0]; }
+  function inflar(b) { return window.DecompressionStream ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : script('https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako_inflate.min.js').then(function () { return pako.inflate(new Uint8Array(b)).buffer; }); }
+  function armar(b) { var q = new Uint8Array(b), n = q.length >> 2, o = new Uint32Array(n), i; for (i = 0; i < n; i++) o[i] = (q[i] | q[n + i] << 8 | q[2 * n + i] << 16 | q[3 * n + i] << 24) + (i > 1 ? o[i - 2] : 0); return o.buffer; }
+  function moc(x, sig) {
+    if (!/\.moc3(\?|$)/.test(x.url)) return sig(); var q = (x.settings ? x.settings.resolveURL(x.url) : x.url).split('?'), u = q[0], t = q[1];
+    return Promise.all([fetch(u + '.gz').then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }).then(function (b) { var q = new Uint8Array(b); return q[0] === 31 && q[1] === 139 ? inflar(b) : b; }).then(armar), t ? fetch(V + 'terror.parche.json').then(function (r) { return r.json(); }) : 0]).then(function (l) { if (t) { var o = new Uint32Array(l[0]); l[1][t].forEach(function (p) { o[p[0]] = p[1]; }); } x.result = l[0]; }); /* Terror = Loba con otros tonos de ceja */
+  }
+  var FICHA = {};
+  function ficha(d) { var u = V + GRUPOS[5].o[d][3] + '.model3.json'; return FICHA[d] || (FICHA[d] = fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.text(); }).catch(function (x) { delete FICHA[d]; throw x; })); }
+  function tirar(m) { m.destroy({ children: true, texture: false, baseTexture: false }); }
+  function cargar(e, n) {
+    return ficha(e[5]).then(function (t) {
+      var j = JSON.parse(t); j.url = V + GRUPOS[5].o[e[5]][3] + '.model3.json'; j.FileReferences.Moc = (e[5] ? 'loba' : 'orig') + '_' + e[0] + '.moc3' + (e[5] === 2 ? '?' + e[0] : '');
+      return PIXI.live2d.Live2DModel.from(j, { autoInteract: false, motionPreload: 'ALL' });
+    }).then(function (m) { return texturas(m, e).then(function () { return m; }, function (x) { tirar(m); throw x; }); }).then(function (m) {
+      if (n !== pide && mod) { tirar(m); return; }
+      if (QUIETO) m.internalModel.motionManager.groups.idle = '';
+      var v = mod; mod = m; cual = clave(e); app.stage.addChild(m); if (v) { app.stage.removeChild(v); var fa = v.internalModel.focusController, fb = m.internalModel.focusController; fb.targetX = fb.x = fa.targetX; fb.targetY = fb.y = fa.targetY; tirar(v); } limpiar();
+      var c = m.internalModel.coreModel; tinte(m.internalModel); mascaras(m.internalModel); base(); asentar(m.internalModel); act = act && e;
+      m.internalModel.on('beforeModelUpdate', function () { var p = forzar || params(act || e); for (var k in p) c.addParameterValueById(k, p[k]); if (forzar) c.setParameterValueById('Agua', .3); });
       m.internalModel.motionManager.on('motionFinish', base); medir();
     });
   }
+  /* el visor solo admite 36 máscaras y cuenta también las de la ropa que no se ve: aquí solo entran las visibles, las que hagan falta */
+  function mascaras(im) {
+    var c = im.coreModel, D = c._model.drawables, q = im.renderer._clippingManager, ve = function (i) { return D.opacities[i] > .001; }, fl = c.getDrawableDynamicFlagIsVisible;
+    c.getDrawableDynamicFlagIsVisible = function (i) { return ve(i) && fl.call(c, i); };
+    c.getDrawableDynamicFlagVertexPositionsDidChange = function () { return true; };
+    if (!q) return; var su = q.setupClippingContext; q.setClippingMaskBufferSize(SUF ? 1024 : 2048);
+    q.setupClippingContext = function (m, r) { var t = q._clippingContextListForMask; q._clippingContextListForMask = t.filter(function (x) { return x._clippedDrawableIndexList.some(ve); }); try { su.call(q, m, r); } finally { q._clippingContextListForMask = t; } };
+    q.setupLayoutBounds = function (n) {
+      q._clippingContextListForMask.forEach(function (x, i) { var h = i % 4, k = i >> 2, l = Math.ceil(Math.sqrt(Math.ceil((n - h) / 4))), b = x._layoutBounds; x._layoutChannelNo = h; b.x = (k % l) / l; b.y = Math.floor(k / l) / l; b.width = b.height = 1 / l; });
+    };
+  }
+  /* el pelo y la ropa llegan ya quietos, sin el tirón del primer cuadro */
+  function asentar(im) { if (!im.physics) return; var c = im.coreModel; for (var i = 0; i < 120; i++) im.physics.evaluate(c, .033); c._parameterIds.forEach(function (k, i) { c.setParameterValueByIndex(i, c.getParameterDefaultValue(i)); }); c.saveParameters(); }
   /* el visor no aplica el tinte por pieza de Cubism 4.2 (cejas, según el color de pelo): se lo damos al color base */
   function tinte(im) {
     var c = im.coreModel, w = im.renderer, D = c._model.drawables, k = -1, op = c.getDrawableOpacity, mc = w.getModelColor; if (!D.multiplyColors) return;
